@@ -93,6 +93,7 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
 <body>
 <header>
   <span class="title">EDC15M · редактор карт</span>
+  <span class="mono note" id="buildId" title="Editor build">SWIRL-FIX-2</span>
   <div class="grp"><label for="lang" class="mono">Language / Язык:</label><select id="lang"><option value="en">English</option><option value="ru">Русский</option></select></div>
   <div class="grp"><a href="https://github.com/Blianahui/EDC15M-editor" target="_blank" rel="noopener" class="mono" style="color:var(--accent)">GitHub</a></div>
   <div class="grp">
@@ -3818,28 +3819,28 @@ function undo(){undoN(1)}
 /* ---------- defs ---------- */
 function loadDefs(obj,src){
   if(!obj||!Array.isArray(obj.items)) throw new Error('Не похоже на файл описаний (нет items)');
-  S.defs=obj; S.defs.items.forEach(d=>{d.addr=hex(parseAddr(d.addr))});
+  S.defs=migrateSwirlDefinition(obj); S.defs.items.forEach(d=>{d.addr=hex(parseAddr(d.addr))});
   sortDefs(); lsSet(JSON.stringify(S.defs)); S.cur=null; S.sel=null; checkOverlaps();
   setStatus(src);
 }
 function sortDefs(){S.defs.items.sort((a,b)=>parseAddr(a.addr)-parseAddr(b.addr))}
 function builtinDefs(id){return JSON.parse($('#'+ECUS[id||ECU].el).textContent)}
-// Refresh only an unmodified legacy swirl definition; preserve custom definitions.
+// Refresh this specific built-in definition, including saved and imported legacy files.
+// Leave every other map and checksum setting unchanged.
 function migrateSwirlDefinition(obj){
   if(ECU!=='frontera'||!Array.isArray(obj?.items)) return obj;
-  const legacy=[{"addr":"0x3D936","kind":"2D","name":"Окно обороты × подача 0/65,00 → C050","conf":"L","tasks":"15ADC","signed":false,"x":{"unit":"об/мин","scale":1,"offset":0},"y":{"unit":"мг","scale":100,"offset":0},"v":{"unit":"","scale":1,"offset":0},"note":""},{"addr":"0x3D936","kind":"2D","name":"rpm × fuel window 0/65.00 → C050","conf":"L","tasks":"15ADC","signed":false,"x":{"unit":"rpm","scale":1,"offset":0},"y":{"unit":"mg","scale":100,"offset":0},"v":{"unit":"","scale":1,"offset":0},"note":""}];
-  const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
+  if(obj.ecu && !String(obj.ecu).includes('0281001791')) return obj;
+  const latest=builtinDefs('frontera').items.find(d=>parseAddr(d.addr)===0x3D936);
   const i=obj.items.findIndex(d=>parseAddr(d.addr)===0x3D936);
-  if(i<0) return obj;
-  const current=JSON.stringify(canonical({...obj.items[i],addr:'0x3D936'}));
-  if(legacy.some(d=>JSON.stringify(canonical(d))===current)) obj.items[i]=builtinDefs('frontera').items.find(d=>parseAddr(d.addr)===0x3D936);
+  if(i<0) obj.items.push(latest);
+  else obj.items[i]={...obj.items[i],...latest};
   return obj;
 }
 function selectEcu(id,msg){
   ECU=ECUS[id]?id:'frontera'; const sel=$('#ecuSel'); if(sel) sel.value=ECU;
   try{localStorage.setItem('edc15m_ecu',ECU)}catch(e){}
   let d=null; const ls=lsGet(); if(ls){try{d=JSON.parse(ls)}catch(e){d=null}}
-  try{loadDefs(d?migrateSwirlDefinition(d):builtinDefs(),d?'описания из прошлой сессии (браузер)':'встроенные описания')}catch(e){loadDefs(builtinDefs(),'встроенные описания')}
+  try{loadDefs(d||builtinDefs(),d?'описания из прошлой сессии (браузер)':'встроенные описания')}catch(e){loadDefs(builtinDefs(),'встроенные описания')}
   S.scan=null; if(msg) setStatus(msg);
 }
 function ecuScore(id,b){
@@ -3887,7 +3888,8 @@ function renderList(){
   const items=S.defs.items.filter(d=>(S.tab==='scal')===(d.kind==='scalar'));
   let h='';
   for(const d of items){
-    const hay=(d.addr+' '+(d.name||'')+' '+(d.tasks||'')+' '+(d.note||'')).toLowerCase();
+    const source=d.addr+' '+(d.name||'')+' '+(d.tasks||'')+' '+(d.note||'');
+    const hay=(source+' '+(window.__edcLang?.tr(source)||'')).toLowerCase();
     if(q&&!hay.includes(q))continue; if(cf&&d.conf!==cf)continue;
     const ch=itemChanged(d); if(oc&&!ch)continue;
     let size=d.kind; if(S.main&&d.kind!=='scalar'){const g=geom(d,S.main);size=g?`${g.kind} ${g.nx}×${g.ny}`:'<span style="color:var(--bad)">нет заголовка</span>'}
@@ -4307,8 +4309,8 @@ window.__edc={S,parseHeader,geom,writeWords,applyOp,undo,sum16};
   const sel = document.getElementById('lang');
   sel.value = lang;
   sel.onchange = () => { lang = sel.value; try { localStorage.setItem(KEY, lang); } catch (e) {} apply(); };
-  apply();
   window.__edcLang = { tr, get lang(){ return lang; } };
+  apply();
 })();
 </script>
 </body>
