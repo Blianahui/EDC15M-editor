@@ -93,7 +93,6 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
 <body>
 <header>
   <span class="title">EDC15M · редактор карт</span>
-  <span class="mono note" id="buildId" title="Editor build">SWIRL-FIX-2</span>
   <div class="grp"><label for="lang" class="mono">Language / Язык:</label><select id="lang"><option value="en">English</option><option value="ru">Русский</option></select></div>
   <div class="grp"><a href="https://github.com/Blianahui/EDC15M-editor" target="_blank" rel="noopener" class="mono" style="color:var(--accent)">GitHub</a></div>
   <div class="grp">
@@ -139,7 +138,7 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
   {
    "addr": "0x391DA",
    "kind": "1D",
-   "name": "Кривая f(DC5C)",
+   "name": "Характеристика внутреннего сигнала DC5C в координаторе",
    "conf": "L",
    "tasks": "2327C 2329C",
    "signed": false,
@@ -154,12 +153,12 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "023518 → C116/C206; границы 1050–9400; единицы входа и выхода не установлены. Вызовы: 023518."
   },
   {
    "addr": "0x39512",
    "kind": "2D",
-   "name": "Регулятор ХХ / моментная карта = f(обороты, E23C)",
+   "name": "Знаковая таблица по оборотам и E23C в координаторе подачи",
    "conf": "L",
    "tasks": "2327C 2329C",
    "signed": true,
@@ -178,13 +177,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "023BAE → CC5A; слово «ХХ» не доказано; Y и физические единицы результата не подтверждены. Вызовы: 023BAE."
   },
   {
    "addr": "0x395BA",
    "kind": "2D",
-   "name": "Похоже: подача → момент = f(обороты, подача)",
-   "conf": "M",
+   "name": "Преобразование подачи в величину моментной модели",
+   "conf": "L",
    "tasks": "2327C 2329C",
    "signed": false,
    "x": {
@@ -202,13 +201,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "023D2A и 023DE6; расход топлива на Y согласуется с кодом, но Nm для результата не доказаны. Вызовы: 023D2A,023DE6."
   },
   {
    "addr": "0x39662",
    "kind": "2D",
-   "name": "Похоже: момент трения = f(обороты, ОЖ)",
-   "conf": "M",
+   "name": "Температурная составляющая моментной модели",
+   "conf": "L",
    "tasks": "2327C 2329C",
    "signed": false,
    "x": {
@@ -226,12 +225,12 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "023B4A, обороты × ОЖ; результат используется в суммах модели; «трение» вероятно, физический масштаб неизвестен. Вызовы: 023B4A."
   },
   {
    "addr": "0x396D4",
    "kind": "2D",
-   "name": "Похоже: пересчёт момент ↔ подача",
+   "name": "Преобразование по оборотам и внутреннему запросу E240",
    "conf": "L",
    "tasks": "2327C 2329C",
    "signed": false,
@@ -250,13 +249,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "023CE0 → локальная C118; Y нельзя называть физическим моментом без дополнительных данных. FFFF/8000-область не повод автоматически включать signed. Вызовы: 023CE0."
   },
   {
    "addr": "0x397F0",
    "kind": "1D",
-   "name": "Кривая f(C206) (2,50)",
-   "conf": "L",
+   "name": "Базовая величина по промежуточной C206, сток 250 сырых",
+   "conf": "H",
    "tasks": "2327C 2329C",
    "signed": false,
    "x": {
@@ -270,13 +269,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "02360A → CC44; 023630 прибавляет динамическую величину. Подпись «2,50» без доказанной физической шкалы не использовать. Вызовы: 02360A."
   },
   {
    "addr": "0x39808",
    "kind": "1D",
-   "name": "Кривая f(DC98) (1,0)",
-   "conf": "L",
+   "name": "Вес по внутреннему сигналу DC98, сток 1,0000",
+   "conf": "H",
    "tasks": "2327C 2329C",
    "signed": false,
    "x": {
@@ -286,16 +285,16 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
    },
    "y": null,
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "коэф.",
+    "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "0236B0 → [r0+4], 10000 в таблице, используется в нормировке; ось не подписывать физическим параметром без трассы. Вызовы: 0236B0."
   },
   {
    "addr": "0x39886",
    "kind": "2D",
-   "name": "Запрос водителя: подача = f(обороты, педаль %)  [Titanium: Fuel during acceleration]",
+   "name": "Запрос водителя, обороты × ход педали → подача [Titanium: Fuel during acceleration]",
    "conf": "H",
    "tasks": "25F98 25FB6 2605C 2615C 26192 261C2 26352 2637E 263AA",
    "signed": false,
@@ -310,19 +309,19 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "v": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
-   "note": "",
+   "note": "026766; C1CC/педаль, 0,01 %; выход в ветке формирования подачи; OP-COM подтверждает шкалы каналов, а не значения каждой ячейки. Вызовы: 026766.",
    "min": 0,
    "max": 7000
   },
   {
    "addr": "0x39C94",
    "kind": "1D",
-   "name": "Кривая-константа 5100 об/мин",
-   "conf": "L",
+   "name": "Порог 5100 об/мин в автомате состояний 026B90",
+   "conf": "H",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
@@ -336,18 +335,18 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "027E2A/56/B8: сравнения с C1F0 с гистерезисом и временем; не доказано, что это главный ограничитель оборотов двигателя. Вызовы: 027E2A,027E56,027EB8."
   },
   {
    "addr": "0x39F6C",
    "kind": "1D",
-   "name": "",
+   "name": "Параметр ветки 1 автомата 026B90, селектор CCE6 ≤ 3",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "км/ч",
+    "scale": 100,
     "offset": 0
    },
    "y": null,
@@ -356,18 +355,18 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "0270C6: скорость C2B0 → CCF2 → CCF4; сток 6. Физическая единица результата не установлена. Вызовы: 0270C6."
   },
   {
    "addr": "0x39F84",
    "kind": "1D",
-   "name": "",
+   "name": "Параметр ветки 1, CCE6 = 4",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "км/ч",
+    "scale": 100,
     "offset": 0
    },
    "y": null,
@@ -376,18 +375,18 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "0270DE: CCF2 → CCF4; сток 6. Не подписывать CCE6 как номер передачи без доказательства. Вызовы: 0270DE."
   },
   {
    "addr": "0x39F9C",
    "kind": "1D",
-   "name": "",
+   "name": "Параметр ветки 1, CCE6 = 5",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "км/ч",
+    "scale": 100,
     "offset": 0
    },
    "y": null,
@@ -396,18 +395,18 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "0270F6: CCF2 → CCF4; сток 6; единица результата не установлена. Вызовы: 0270F6."
   },
   {
    "addr": "0x39FB4",
    "kind": "1D",
-   "name": "",
+   "name": "Параметр ветки 2, CCE6 ≤ 3",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "км/ч",
+    "scale": 100,
     "offset": 0
    },
    "y": null,
@@ -416,18 +415,18 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "027450: CCF2 → CCF6; сток 6; единица результата не установлена. Вызовы: 027450."
   },
   {
    "addr": "0x39FCC",
    "kind": "1D",
-   "name": "",
+   "name": "Параметр ветки 2, CCE6 = 4",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "км/ч",
+    "scale": 100,
     "offset": 0
    },
    "y": null,
@@ -436,18 +435,18 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "027468: CCF2 → CCF6; сток 6; единица результата не установлена. Вызовы: 027468."
   },
   {
    "addr": "0x39FE4",
    "kind": "1D",
-   "name": "",
+   "name": "Параметр ветки 2, CCE6 = 5",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "км/ч",
+    "scale": 100,
     "offset": 0
    },
    "y": null,
@@ -456,18 +455,18 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "027480: CCF2 → CCF6; сток 6; единица результата не установлена. Вызовы: 027480."
   },
   {
    "addr": "0x39FFC",
    "kind": "2D",
-   "name": "",
+   "name": "Параметр ветки 3, CCE6 ≤ 3",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "км/ч",
+    "scale": 100,
     "offset": 0
    },
    "y": {
@@ -480,18 +479,18 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "027714: CCF2 × CCFC → CCF8; сток 4–10; ось Y — внутреннее отклонение. Вызовы: 027714."
   },
   {
    "addr": "0x3A04A",
    "kind": "2D",
-   "name": "",
+   "name": "Параметр ветки 3, CCE6 = 4",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "км/ч",
+    "scale": 100,
     "offset": 0
    },
    "y": {
@@ -504,18 +503,18 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "027730: CCF2 × CCFC → CCF8; сток 4–8. Вызовы: 027730."
   },
   {
    "addr": "0x3A098",
    "kind": "2D",
-   "name": "",
+   "name": "Параметр ветки 3, CCE6 = 5",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "км/ч",
+    "scale": 100,
     "offset": 0
    },
    "y": {
@@ -528,18 +527,18 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "02774C: CCF2 × CCFC → CCF8; сток 2–6. Вызовы: 02774C."
   },
   {
    "addr": "0x3A0E6",
    "kind": "2D",
-   "name": "",
+   "name": "Параметр ветки 4, CCE6 ≤ 3",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "км/ч",
+    "scale": 100,
     "offset": 0
    },
    "y": {
@@ -552,18 +551,18 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "0279CC: CCF2 × CCFC → CCFA; Y из разности CCDA−CCF2 через 2102; сток 4–10. Вызовы: 0279CC."
   },
   {
    "addr": "0x3A134",
    "kind": "2D",
-   "name": "",
+   "name": "Параметр ветки 4, CCE6 = 4",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "км/ч",
+    "scale": 100,
     "offset": 0
    },
    "y": {
@@ -576,18 +575,18 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "0279E8: CCF2 × CCFC → CCFA; сток 4–8. Вызовы: 0279E8."
   },
   {
    "addr": "0x3A182",
    "kind": "2D",
-   "name": "",
+   "name": "Параметр ветки 4, CCE6 = 5",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "км/ч",
+    "scale": 100,
     "offset": 0
    },
    "y": {
@@ -600,12 +599,12 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "027A04: CCF2 × CCFC → CCFA; сток 4–6. Вызовы: 027A04."
   },
   {
    "addr": "0x3A2CE",
    "kind": "2D",
-   "name": "Уставка EGR по массе воздуха = f(обороты, подача), 0,1 мг/такт  [Titanium: Phase of injection — подпись неверна]",
+   "name": "База заданной массы свежего воздуха для EGR [Titanium: Phase of injection, неверная подпись]",
    "conf": "H",
    "tasks": "1E772 1E78A",
    "signed": false,
@@ -615,21 +614,21 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
    "v": {
-    "unit": "мг воздуха",
+    "unit": "мг воздуха/такт",
     "scale": 10,
     "offset": 0
    },
-   "note": ""
+   "note": "01E82E → C2E4 → PI 01ECF2–01ED02; не карта угла. OP-COM показывает отдельный канал EGR Command в мг/такт. Вызовы: 01E82E."
   },
   {
    "addr": "0x3A4D4",
    "kind": "1D",
-   "name": "Поправка уставки EGR по атм. давлению",
+   "name": "Поправка EGR по бародавлению с двумя трактовками",
    "conf": "H",
    "tasks": "1E772 1E78A",
    "signed": false,
@@ -640,40 +639,16 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
    },
    "y": null,
    "v": {
-    "unit": "мг воздуха",
+    "unit": "мг воздуха/такт",
     "scale": 10,
     "offset": 0
    },
-   "note": ""
+   "note": "01E89E–01E8CA: C9D0=2 → множитель /10000; иначе добавка к уставке воздуха /10. Стоковый параметр режима = 1 (адрес 392B0), поэтому штатный масштаб верен, но для всех режимов подпись неверна. Вызовы: 01E8A6,01E8C6."
   },
   {
    "addr": "0x3A528",
    "kind": "2D",
-   "name": "Коэффициент уставки EGR = f(обороты, температура)",
-   "conf": "M",
-   "tasks": "1E772 1E78A",
-   "signed": false,
-   "x": {
-    "unit": "об/мин",
-    "scale": 1,
-    "offset": 0
-   },
-   "y": {
-    "unit": "°C",
-    "scale": 10,
-    "offset": -273.1
-   },
-   "v": {
-    "unit": "коэф.",
-    "scale": 10000,
-    "offset": 0
-   },
-   "note": ""
-  },
-  {
-   "addr": "0x3A5D0",
-   "kind": "2D",
-   "name": "Добавка к уставке EGR = f(обороты, ОЖ): на холодном EGR закрыт",
+   "name": "Множитель уставки EGR по оборотам и C004",
    "conf": "H",
    "tasks": "1E772 1E78A",
    "signed": false,
@@ -688,23 +663,123 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": -273.1
    },
    "v": {
-    "unit": "мг воздуха",
+    "unit": "коэф.",
+    "scale": 10000,
+    "offset": 0
+   },
+   "note": "01E8E2 → умножение /10000; в стоке нейтрален. Вызовы: 01E8E2."
+  },
+  {
+   "addr": "0x3A5D0",
+   "kind": "2D",
+   "name": "Добавка к заданной массе свежего воздуха по оборотам и ОЖ",
+   "conf": "H",
+   "tasks": "1E772 1E78A",
+   "signed": false,
+   "x": {
+    "unit": "об/мин",
+    "scale": 1,
+    "offset": 0
+   },
+   "y": {
+    "unit": "°C",
+    "scale": 10,
+    "offset": -273.1
+   },
+   "v": {
+    "unit": "мг воздуха/такт",
     "scale": 10,
     "offset": 0
    },
-   "note": ""
+   "note": "01E90C; сток 0…545 мг/такт. Рост цели уменьшает запрос EGR, но сама карта не гарантирует механическое закрытие. Вызовы: 01E90C."
+  },
+  {
+   "addr": "0x3A680",
+   "kind": "scalar",
+   "name": "Верхний предел отклонения воздушного контура EGR +75 мг/такт",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "мг воздуха/такт",
+    "scale": 10,
+    "offset": 0
+   },
+   "note": "01EE9A/01EF5E используют базу указателя 38FCE; путь 1E бит 4; не положение EGR."
+  },
+  {
+   "addr": "0x3A682",
+   "kind": "scalar",
+   "name": "Нижний предел отклонения воздушного контура EGR −75 мг/такт",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "мг воздуха/такт",
+    "scale": 10,
+    "offset": 0
+   },
+   "note": "01EF06/01EFA8, смещение +2 от 3A680, путь 1E бит 5."
+  },
+  {
+   "addr": "0x3A68A",
+   "kind": "scalar",
+   "name": "Верхний порог оборотов режима EGR 9 с гистерезисом",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "об/мин",
+    "scale": 1,
+    "offset": 0
+   },
+   "note": "01F024–01F046; 3600, нижний порог 3500. «0 = EGR закрыт всегда» убрать: отдельная ветка, есть приоритетные условия и выход диагностики; не механический факт."
+  },
+  {
+   "addr": "0x3A698",
+   "kind": "scalar",
+   "name": "Резервная команда EGR 1 % для группы режимов",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "% скважн.",
+    "scale": 100,
+    "offset": 0
+   },
+   "note": "01F184/01F1A2; есть отдельные подстановки режимов 1 и 10; стенд зарегистрировал 3 %, поэтому это не общее состояние «клапан закрыт»."
   },
   {
    "addr": "0x3A6C4",
    "kind": "2D",
-   "name": "Замещающее значение массы воздуха",
-   "conf": "L",
+   "name": "Коэффициент аварийной ветки оценивания сигнала при проблеме ДМРВ",
+   "conf": "H",
    "tasks": "15C84",
    "signed": false,
    "x": {
-    "unit": "",
+    "unit": "мбар",
     "scale": 1,
     "offset": 0
+   },
+   "y": {
+    "unit": "мбар",
+    "scale": 1,
+    "offset": 0
+   },
+   "v": {
+    "unit": "коэф.",
+    "scale": 10000,
+    "offset": 0
+   },
+   "note": "015F2C: X=C220 (давление во впуске), Y=C21E (атмосферное); результат умножает C004 через /10000 перед 3A6DC. Это не масса воздуха на выходе. Вызовы: 015F2C."
+  },
+  {
+   "addr": "0x3A6DC",
+   "kind": "2D",
+   "name": "Таблица оценки резервного параметра C218",
+   "conf": "M",
+   "tasks": "15C84",
+   "signed": false,
+   "x": {
+    "unit": "°C",
+    "scale": 10,
+    "offset": -273.1
    },
    "y": {
     "unit": "мбар",
@@ -716,37 +791,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
-  },
-  {
-   "addr": "0x3A6DC",
-   "kind": "2D",
-   "name": "Замещающее значение массы воздуха 2",
-   "conf": "L",
-   "tasks": "15C84",
-   "signed": false,
-   "x": {
-    "unit": "°C",
-    "scale": 10,
-    "offset": -273.1
-   },
-   "y": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "v": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": ""
+   "note": "015F82: X=C004 или C004×коэфф., Y=C220 или C21E; результат — вход резервной ветки дымового лимита, не прямой замер массы. Сток практически повторяет ось давления. Вызовы: 015F82."
   },
   {
    "addr": "0x3A744",
    "kind": "2D",
-   "name": "Поправка ДМРВ = f(T, атм.) (1,0)",
-   "conf": "M",
+   "name": "Множитель расчётной массы воздуха по C004 и C21E",
+   "conf": "H",
    "tasks": "15C84",
    "signed": false,
    "x": {
@@ -764,12 +815,12 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "015E3A→015E6C умножение /10000. Заголовки совпадают с входами кода, но сырые узлы Y=10,20 необычны для мбар; таблица всюду 1,0 и лог не проверяет фактический диапазон. Вызовы: 015E3A."
   },
   {
    "addr": "0x3A75C",
    "kind": "1D",
-   "name": "Характеристика ДМРВ (сырое → расход)",
+   "name": "Знаковая характеристика сырого канала ДМРВ",
    "conf": "H",
    "tasks": "15C84",
    "signed": true,
@@ -784,33 +835,33 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "015E00/015E10; затем среднее и пересчёт через обороты. Результат самой таблицы не следует сразу подписывать «мг/такт». Вызовы: 015E00,015E10."
   },
   {
    "addr": "0x3A7C4",
    "kind": "1D",
-   "name": "Переворот скважности EGR: 100 % − x",
+   "name": "Инверсия команды EGR на 0…100 %",
    "conf": "H",
    "tasks": "1EBB6 1EBD0",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "% скважн.",
+    "scale": 100,
     "offset": 0
    },
    "y": null,
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "% скважн.",
+    "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "01F004; X и выход — скважность /100; текущие определения показывают сырые 0…10000. Есть ветки подстановки после инверсии. Вызовы: 01F004."
   },
   {
    "addr": "0x3A7D0",
    "kind": "2D",
-   "name": "Вес отклонения наддува для EGR (0)",
-   "conf": "M",
+   "name": "Вес поправки EGR от отклонения наддува",
+   "conf": "H",
    "tasks": "1E772 1E78A",
    "signed": false,
    "x": {
@@ -819,22 +870,22 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "коэф.",
+    "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "01E92C, 01E9B8: результат участвует как коэффициент /10000, в стоке 0. Вызовы: 01E92C."
   },
   {
    "addr": "0x3A81C",
    "kind": "2D",
-   "name": "Опорный наддув для EGR (0)",
-   "conf": "M",
+   "name": "Опорное давление в отдельной поправке EGR",
+   "conf": "H",
    "tasks": "1E772 1E78A",
    "signed": false,
    "x": {
@@ -843,41 +894,67 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
    "v": {
-    "unit": "",
+    "unit": "мбар",
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "01E944; результат участвует в образовании отклонения перед 3A8C2; сток 0, не основная уставка наддува. Вызовы: 01E944."
   },
   {
    "addr": "0x3A8C2",
    "kind": "1D",
-   "name": "Кривая по отклонению наддува для EGR (0)",
-   "conf": "M",
+   "name": "Кривая добавки EGR по знаковому отклонению давления",
+   "conf": "H",
    "tasks": "1E772 1E78A",
-   "signed": false,
+   "signed": true,
    "x": {
-    "unit": "",
+    "unit": "мбар",
     "scale": 1,
     "offset": 0
    },
    "y": null,
    "v": {
+    "unit": "мг воздуха/такт",
+    "scale": 10,
+    "offset": 0
+   },
+   "note": "01E9A8, 01E9B4–01E9C8; X −1500…1500 в домене давления, выход взвешивается и добавляется к воздушной уставке; сток 0. Вызовы: 01E9A8."
+  },
+  {
+   "addr": "0x3AFEE",
+   "kind": "scalar",
+   "name": "Флаг записи диагностики P0400 в заголовке пути 1E",
+   "conf": "H",
+   "signed": false,
+   "v": {
     "unit": "",
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Таблица DTC + вызовы 014002 из 01EBB6. Не выключатель команды управления EGR."
+  },
+  {
+   "addr": "0x3B0FE",
+   "kind": "scalar",
+   "name": "Флаг записи диагностики P1125, путь 1D",
+   "conf": "H",
+   "signed": false,
+   "v": {
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "note": "Таблица DTC + вызовы 014002 из 01F6B8. Не выключатель управления турбиной."
   },
   {
    "addr": "0x3B3EC",
    "kind": "1D",
-   "name": "Связано с пуском = f(ОЖ)",
+   "name": "Параметр пускового автомата по ОЖ",
    "conf": "L",
    "tasks": "2574A 25B8A",
    "signed": false,
@@ -892,13 +969,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "0257BE/025BA4 → CCB6/E224; 42 в каждой ячейке. Формат «секунды» или «мг» не доказан. Вызовы: 0257BE,025BA4."
   },
   {
    "addr": "0x3B418",
    "kind": "2D",
-   "name": "Пусковая подача = f(обороты, ОЖ)",
-   "conf": "M",
+   "name": "Пусковая подача по оборотам и ОЖ",
+   "conf": "H",
    "tasks": "257E4 257FC",
    "signed": false,
    "x": {
@@ -912,17 +989,17 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": -273.1
    },
    "v": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "025AF4 в задаче 0257E4; stock 0…75 по шкале /100; отдельная ветка пуска. Вызовы: 025AF4."
   },
   {
    "addr": "0x3B4D2",
    "kind": "1D",
-   "name": "Связано с пуском = f(ОЖ)",
-   "conf": "L",
+   "name": "Оборотный порог перехода пускового автомата по ОЖ",
+   "conf": "H",
    "tasks": "257E4 257FC",
    "signed": false,
    "x": {
@@ -932,16 +1009,30 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
    },
    "y": null,
    "v": {
+    "unit": "об/мин",
+    "scale": 1,
+    "offset": 0
+   },
+   "note": "0259DA–0259E6: результат сравнивается с FC68, затем выставляется CCA7=3. Значение — 1000…1250 об/мин, не подача. Вызовы: 0259DA."
+  },
+  {
+   "addr": "0x3B510",
+   "kind": "scalar",
+   "name": "Маска источников, разрешающих аварийную ветку ограничения подачи",
+   "conf": "H",
+   "signed": false,
+   "hex": true,
+   "v": {
     "unit": "",
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "0229EA–022A10: старшие биты от агрегатов FDB6/FDB5; записываемые статусы P0400/P1125 подтверждают связь, но это не непосредственные флаги кодов и не выключатель регуляторов."
   },
   {
    "addr": "0x3B52E",
    "kind": "2D",
-   "name": "Дымовой ограничитель «ext» = f(обороты, воздух), подмешивается с коэф. 0x3B926 (=0)  [Titanium: Injection ext]",
+   "name": "Вспомогательный дымовой потолок ext [Titanium: Injection ext]",
    "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
@@ -951,24 +1042,24 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг воздуха",
+    "unit": "мг воздуха/такт",
     "scale": 10,
     "offset": 0
    },
    "v": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
-   "note": "",
+   "note": "022726; в ветке ext берётся минимум с 3B8BE, затем прибавляется только положительная дельта с весом 3B926. Стоковый вес ноль. Вызовы: 022726.",
    "min": 0,
    "max": 7000
   },
   {
    "addr": "0x3B6F6",
    "kind": "2D",
-   "name": "Замена ext-ограничителя при недостоверном ДМРВ (0)",
-   "conf": "M",
+   "name": "Резервный ext-потолок по оборотам и оценке C218",
+   "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
    "x": {
@@ -977,21 +1068,21 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг воздуха",
-    "scale": 10,
+    "unit": "мбар",
+    "scale": 1,
     "offset": 0
    },
    "v": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "02273C при недостоверном ДМРВ; Y — не измеренные мг воздуха. Стоковый выход 0, основного дымового лимита не заменяет. Вызовы: 02273C."
   },
   {
    "addr": "0x3B8BE",
    "kind": "1D",
-   "name": "Ограничитель момента «ext», подмешивается с коэф. 0x3B926 (=0)  [Titanium: Torque limiter 1]",
+   "name": "Вспомогательный потолок подачи по оборотам ext [Titanium: Torque limiter 1]",
    "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
@@ -1002,18 +1093,18 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
    },
    "y": null,
    "v": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
-   "note": "",
+   "note": "022756; не основной 3BA44; результат входит в условную добавку через 3B926. Вызовы: 022756.",
    "min": 0,
    "max": 7000
   },
   {
    "addr": "0x3B926",
    "kind": "1D",
-   "name": "Коэффициент подмешивания ext-ограничителей = f(C118), в стоке все 0",
+   "name": "Вес положительной добавки ext к лимиту, вход C2E0/локальная C118",
    "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
@@ -1028,13 +1119,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "0222C0→0226E2; 02278C–0227A6: max(0, ext−текущий лимит) × вес /10000. Не симметричное смешивание. Сток 0. Вызовы: 0226E2."
   },
   {
    "addr": "0x3B966",
    "kind": "2D",
-   "name": "Поправка предела подачи = f(обороты, ОЖ)",
-   "conf": "M",
+   "name": "Знаковая добавка к пределу подачи по оборотам и ОЖ",
+   "conf": "H",
    "tasks": "22240 22260",
    "signed": true,
    "x": {
@@ -1048,16 +1139,16 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": -273.1
    },
    "v": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "022854–02286E, только в разрешённом диапазоне оборотов; 02286E прибавляет к C9F6. Вызовы: 022854."
   },
   {
    "addr": "0x3BA44",
    "kind": "1D",
-   "name": "Ограничитель момента (подача по оборотам), РАБОЧАЯ копия  [Titanium: Torque limiter 2]",
+   "name": "Основной потолок подачи по оборотам [Titanium: Torque limiter 2]",
    "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
@@ -1068,18 +1159,18 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
    },
    "y": null,
    "v": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
-   "note": "",
+   "note": "0223EA; используется вместе с дымовым потолком; это подача, не Nm. Вызовы: 0223EA.",
    "min": 0,
    "max": 7000
   },
   {
    "addr": "0x3BAAC",
    "kind": "1D",
-   "name": "Аварийный ограничитель момента (30 мг): неисправность педали/датчиков",
+   "name": "Альтернативный потолок подачи в аварийной ветке",
    "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
@@ -1090,16 +1181,16 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
    },
    "y": null,
    "v": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "0223D8; сток 0…30 мг/такт по оборотам, не всегда фиксированные 30. Вызовы: 0223D8."
   },
   {
    "addr": "0x3BB14",
    "kind": "2D",
-   "name": "Дымовой ограничитель = f(обороты, масса воздуха), РАБОЧАЯ копия  [Titanium: Injection at part throttle]",
+   "name": "Основной дымовой потолок по оборотам и измеренной массе воздуха [Titanium: Injection at part throttle]",
    "conf": "H",
    "tasks": "220EC 22240 22260",
    "signed": false,
@@ -1109,23 +1200,23 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг воздуха",
+    "unit": "мг воздуха/такт",
     "scale": 10,
     "offset": 0
    },
    "v": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
-   "note": "",
+   "note": "0221D8/022304; ветка достоверного C216, выход перед общим min. Вызовы: 0221D8,022304.",
    "min": 0,
    "max": 7000
   },
   {
    "addr": "0x3BC22",
    "kind": "2D",
-   "name": "Замена дымового ограничителя при недостоверном ДМРВ (60 мг)",
+   "name": "Резервный дымовой потолок по оборотам и оценке C218",
    "conf": "H",
    "tasks": "220EC 22240 22260",
    "signed": false,
@@ -1135,22 +1226,22 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг воздуха",
-    "scale": 10,
+    "unit": "мбар",
+    "scale": 1,
     "offset": 0
    },
    "v": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "0221F4/02231E; 60 мг/такт в сетке не означает итоговую подачу; Y нельзя подписывать измеренной массой воздуха. Вызовы: 0221F4,02231E."
   },
   {
    "addr": "0x3BC3A",
    "kind": "2D",
-   "name": "Снижение подачи при перегреве = f(ОЖ+смещение, C2B0)",
-   "conf": "M",
+   "name": "Температурный потолок подачи по ОЖ со смещением и скорости",
+   "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
    "x": {
@@ -1159,21 +1250,21 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": -273.1
    },
    "y": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "v": {
-    "unit": "мг",
+    "unit": "км/ч",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "v": {
+    "unit": "мг топлива/такт",
+    "scale": 100,
+    "offset": 0
+   },
+   "note": "0228E8; Y=C2B0 из блока скорости 016492, диагностический домен 0,01 км/ч; 022904–022924 берёт min, а не вычитает величину карты. Вызовы: 0228E8."
   },
   {
    "addr": "0x3BCB0",
    "kind": "2D",
-   "name": "Снижение подачи при перегреве = f(температура C006, C2B0)",
+   "name": "Температурный потолок подачи по C006 и скорости",
    "conf": "M",
    "tasks": "22240 22260",
    "signed": false,
@@ -1183,22 +1274,22 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": -273.1
    },
    "y": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "v": {
-    "unit": "мг",
+    "unit": "км/ч",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "v": {
+    "unit": "мг топлива/такт",
+    "scale": 100,
+    "offset": 0
+   },
+   "note": "0228FC; тот же min, C006 — температурный вход, связь с маслом правдоподобна по пути P0195, не подтверждена исправным логом этого блока. Вызовы: 0228FC."
   },
   {
    "addr": "0x3BD80",
    "kind": "1D",
-   "name": "Аварийный потолок подачи = f(обороты), набор 1",
-   "conf": "M",
+   "name": "Аварийный потолок подачи по оборотам, ветка 1",
+   "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
    "x": {
@@ -1208,17 +1299,17 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
    },
    "y": null,
    "v": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "022AB2; сток 0…30 мг/такт; затем идёт отдельная логика выбора окончательного предела. Вызовы: 022AB2."
   },
   {
    "addr": "0x3BDE8",
    "kind": "1D",
-   "name": "Аварийный потолок подачи = f(обороты), набор 2",
-   "conf": "M",
+   "name": "Аварийный потолок подачи по оборотам, ветка 2",
+   "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
    "x": {
@@ -1228,17 +1319,17 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
    },
    "y": null,
    "v": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "022AA0; другой выбор по состоянию, не взаимозаменяемая копия в коде. Вызовы: 022AA0."
   },
   {
    "addr": "0x3BE50",
    "kind": "1D",
-   "name": "Смещение по атм. давлению для защиты от перегрева (0)",
-   "conf": "M",
+   "name": "Добавка к температуре для защитного потолка, X=барометр",
+   "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
    "x": {
@@ -1248,17 +1339,17 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
    },
    "y": null,
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "°C разницы",
+    "scale": 10,
     "offset": 0
    },
-   "note": ""
+   "note": "0228A4→0228B6; результат в домене 0,1 K температуры, не мбар; сток обнулён. Вызовы: 0228A4."
   },
   {
    "addr": "0x3BE90",
    "kind": "2D",
-   "name": "Снижение подачи = f(обороты, подача) × (C242 − порог)/4096 (по температуре)",
-   "conf": "M",
+   "name": "Вес уменьшения подачи по температуре от насоса",
+   "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
    "x": {
@@ -1267,22 +1358,22 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "коэф.",
+    "scale": 4096,
     "offset": 0
    },
-   "note": ""
+   "note": "022344; таблица 0…4096 и деление на 4096 в этой цепочке; коэффициент 0…1, не готовая подача для вычитания. Вызовы: 022344."
   },
   {
    "addr": "0x3C21C",
    "kind": "2D",
-   "name": "Похоже на уставку оборотов ХХ = f(ОЖ, температура воздуха)",
-   "conf": "M",
+   "name": "Базовая уставка оборотов ХХ по C002 × C004",
+   "conf": "H",
    "tasks": "35516 355B6",
    "signed": false,
    "x": {
@@ -1300,12 +1391,12 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "035712→D662 и далее к запросу ХХ; 800–1100 об/мин. В стендовом логе канал цели ХХ 1000, мотор 0; это не проверка всей сетки. Вызовы: 035562,035694,035712,03575C."
   },
   {
    "addr": "0x3C292",
    "kind": "1D",
-   "name": "Поправка уставки ХХ = f(C01A)",
+   "name": "Отдельный нижний порог уставки ХХ при соответствующих условиях",
    "conf": "M",
    "tasks": "355B6",
    "signed": false,
@@ -1320,12 +1411,12 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "03597C/035A10; 035A1E–035A32 выбирает большее из D662 и результата. Это не прибавка 800 об/мин; X=C01A, вероятно питание, физическая шкала не доказана. Вызовы: 03597C,035A10."
   },
   {
    "addr": "0x3C2A6",
    "kind": "1D",
-   "name": "Кривая по ОЖ 40,8…8,0 (ХХ/пуск?)",
+   "name": "Величина по ОЖ пускового/переходного контура C2D0",
    "conf": "L",
    "tasks": "24C98 24CB8",
    "signed": false,
@@ -1340,13 +1431,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "0255BC→C2D0 в ветке C11E; читает 034A34. Роль после расчёта и единицы не считать доказанными. Вызовы: 0255BC."
   },
   {
    "addr": "0x3C2FA",
    "kind": "1D",
-   "name": "Связано с ХХ = f(E034) (0)",
-   "conf": "L",
+   "name": "Условный нижний предел цели ХХ по внутреннему E034",
+   "conf": "H",
    "tasks": "355B6",
    "signed": false,
    "x": {
@@ -1356,17 +1447,100 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
    },
    "y": null,
    "v": {
-    "unit": "",
+    "unit": "об/мин",
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "035B50→D670; 035B58–035B72 выбирает максимум в ветке C112=10000; сток ноль. Вызовы: 035B50."
+  },
+  {
+   "addr": "0x3C3AA",
+   "kind": "scalar",
+   "name": "Ограничитель абсолютной цели наддува, 2100 мбар",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "мбар",
+    "scale": 1,
+    "offset": 0
+   },
+   "min": 1800,
+   "max": 2400,
+   "note": "Блок 3C3A6+4, сравнение в задаче 0160C4 перед C224. Не ограничитель фактического давления."
+  },
+  {
+   "addr": "0x3C3B2",
+   "kind": "scalar",
+   "name": "Резервная команда регулятора наддува 30 % до выходной таблицы",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "% скважн.",
+    "scale": 100,
+    "offset": 0
+   },
+   "note": "01F8D8–01F8EC, C226/C228, после чего 3C7E0. Стенд показывает 30 % диагностической команды, не положение клапана."
+  },
+  {
+   "addr": "0x3C3B4",
+   "kind": "scalar",
+   "name": "Недодув: цель минус факт больше +250 мбар",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "мбар",
+    "scale": 1,
+    "offset": 0
+   },
+   "note": "01FDCE→01FDF8, путь 1D/бит 4, P1125 по таблице. Проверка только при разрешённых условиях."
+  },
+  {
+   "addr": "0x3C3B6",
+   "kind": "scalar",
+   "name": "Передув: цель минус факт меньше −150 мбар",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "мбар",
+    "scale": 1,
+    "offset": 0
+   },
+   "note": "01FE1A→01FE40, путь 1D/бит 5, P1125 по таблице."
+  },
+  {
+   "addr": "0x3C3F2",
+   "kind": "scalar",
+   "name": "Верхний предел промежуточной суммы до добавления P",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "% скважн.",
+    "scale": 100,
+    "offset": 0
+   },
+   "note": "01FCC4–01FD38 (указатель 39002; пара 6500/0); окончательный предел до выходного преобразования — другое слово 3C3F6 (39004 → 01FD72)."
+  },
+  {
+   "addr": "0x3C3F6",
+   "kind": "scalar",
+   "tasks": "1F6B8",
+   "signed": true,
+   "x": null,
+   "y": null,
+   "v": {
+    "unit": "% скважн.",
+    "scale": 100,
+    "offset": 0
+   },
+   "name": "Верхний предел скважности наддува после добавления P",
+   "conf": "H",
+   "note": "Указатель 39004 → 01FD72; 65 % в стоке. Предел применяется до выходной карты 3C7E0."
   },
   {
    "addr": "0x3C3FC",
    "kind": "2D",
-   "name": "Связано с давлением наддува = f(обороты, DDC4)",
-   "conf": "L",
+   "name": "Знаковая поправка обучения/оценки атмосферного давления",
+   "conf": "M",
    "tasks": "1F2AC 1F2C6",
    "signed": true,
    "x": {
@@ -1375,21 +1549,21 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "",
+    "unit": "об/мин",
     "scale": 1,
     "offset": 0
    },
    "v": {
-    "unit": "",
+    "unit": "мбар",
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "01F568, 01F574–01F582 и 01F5EC. Участвует в формировании барометрического C21E, не в прямой карте цели наддува. Y=дельта оборотов DDC4. Вызовы: 01F568."
   },
   {
    "addr": "0x3C46E",
    "kind": "2D",
-   "name": "Уставка наддува, база = f(обороты, подача)  [Titanium: Turbo pressure]",
+   "name": "Базовая абсолютная цель наддува [Titanium: Turbo pressure]",
    "conf": "H",
    "tasks": "160C4 160E4",
    "signed": false,
@@ -1399,7 +1573,7 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
@@ -1408,14 +1582,14 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": "",
+   "note": "01614C; Y=C1EC+C1D0, не просто фактическая подача; затем высота, температура и ограничение 3C3AA. Вызовы: 01614C.",
    "min": 900,
    "max": 2400
   },
   {
    "addr": "0x3C524",
    "kind": "2D",
-   "name": "Снижение уставки наддува на высоте = f(обороты, подача)",
+   "name": "Знаковая высотная добавка к цели наддува",
    "conf": "H",
    "tasks": "160C4 160E4",
    "signed": true,
@@ -1425,7 +1599,7 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
@@ -1434,12 +1608,12 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "016164→016190→0161A0; сток −350…0 мбар, вес 3C5A8. Вызовы: 016164."
   },
   {
    "addr": "0x3C5A8",
    "kind": "1D",
-   "name": "Вес 0x3C524 = f(атм. давление)",
+   "name": "Вес высотной добавки по бародавлению",
    "conf": "H",
    "tasks": "160C4 160E4",
    "signed": false,
@@ -1454,13 +1628,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "016178→016190, деление на 10000; примерно 100 % до 750 мбар и 0 от 950 мбар. Вызовы: 016178."
   },
   {
    "addr": "0x3C5D4",
    "kind": "2D",
-   "name": "Добавка к наддуву = f(обороты, атм.) × C1D8 (нули)",
-   "conf": "M",
+   "name": "Условная добавка к наддуву по оборотам и атмосферному давлению",
+   "conf": "H",
    "tasks": "160C4 160E4",
    "signed": false,
    "x": {
@@ -1478,13 +1652,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "016224–01625E: обходится без флага 0x20, иначе умножается на C1D8/10000. Нули в стоке. Вызовы: 01623E."
   },
   {
    "addr": "0x3C79C",
    "kind": "1D",
-   "name": "Коэффициент уставки наддува = f(температура) (1,0)",
-   "conf": "M",
+   "name": "Температурный множитель цели наддува",
+   "conf": "H",
    "tasks": "160C4 160E4",
    "signed": false,
    "x": {
@@ -1498,36 +1672,12 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "0161D2→0161EC; /10000, в стоке 1,00. Вызовы: 0161D2."
   },
   {
    "addr": "0x3C7E0",
    "kind": "2D",
-   "name": "Ограничение/линеаризация скважности наддува",
-   "conf": "M",
-   "tasks": "1F6B8 1F6D8",
-   "signed": false,
-   "x": {
-    "unit": "об/мин",
-    "scale": 1,
-    "offset": 0
-   },
-   "y": {
-    "unit": "мг",
-    "scale": 100,
-    "offset": 0
-   },
-   "v": {
-    "unit": "% скважн.",
-    "scale": 100,
-    "offset": 0
-   },
-   "note": ""
-  },
-  {
-   "addr": "0x3C876",
-   "kind": "2D",
-   "name": "Пилотная скважность клапана наддува = f(обороты, подача), 0,01 %",
+   "name": "Преобразование скважности регулятора в выходную скважность",
    "conf": "H",
    "tasks": "1F6B8 1F6D8",
    "signed": false,
@@ -1537,7 +1687,7 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "% скважн.",
     "scale": 100,
     "offset": 0
    },
@@ -1546,13 +1696,37 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "01FE7E–01FEEC: Y=CBB4, промежуточная скважность /100, не мг; X=обороты; есть последующая подстановка. Вызовы: 01FE86."
+  },
+  {
+   "addr": "0x3C876",
+   "kind": "2D",
+   "name": "Базовая скважность клапана наддува",
+   "conf": "H",
+   "tasks": "1F6B8 1F6D8",
+   "signed": false,
+   "x": {
+    "unit": "об/мин",
+    "scale": 1,
+    "offset": 0
+   },
+   "y": {
+    "unit": "мг топлива/такт",
+    "scale": 100,
+    "offset": 0
+   },
+   "v": {
+    "unit": "% скважн.",
+    "scale": 100,
+    "offset": 0
+   },
+   "note": "01FA44, X=обороты, Y=подача в ветке выбора; 0…65 %; не лимит топлива. Вызовы: 01FA44."
   },
   {
    "addr": "0x3CB54",
    "kind": "2D",
-   "name": "Угол, канал 2 = f(обороты, подача) (0)",
-   "conf": "M",
+   "name": "Базовое значение второго канала запроса VP44",
+   "conf": "H",
    "tasks": "1854C 1856A",
    "signed": false,
    "x": {
@@ -1561,7 +1735,7 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
@@ -1570,13 +1744,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "0185E0 → r8, затем C212/C250; сток ноль, физическая размерность канала пока не подтверждена. Вызовы: 0185E0."
   },
   {
    "addr": "0x3CBA2",
    "kind": "2D",
-   "name": "Угол, канал 2, часть = f(обороты, подача) (0)",
-   "conf": "M",
+   "name": "Добавка ко второму каналу VP44 с весом 3CBF0",
+   "conf": "H",
    "tasks": "1854C 1856A",
    "signed": false,
    "x": {
@@ -1585,7 +1759,7 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
@@ -1594,13 +1768,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "0185F8→018620/018624; сток ноль; не вводить единицу «градус» автоматически. Вызовы: 0185F8."
   },
   {
    "addr": "0x3CBF0",
    "kind": "1D",
-   "name": "Вес 0x3CBA2 = f(ОЖ) (0)",
-   "conf": "M",
+   "name": "Коэффициент добавки 3CBA2 по ОЖ, масштаб /1000",
+   "conf": "H",
    "tasks": "1854C 1856A",
    "signed": false,
    "x": {
@@ -1610,40 +1784,16 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
    },
    "y": null,
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "коэф.",
+    "scale": 1000,
     "offset": 0
    },
-   "note": ""
+   "note": "01860C→01861C→018620; делитель 0x3E8, а не /10000. Нули в стоке. Вызовы: 01860C."
   },
   {
    "addr": "0x3CC08",
    "kind": "2D",
-   "name": "Добавка к углу = f(обороты, канал 2) (0)",
-   "conf": "M",
-   "tasks": "1854C 1856A",
-   "signed": false,
-   "x": {
-    "unit": "об/мин",
-    "scale": 1,
-    "offset": 0
-   },
-   "y": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "v": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": ""
-  },
-  {
-   "addr": "0x3CD00",
-   "kind": "2D",
-   "name": "Запрос угла начала подачи в VP44 = f(обороты, подача)",
+   "name": "Добавка к основному запросу начала подачи по второму каналу",
    "conf": "H",
    "tasks": "1854C 1856A",
    "signed": false,
@@ -1653,7 +1803,31 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "v": {
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "note": "018636→01865C; зависимость от r8, а не от массы топлива; сток ноль. Вызовы: 018636."
+  },
+  {
+   "addr": "0x3CD00",
+   "kind": "2D",
+   "name": "Основной запрос начала подачи/впрыска для VP44",
+   "conf": "H",
+   "tasks": "1854C 1856A",
+   "signed": false,
+   "x": {
+    "unit": "об/мин",
+    "scale": 1,
+    "offset": 0
+   },
+   "y": {
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
@@ -1662,12 +1836,12 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "01867C→C214→C252; не ограничитель наддува. Оставить сырые 2030…3320, пока не связан однозначно с диагностическим градусным каналом. Вызовы: 01867C."
   },
   {
    "addr": "0x3CDF8",
    "kind": "2D",
-   "name": "Поправка угла = f(обороты, температура C242)",
+   "name": "Знаковая температурная поправка запроса начала подачи",
    "conf": "M",
    "tasks": "1854C 1856A",
    "signed": true,
@@ -1686,13 +1860,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "01864E→01865C, ось C242 от PSG. Температурный домен согласован с сеткой; точный источник и перевод выхода в градусы не доказаны работающим логом. Вызовы: 01864E."
   },
   {
    "addr": "0x3CEFC",
    "kind": "1D",
-   "name": "Вес 0x3CFA4 = f(ОЖ)",
-   "conf": "M",
+   "name": "Вес 3CFA4 по температурному аргументу, масштаб /10000",
+   "conf": "H",
    "tasks": "2C544 2C55A",
    "signed": false,
    "x": {
@@ -1706,13 +1880,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "02C636/02C65A→02C67E; штатная ветка берёт C104 (ОЖ либо подстановка); альтернативный режим 2 передаёт r9 из другой цепочки. Не обещать температуру во всех вариантах. Вызовы: 02C636,02C65A."
   },
   {
    "addr": "0x3CF50",
    "kind": "1D",
-   "name": "Вес 0x3D09C = f(атм. давление)",
-   "conf": "M",
+   "name": "Вес высотной поправки 3D09C",
+   "conf": "H",
    "tasks": "2C544 2C55A",
    "signed": false,
    "x": {
@@ -1726,13 +1900,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "02C71A/02C72C→02C74C; коэффициент /10000; штатная ветка берёт C21E/барометр, только конфигурация 2 выбирает C004. Вызовы: 02C71A,02C72C."
   },
   {
    "addr": "0x3CFA4",
    "kind": "2D",
-   "name": "Опережение при холодном пуске = f(обороты, подача)",
-   "conf": "M",
+   "name": "Знаковая температурно-взвешенная поправка начала подачи",
+   "conf": "H",
    "tasks": "2C544 2C55A",
    "signed": true,
    "x": {
@@ -1741,7 +1915,7 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
@@ -1750,13 +1924,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "02C628/02C64A → 3CEFC; это не только опережение: ячейки −700…1300; работа исключительно на пуске не установлена, Y зависит от CD1C. Вызовы: 02C628,02C64A."
   },
   {
    "addr": "0x3D09C",
    "kind": "2D",
-   "name": "Опережение на высоте = f(обороты, подача)",
-   "conf": "M",
+   "name": "Высотная составляющая поправки начала подачи",
+   "conf": "H",
    "tasks": "2C544 2C55A",
    "signed": false,
    "x": {
@@ -1765,7 +1939,7 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
@@ -1774,13 +1948,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "02C6EA/02C6FE и вес 3CF50; градусный масштаб не установлен. Вызовы: 02C6EA,02C6FE."
   },
   {
    "addr": "0x3D102",
    "kind": "2D",
-   "name": "Потолок суммы поправок угла (16,00)",
-   "conf": "M",
+   "name": "Верхний потолок суммы поправок начала подачи",
+   "conf": "H",
    "tasks": "2C544 2C55A",
    "signed": false,
    "x": {
@@ -1798,12 +1972,84 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "02C8AC→02C8C0–02C8CC; X=обороты, Y=ОЖ; 1600 сырых. Подпись 16,00 не доказывает физические °. Вызовы: 02C8AC."
+  },
+  {
+   "addr": "0x3D1AA",
+   "kind": "2D",
+   "tasks": "2C544",
+   "signed": true,
+   "x": {
+    "unit": "об/мин",
+    "scale": 1,
+    "offset": 0
+   },
+   "y": {
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "v": {
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "name": "Карта дополнительной поправки запроса начала подачи, селектор C0D7=2",
+   "conf": "H",
+   "note": "38DD6 → 02C4E2/4E6 → CD1E → 02C6A2/6B6 → сумма 02C6CA. Сток 1500 во всех 4 ячейках. Вызовы: 02C6A2,02C6B6."
+  },
+  {
+   "addr": "0x3D1C2",
+   "kind": "2D",
+   "tasks": "2C544",
+   "signed": true,
+   "x": {
+    "unit": "об/мин",
+    "scale": 1,
+    "offset": 0
+   },
+   "y": {
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "v": {
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "name": "Карта дополнительной поправки запроса начала подачи, селектор C0D7=3",
+   "conf": "H",
+   "note": "38DD8 → 02C4EC/4F0 → CD1E → 02C6A2/6B6 → сумма 02C6CA. Сток 1500 во всех 4 ячейках. Вызовы: 02C6A2,02C6B6."
+  },
+  {
+   "addr": "0x3D1DA",
+   "kind": "2D",
+   "tasks": "2C544",
+   "signed": true,
+   "x": {
+    "unit": "об/мин",
+    "scale": 1,
+    "offset": 0
+   },
+   "y": {
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "v": {
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "name": "Карта дополнительной поправки запроса начала подачи, прочие ненулевые селекторы",
+   "conf": "H",
+   "note": "38DD4 → 02C4F6/4FA → CD1E → 02C6A2/6B6 → сумма 02C6CA. Сток −200…1300; знак нужен; градусный масштаб не подтверждён. Вызовы: 02C6A2,02C6B6."
   },
   {
    "addr": "0x3D3E0",
    "kind": "2D",
-   "name": "Поправка угла = f(обороты, подача) (0)",
+   "name": "Дополнительная поправка начала подачи A, вес 3D478",
    "conf": "M",
    "tasks": "2C544 2C55A",
    "signed": false,
@@ -1813,7 +2059,7 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
@@ -1822,12 +2068,12 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "02C77A→02C7E0→02C7FC; обе составляющие в стоке обнулены. Вызовы: 02C77A."
   },
   {
    "addr": "0x3D42C",
    "kind": "2D",
-   "name": "Поправка угла = f(обороты, подача) (0)",
+   "name": "Дополнительная поправка начала подачи B, вес 3D48C",
    "conf": "M",
    "tasks": "2C544 2C55A",
    "signed": false,
@@ -1837,7 +2083,7 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
@@ -1846,13 +2092,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "02C828→02C864→02C880; обе составляющие в стоке обнулены. Вызовы: 02C828."
   },
   {
    "addr": "0x3D478",
    "kind": "1D",
-   "name": "Весовая кривая (0)",
-   "conf": "M",
+   "name": "Вес карты 3D3E0, масштаб результата /10000",
+   "conf": "H",
    "tasks": "2C544 2C55A",
    "signed": false,
    "x": {
@@ -1862,17 +2108,17 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
    },
    "y": null,
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "коэф.",
+    "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "02C7E0; X=знаковый внутренний CD22; физических единиц X не назначать, сток ноль. Вызовы: 02C7E0."
   },
   {
    "addr": "0x3D48C",
    "kind": "1D",
-   "name": "Весовая кривая (0)",
-   "conf": "M",
+   "name": "Вес карты 3D42C, масштаб результата /10000",
+   "conf": "H",
    "tasks": "2C544 2C55A",
    "signed": false,
    "x": {
@@ -1882,17 +2128,17 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
    },
    "y": null,
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "коэф.",
+    "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "02C864; X=знаковый внутренний CD22 во второй ветке; сток ноль. Вызовы: 02C864."
   },
   {
    "addr": "0x3D720",
    "kind": "1D",
-   "name": "Время послепускового накала = f(ОЖ)?",
-   "conf": "M",
+   "name": "Выдержка в автомате накала, по ОЖ",
+   "conf": "L",
    "tasks": "36AAC 36ABE",
    "signed": false,
    "x": {
@@ -1906,13 +2152,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "036E00→D9D4; 036EF6–036F24 сравнение с прошедшим временем FBFC. Доказан таймер, конкретная стадия и единица тика не удостоверены. Вызовы: 036E00."
   },
   {
    "addr": "0x3D774",
    "kind": "1D",
-   "name": "Время накала = f(ОЖ)?",
-   "conf": "M",
+   "name": "Выдержка второй ветки автомата накала, по ОЖ",
+   "conf": "L",
    "tasks": "36AAC 36ABE",
    "signed": false,
    "x": {
@@ -1926,13 +2172,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "036E54→D9D6; 036E7E сравнивает истекшее время. Не выдавать как универсальное время накала. Вызовы: 036E54."
   },
   {
    "addr": "0x3D7A0",
    "kind": "2D",
-   "name": "Накал = f(напряжение?, ОЖ)?",
-   "conf": "L",
+   "name": "Выдержка накала D9DA по ОЖ и C01A/C00A в разных ветках",
+   "conf": "M",
    "tasks": "36AAC 36ABE",
    "signed": false,
    "x": {
@@ -1950,13 +2196,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "036B88/036B9E/036BF0/036C06; результат сравнивается с таймером. Одна безусловная подпись X «напряжение» не доказана. Вызовы: 036B88,036B9E,036BF0,036C06."
   },
   {
    "addr": "0x3D7C4",
    "kind": "2D",
-   "name": "Накал (0)",
-   "conf": "L",
+   "name": "Условный признак в блоке накала по оборотам и FC36",
+   "conf": "M",
    "tasks": "36AAC 36ABE",
    "signed": false,
    "x": {
@@ -1965,7 +2211,7 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
@@ -1974,13 +2220,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "0371E8; результат используется как логическое условие, не время и не скважность; нули в стоке. Вызовы: 0371E8."
   },
   {
    "addr": "0x3D7DC",
    "kind": "2D",
-   "name": "Накал f(T, ОЖ) (0)",
-   "conf": "L",
+   "name": "Условный признак накала по C004 и ОЖ",
+   "conf": "H",
    "tasks": "36AAC 36ABE",
    "signed": false,
    "x": {
@@ -1998,13 +2244,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "036F72–036F7C: результат проверяется и выставляет бит D9D2; не время накала, сток ноль. Вызовы: 036F72."
   },
   {
    "addr": "0x3D884",
    "kind": "2D",
-   "name": "Накал f(обороты, подача) (0)",
-   "conf": "L",
+   "name": "Условный признак накала по оборотам и C20A",
+   "conf": "M",
    "tasks": "36AAC 36ABE",
    "signed": false,
    "x": {
@@ -2013,8 +2259,8 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
-    "scale": 100,
+    "unit": "",
+    "scale": 1,
     "offset": 0
    },
    "v": {
@@ -2022,13 +2268,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "036B30→C0F4→036F8C, результат в бит D9D2; ось Y не является прямым FC36. Не назначать мг/такт без подтверждения домена C20A. Вызовы: 036F8C."
   },
   {
    "addr": "0x3D936",
    "kind": "2D",
-   "name": "Скважность клапана вихревых заслонок = f(обороты, подача), 0,01 %",
-   "conf": "H",
+   "name": "Штатная команда скважности соленоида вихревых заслонок",
+   "conf": "M",
    "tasks": "15ADC",
    "signed": false,
    "x": {
@@ -2037,22 +2283,22 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
    "v": {
-    "unit": "% скважн.",
-    "scale": 100,
+    "unit": "",
+    "scale": 1,
     "offset": 0
    },
-   "note": "Карта 6 × 6, данные с 0x3D956. Задача 0x15ADC записывает команду скважности в RAM C050. Штатные значения — 0 и 65,00 %. 65 % соответствует команде закрытия заслонок; при 0 % вакуумный привод предположительно отпускается, и заслонки открываются. Обнуление всех ячеек отключает штатное включение. Альтернативные команды в исследованных образах равны нулю. Электрическая диагностика (P1110) не отключается. Только статический анализ; полярность выхода и работа на автомобиле не проверены."
+   "note": "015B3C→C050; 0/6500 = 0/65 % команды. Альтернативные источники 015B26/68/72; OP-COM отделяет этот соленоид, но 65 %=механически закрыто не измерено. Вызовы: 015B3C."
   },
   {
    "addr": "0x3DA70",
    "kind": "1D",
-   "name": "Кривая по ОЖ (0)",
-   "conf": "L",
+   "name": "Условие для автомата C2B6 по температуре ОЖ",
+   "conf": "M",
    "tasks": "24012 24028",
    "signed": false,
    "x": {
@@ -2066,12 +2312,12 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "024554→CC74; проверяется на ноль, влияет на переход 0xC0/0x81 совместно с порогом температуры. Домены выхода не подтверждены. Вызовы: 024554."
   },
   {
    "addr": "0x3DA88",
    "kind": "1D",
-   "name": "Кривая по ОЖ 0…100 % (вентилятор?)",
+   "name": "Нормированная температурная кривая в задаче 0352xx",
    "conf": "L",
    "tasks": "35112 35124 3513E",
    "signed": false,
@@ -2086,12 +2332,12 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "03538E → C0F2/DDD6, 0…10000. Привязки к физическому вентилятору не установлено, знак вопроса лучше заменить наблюдаемой ролью. Вызовы: 03538E."
   },
   {
    "addr": "0x3DAE0",
    "kind": "2D",
-   "name": "Окно контроля отклонения наддува = f(обороты, подача)",
+   "name": "Окно разрешения контроля отклонения наддува",
    "conf": "H",
    "tasks": "1F6B8 1F6D8",
    "signed": false,
@@ -2101,7 +2347,7 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
@@ -2110,12 +2356,12 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "01F782, порог 0x400; дополнительно нужны другие условия. 0/1024 не давление и не предел наддува. Вызовы: 01F782."
   },
   {
    "addr": "0x3DB48",
    "kind": "2D",
-   "name": "Окно контроля EGR/массы воздуха = f(обороты, подача) → P0400",
+   "name": "Окно разрешения контроля отклонения массы воздуха EGR, P0400",
    "conf": "H",
    "tasks": "1EBB6 1EBD0",
    "signed": false,
@@ -2125,7 +2371,7 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
@@ -2134,12 +2380,12 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "01ED2A: FC6A здесь обороты, FC68 здесь копия FC36; 0/1024. Уточнение важно: имена временных RAM-зон меняют смысл между задачами. Вызовы: 01ED2A."
   },
   {
    "addr": "0x3DBEC",
    "kind": "2D",
-   "name": "Окно правдоподобия = f(обороты, подача)",
+   "name": "Окно диагностической ветки 0336xx по оборотам и подаче",
    "conf": "L",
    "tasks": "33294 332A6 332C0",
    "signed": false,
@@ -2149,7 +2395,7 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "offset": 0
    },
    "y": {
-    "unit": "мг",
+    "unit": "мг топлива/такт",
     "scale": 100,
     "offset": 0
    },
@@ -2158,12 +2404,12 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "0336A8→DDFA; >=1024 выставляет бит 0x100 в маске разрешений; конкретную ошибку по одному этому окну не определять. Вызовы: 0336A8."
   },
   {
    "addr": "0x3DC70",
    "kind": "1D",
-   "name": "Линейное масштабирование f(DC26)",
+   "name": "Характеристика внутреннего сигнала CBDE → CBE0",
    "conf": "L",
    "tasks": "20000 20004",
    "signed": false,
@@ -2178,13 +2424,13 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "02037C/020524; 020384 вычитает 0x15A3 и кладёт в специальное окно F400. Физическая величина и signed-поведение за границей 32767 не доказаны. Вызовы: 02037C,020524."
   },
   {
    "addr": "0x3DDBA",
    "kind": "1D",
-   "name": "Замещающая температура f(C004)",
-   "conf": "L",
+   "name": "Кривая температурного порога для ветки управления 0373xx",
+   "conf": "H",
    "tasks": "373B4 373C6 373E0",
    "signed": false,
    "x": {
@@ -2194,169 +2440,11 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
    },
    "y": null,
    "v": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": ""
-  },
-  {
-   "addr": "0x3C3AA",
-   "kind": "scalar",
-   "name": "Потолок уставки наддува (min(уставка, это))",
-   "conf": "H",
-   "signed": true,
-   "v": {
-    "unit": "мбар",
-    "scale": 1,
-    "offset": 0
-   },
-   "min": 1800,
-   "max": 2400,
-   "note": "Сток 2100"
-  },
-  {
-   "addr": "0x3C3B4",
-   "kind": "scalar",
-   "name": "Порог недодува для ошибки пути 0x1D (уставка − факт)",
-   "conf": "H",
-   "signed": true,
-   "v": {
-    "unit": "мбар",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": "Сток 250"
-  },
-  {
-   "addr": "0x3C3B6",
-   "kind": "scalar",
-   "name": "Порог передува для ошибки пути 0x1D (уставка − факт)",
-   "conf": "H",
-   "signed": true,
-   "v": {
-    "unit": "мбар",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": "Сток −150"
-  },
-  {
-   "addr": "0x3C3B2",
-   "kind": "scalar",
-   "name": "Фикс. скважность наддува в аварийном режиме",
-   "conf": "H",
-   "signed": true,
-   "v": {
-    "unit": "% скважн.",
-    "scale": 100,
-    "offset": 0
-   },
-   "note": "Сток 30,00 %"
-  },
-  {
-   "addr": "0x3C3F2",
-   "kind": "scalar",
-   "name": "Скважность наддува: максимум",
-   "conf": "M",
-   "signed": true,
-   "v": {
-    "unit": "% скважн.",
-    "scale": 100,
-    "offset": 0
-   }
-  },
-  {
-   "addr": "0x3B510",
-   "kind": "scalar",
-   "name": "Маска ошибок → аварийный режим (бит 14 = EGR, бит 15 = наддув)",
-   "conf": "H",
-   "signed": false,
-   "hex": true,
-   "v": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": "Сток DB3F"
-  },
-  {
-   "addr": "0x3A68A",
-   "kind": "scalar",
-   "name": "EGR: порог оборотов режима 9 (клапан закрыт выше этих оборотов)",
-   "conf": "H",
-   "signed": true,
-   "v": {
-    "unit": "об/мин",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": "Сток 3600; 0 = EGR закрыт всегда"
-  },
-  {
-   "addr": "0x3A698",
-   "kind": "scalar",
-   "name": "EGR: скважность в режимах «закрыт»",
-   "conf": "H",
-   "signed": true,
-   "v": {
-    "unit": "% скважн.",
-    "scale": 100,
-    "offset": 0
-   },
-   "note": "Сток 1,00 %"
-  },
-  {
-   "addr": "0x3A680",
-   "kind": "scalar",
-   "name": "EGR: порог отклонения воздуха вверх (ошибка P0400)",
-   "conf": "H",
-   "signed": true,
-   "v": {
-    "unit": "мг воздуха",
+    "unit": "°C",
     "scale": 10,
-    "offset": 0
+    "offset": -273.1
    },
-   "note": "Сток 75 мг"
-  },
-  {
-   "addr": "0x3A682",
-   "kind": "scalar",
-   "name": "EGR: порог отклонения воздуха вниз (ошибка P0400)",
-   "conf": "H",
-   "signed": true,
-   "v": {
-    "unit": "мг воздуха",
-    "scale": 10,
-    "offset": 0
-   },
-   "note": "Сток −75 мг"
-  },
-  {
-   "addr": "0x3AFEE",
-   "kind": "scalar",
-   "name": "P0400: флаг включения ошибки",
-   "conf": "H",
-   "signed": false,
-   "v": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": "1 = вкл, 0 = выкл"
-  },
-  {
-   "addr": "0x3B0FE",
-   "kind": "scalar",
-   "name": "Путь 0x1D (наддув): флаг включения ошибки",
-   "conf": "M",
-   "signed": false,
-   "v": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": "1 = вкл"
+   "note": "0374D2→D9F4; разность с порогом плюс 2731 перед сравнением/гистерезисом по ОЖ, не подмена показаний датчика. X=C004 → C0E8 в 03740E–037412. Вызовы: 0374D2."
   }
  ],
  "ck": {
@@ -2367,7 +2455,8 @@ table.t td.n{font-family:var(--mono);white-space:nowrap}
   "K4": 61389,
   "iA": 34353,
   "iB": 61389
- }
+ },
+ "fronteraAuditRevision": "frontera-0281001791-audit-2026-12"
 }</script>
 <script id="defsBuiltinTerrano" type="application/json">{
  "format": "edc15m-defs",
@@ -3819,27 +3908,55 @@ function undo(){undoN(1)}
 /* ---------- defs ---------- */
 function loadDefs(obj,src){
   if(!obj||!Array.isArray(obj.items)) throw new Error('Не похоже на файл описаний (нет items)');
-  S.defs=migrateSwirlDefinition(obj); S.defs.items.forEach(d=>{d.addr=hex(parseAddr(d.addr))});
+  S.defs=obj; S.defs.items.forEach(d=>{d.addr=hex(parseAddr(d.addr))});
   sortDefs(); lsSet(JSON.stringify(S.defs)); S.cur=null; S.sel=null; checkOverlaps();
   setStatus(src);
 }
 function sortDefs(){S.defs.items.sort((a,b)=>parseAddr(a.addr)-parseAddr(b.addr))}
 function builtinDefs(id){return JSON.parse($('#'+ECUS[id||ECU].el).textContent)}
-// Refresh this specific built-in definition, including saved and imported legacy files.
-// Leave every other map and checksum setting unchanged.
-function migrateSwirlDefinition(obj){
-  if(ECU!=='frontera'||!Array.isArray(obj?.items)) return obj;
-  if(obj.ecu && !String(obj.ecu).includes('0281001791')) return obj;
-  const latest=builtinDefs('frontera').items.find(d=>parseAddr(d.addr)===0x3D936);
-  const i=obj.items.findIndex(d=>parseAddr(d.addr)===0x3D936);
-  if(i<0) obj.items.push(latest);
-  else obj.items[i]={...obj.items[i],...latest};
-  return obj;
+
+const FRONTERA_AUDIT_REV = 'frontera-0281001791-audit-2026-12';
+const FRONTERA_LEGACY = {"0X391DA":["049853f1","94159947"],"0X39512":["5a1462b0","a3cbf139"],"0X395BA":["3ed49861","628365b6"],"0X39662":["204820c7","c08ba8e2"],"0X396D4":["367dc19a","63e30617"],"0X397F0":["61ed48cd","a62ae645"],"0X39808":["56e43e8a","8d0c952a"],"0X39886":["7e7ce64a","dadda798"],"0X39C94":["4dd855b6","ea404903"],"0X39F6C":["fdbf3323"],"0X39F84":["fdbf3323"],"0X39F9C":["fdbf3323"],"0X39FB4":["fdbf3323"],"0X39FCC":["fdbf3323"],"0X39FE4":["fdbf3323"],"0X39FFC":["95735d07"],"0X3A04A":["95735d07"],"0X3A098":["95735d07"],"0X3A0E6":["95735d07"],"0X3A134":["95735d07"],"0X3A182":["95735d07"],"0X3A2CE":["245f965e","bf31092b"],"0X3A4D4":["2fdb41f8","b4ca35ba"],"0X3A528":["08045f77","1615a252"],"0X3A5D0":["2975926e","4c3a1c36"],"0X3A680":["5c1a0a2f","6c23c3dd"],"0X3A682":["203e6885","b3b38b68"],"0X3A68A":["a5a3bf97","d8294efa"],"0X3A698":["7c1d28c6","da7ce09f"],"0X3A6C4":["c0694f5e","e2bdedbc"],"0X3A6DC":["b7cdecbd","e9c005e1"],"0X3A744":["cc0e3b56","f36b007e"],"0X3A75C":["3f0bfbb2","81929a00"],"0X3A7C4":["79f76826","a96d4221"],"0X3A7D0":["210e5e3a","7c873e94"],"0X3A81C":["1b495f98","1bd61f46"],"0X3A8C2":["602e5d30","8edd4790"],"0X3AFEE":["486189d9","9a882a59"],"0X3B0FE":["5b471698","d3f519d0"],"0X3B3EC":["35d5dcae","49285fa1"],"0X3B418":["05a68e21","c0d1fb80"],"0X3B4D2":["e0161e13","f7a400b0"],"0X3B510":["8ffca50e","a35700a9"],"0X3B52E":["70b5b7d7","aef9c06e"],"0X3B6F6":["34992bd5","7a14c605"],"0X3B8BE":["117cc54b","46b38cf2"],"0X3B926":["2acbc5db","bf90fe3f"],"0X3B966":["59b2b1f9","c779eb82"],"0X3BA44":["033615af","a26554b8"],"0X3BAAC":["782ddb99","ecdf4836"],"0X3BB14":["27e71531","ea348c8d"],"0X3BC22":["720da49e","dbf0ac20"],"0X3BC3A":["a81baed3","c73e78ee"],"0X3BCB0":["61c50a15","c33bb2f4"],"0X3BD80":["01217e45","60ed9a0a"],"0X3BDE8":["3652d962","9aff682d"],"0X3BE50":["e83ef2cb","f04ed7f2"],"0X3BE90":["0fca080f","4b42f946"],"0X3C21C":["1a3e3154","83050e76"],"0X3C292":["3fc6a8f8","96f5df3c"],"0X3C2A6":["466d5474","d08ba882"],"0X3C2FA":["9dc6d3e5","a78caeb7"],"0X3C3AA":["f105565d","faef5c84"],"0X3C3B2":["1b00ccc8","7965fed4"],"0X3C3B4":["3a52ce48","aa308477"],"0X3C3B6":["3d82ac50","dfa2b065"],"0X3C3F2":["c6732911","ed5a242a"],"0X3C3FC":["2c8d2f43","5bd04e40"],"0X3C46E":["3fe305cc","d6065cfd"],"0X3C524":["3592ae07","e6b2fa1f"],"0X3C5A8":["20ed5ce4","d9434fe0"],"0X3C5D4":["55eeee87","8754cb57"],"0X3C79C":["70b5c976","d02c0d77"],"0X3C7E0":["d5e13d85","e7f718ce"],"0X3C876":["10e00ee6","4eadfff7"],"0X3CB54":["208bfd73","e0bbf1eb"],"0X3CBA2":["b9ec788e","e3d46bb3"],"0X3CBF0":["83f90afd","aa931c5b"],"0X3CC08":["a78dcce2","d7998147"],"0X3CD00":["38099381","6fee70b0"],"0X3CDF8":["d12141f0","e50aba26"],"0X3CEFC":["a10c8bc1","a5e04e81"],"0X3CF50":["1efd3b33","cd944871"],"0X3CFA4":["96365bb7","fa8d4ea2"],"0X3D09C":["ba8f562d","ce2844a3"],"0X3D102":["47798835","c537d2bd"],"0X3D3E0":["3218265c","55d9aba1"],"0X3D42C":["3218265c","55d9aba1"],"0X3D478":["582d5399","c14c3292"],"0X3D48C":["582d5399","c14c3292"],"0X3D720":["4c34ea91","7be53055"],"0X3D774":["721c7b52","733b3816"],"0X3D7A0":["6a233a29","da0e82c6"],"0X3D7C4":["493bba5e","ba51c892"],"0X3D7DC":["a654a5ab","e77ae35a"],"0X3D884":["9c5ddaad","d5f06838"],"0X3D936":["40e2ecbb","7f99f8ac","b3276287","cf142ab7"],"0X3DA70":["00a635fc","110c1d8b"],"0X3DA88":["9715e9db","d5ef9665"],"0X3DAE0":["08242b00","92916f63"],"0X3DB48":["70d6d42d","f6985325"],"0X3DBEC":["300f546c","d17c89d0"],"0X3DC70":["95a22c7c","ab1e3822"],"0X3DDBA":["4c89c658","86af183c"]};
+const FRONTERA_LEGACY_FIELDS = ['kind','name','conf','tasks','signed','x','y','v','note','hex','nx','ny','min','max'];
+function fronteraLegacyFingerprint(d){
+  const obj={};
+  for(const k of FRONTERA_LEGACY_FIELDS) if(Object.hasOwn(d,k)) obj[k]=d[k];
+  const str=JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+  let hash=2166136261;
+  for(const byte of new TextEncoder().encode(str)) hash=Math.imul(hash^byte,16777619)>>>0;
+  return hash.toString(16).padStart(8,'0');
 }
+function migrateSavedFrontera(obj, original){
+  if(ECU!=='frontera'||!Array.isArray(obj?.items)||obj.fronteraAuditRevision===FRONTERA_AUDIT_REV) return obj;
+  if(obj.ecu&&!String(obj.ecu).includes('0281001791')) return obj;
+  const fresh=builtinDefs('frontera');
+  const freshByAddr=new Map(fresh.items.map(d=>[parseAddr(d.addr),d]));
+  const retained=new Set(obj.items.map(d=>parseAddr(d.addr)));
+  const allLegacy=Object.keys(FRONTERA_LEGACY).every(k=>retained.has(parseAddr(k)));
+  let updated=0;
+  const items=obj.items.map(d=>{
+    const addr=parseAddr(d.addr), key=hex(addr).toUpperCase();
+    if(!FRONTERA_LEGACY[key]?.includes(fronteraLegacyFingerprint(d))) return d;
+    const replacement=freshByAddr.get(addr);
+    if(!replacement) return d;
+    updated++;
+    return {...d,...replacement};
+  });
+  if(allLegacy&&updated){
+    for(const d of fresh.items) if(!retained.has(parseAddr(d.addr))) items.push(d);
+  }
+  if(!updated) return obj;
+  try {
+    const key='edc15m_defs_v1_before_frontera_audit';
+    if(localStorage.getItem(key)===null) localStorage.setItem(key,original);
+  } catch(e){}
+  return {...obj,items,fronteraAuditRevision:FRONTERA_AUDIT_REV};
+}
+
 function selectEcu(id,msg){
   ECU=ECUS[id]?id:'frontera'; const sel=$('#ecuSel'); if(sel) sel.value=ECU;
   try{localStorage.setItem('edc15m_ecu',ECU)}catch(e){}
-  let d=null; const ls=lsGet(); if(ls){try{d=JSON.parse(ls)}catch(e){d=null}}
+  let d=null; const ls=lsGet(); if(ls){try{d=migrateSavedFrontera(JSON.parse(ls),ls)}catch(e){d=null}}
   try{loadDefs(d||builtinDefs(),d?'описания из прошлой сессии (браузер)':'встроенные описания')}catch(e){loadDefs(builtinDefs(),'встроенные описания')}
   S.scan=null; if(msg) setStatus(msg);
 }
@@ -3888,8 +4005,7 @@ function renderList(){
   const items=S.defs.items.filter(d=>(S.tab==='scal')===(d.kind==='scalar'));
   let h='';
   for(const d of items){
-    const source=d.addr+' '+(d.name||'')+' '+(d.tasks||'')+' '+(d.note||'');
-    const hay=(source+' '+(window.__edcLang?.tr(source)||'')).toLowerCase();
+    const hay=(d.addr+' '+(d.name||'')+' '+(d.tasks||'')+' '+(d.note||'')).toLowerCase();
     if(q&&!hay.includes(q))continue; if(cf&&d.conf!==cf)continue;
     const ch=itemChanged(d); if(oc&&!ch)continue;
     let size=d.kind; if(S.main&&d.kind!=='scalar'){const g=geom(d,S.main);size=g?`${g.kind} ${g.nx}×${g.ny}`:'<span style="color:var(--bad)">нет заголовка</span>'}
@@ -4184,7 +4300,7 @@ $('#fMain').onchange=async e=>{const f=e.target.files[0];if(!f)return;const b=aw
   S.main=b;S.mainName=f.name;S.undo=[];S.scan=null;S.log.push({t:new Date().toLocaleTimeString(),label:'Открыт '+f.name,n:0,first:0,detail:[]});
   const sw=detectEcu(b); if(!S.cmp&&!sw) setStatus('Совет: откройте стоковый файл в «Сравнить с», чтобы видеть изменения'); checkOverlaps(); renderAll()};
 $('#fCmp').onchange=async e=>{const f=e.target.files[0];if(!f)return;S.cmp=await readFile(f);S.cmpName=f.name;renderAll()};
-$('#fDefs').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{loadDefs(JSON.parse(new TextDecoder().decode(await readFile(f))),'описания загружены из '+f.name);renderAll()}catch(err){alert('Не удалось загрузить описания: '+err.message)}};
+$('#fDefs').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const imported=JSON.parse(new TextDecoder().decode(await readFile(f)));if(ECU==='frontera'&&Array.isArray(imported?.items)) imported.fronteraAuditRevision=FRONTERA_AUDIT_REV;loadDefs(imported,'описания загружены из '+f.name);renderAll()}catch(err){alert('Не удалось загрузить описания: '+err.message)}};
 $('#bDefsSave').onclick=()=>download('edc15m_defs.json',JSON.stringify(S.defs,null,1),'application/json');
 $('#bDefsReset').onclick=()=>{if(!confirmInline('Заменить текущие описания встроенными? Ваши добавленные описания пропадут (сохраните их перед этим).'))return;loadDefs(builtinDefs(),'встроенные описания');renderAll()};
 $('#bUndo').onclick=()=>undoN(1);
@@ -4228,7 +4344,8 @@ window.__edc={S,parseHeader,geom,writeWords,applyOp,undo,sum16};
    dialog and CSV export is translated through the phrase table below. Switching back to
    Russian restores the original text. */
 (function(){
-  const PAIRS = [["Скважность клапана вихревых заслонок = f(обороты, подача), 0,01 %", "Swirl flap solenoid duty = f(rpm, fuel), 0.01 %"], ["Карта 6 × 6, данные с 0x3D956. Задача 0x15ADC записывает команду скважности в RAM C050. Штатные значения — 0 и 65,00 %. 65 % соответствует команде закрытия заслонок; при 0 % вакуумный привод предположительно отпускается, и заслонки открываются. Обнуление всех ячеек отключает штатное включение. Альтернативные команды в исследованных образах равны нулю. Электрическая диагностика (P1110) не отключается. Только статический анализ; полярность выхода и работа на автомобиле не проверены.", "6 x 6 map, data at 0x3D956. Task 0x15ADC writes the duty command to RAM C050. Stock values are 0 and 65.00 %. 65 % commands flap closure; 0 % is expected to release the vacuum actuator and open the flaps. Zero all map cells to disable normal activation. Alternate commands are zero in the analyzed images. Electrical diagnostics (P1110) are not disabled. Static analysis only; output polarity and behavior not verified on the vehicle."], ["EDC15M редактор карт", "EDC15M map editor"], ["EDC15M · редактор карт", "EDC15M · map editor"], ["Прошивка:", "Firmware:"], ["Сравнить с (сток):", "Compare with (stock):"], ["Отменить", "Undo"], ["Пересчитать сумму", "Recalculate checksum"], ["Проверить сумму", "Verify checksum"], ["Сохранить файл", "Save file"], ["CSV изменений", "Changes CSV"], ["Описания:", "Definitions:"], ["Сохранить описания", "Save definitions"], ["Встроенные", "Built-in"], ["Карты", "Maps"], ["Значения", "Values"], ["Поиск", "Scan"], ["Журнал", "Log"], ["адрес, название, задача", "address, name, task"], ["все", "all"], ["только изменённые", "changed only"], ["Откройте файл прошивки (256 КБ). Для подсветки изменений откройте и стоковый файл в поле «Сравнить с».", "Open a firmware file (256 KB). To highlight changes, also open the stock file in “Compare with”."], ["Запись вне калибровки 0x38000–0x3FFFF запрещена: ", "Writing outside calibration 0x38000–0x3FFFF is not allowed: "], ["Значение вне 16 бит: ", "Value outside 16 bits: "], ["Нет открытого файла", "No file open"], ["Блок контрольной суммы не найден (нет маркера 55 55 00 00 56 56). Файл не распознан.", "Checksum block not found (no 55 55 00 00 56 56 marker). File not recognised."], ["блок ", "block "], ["уже верна", "already correct"], ["Проверка контрольной суммы", "Checksum check"], [" (по CFG, без маркера)", " (by CFG, no marker)"], ["ЕСТЬ расхождения — нажмите «Пересчитать сумму».", "MISMATCH found — press “Recalculate checksum”."], ["Все блоки верны.", "All blocks are correct."], ["Контрольная сумма уже верна, менять нечего.", "Checksum is already correct, nothing to change."], ["Пересчёт контрольной суммы (", "Checksum recalculation ("], [" бл.)", " blk)"], ["Контрольная сумма пересчитана", "Checksum recalculated"], [" (по CFG)", " (by CFG)"], ["Теперь можно сохранять файл.", "You can now save the file."], ["Отмена: ", "Undo: "], ["Отменять нечего", "Nothing to undo"], ["Не похоже на файл описаний (нет items)", "Does not look like a definitions file (no items)"], [" и ", " and "], ["шагов отмены: ", "undo steps: "], ["файл ", "file "], ["сумма байт (Galletto) ", "byte sum (Galletto) "], ["Сумма байт (Galletto): ", "Byte sum (Galletto): "], ["сравнение ", "compare "], ["отличается байт: ", "bytes differ: "], ["описаний: ", "definitions: "], ["перекрытие описаний: ", "overlapping definitions: "], ["нет заголовка", "no header"], ["изм.", "chg"], ["(без названия)", "(unnamed)"], ["Ничего не найдено", "Nothing found"], ["Изменений пока не было", "No changes yet"], [" сл.", " w"], ["Сначала откройте прошивку", "Open a firmware file first"], ["Все места калибровки, где читается корректный заголовок карты. Найдено ", "All calibration locations with a valid map header. Found "], [", из них без описания ", ", without definition "], [". Без описания ≠ неиспользуемая: часть карт код берёт через указатели в ОЗУ.", ". Undefined ≠ unused: some maps are fetched by the code through pointers in RAM."], ["описана", "defined"], ["новая", "new"], ["ось X ", "X axis "], [", ось Y ", ", Y axis "], ["Выберите карту слева или добавьте новую.", "Select a map on the left or add a new one."], ["По этому адресу в открытом файле нет корректного заголовка карты. Исправьте адрес в описании ниже или удалите описание.", "There is no valid map header at this address in the open file. Fix the address in the definition below or delete the definition."], ["значение", "value"], ["сырое ", "raw "], ["было ", "was "], ["вне пределов описания", "outside definition limits"], ["сырые числа", "raw numbers"], ["разница в %", "difference in %"], ["данные ", "data "], ["значения: ", "values: "], ["сырые", "raw"], [" (сырое / ", " (raw / "], ["пределы ", "limits "], ["задачи ", "tasks "], ["Выделено ячеек: ", "Selected cells: "], ["Выделить всё", "Select all"], ["число", "number"], ["Число для операции", "Number for operation"], ["= задать", "= set"], ["− убавить", "− subtract"], ["+ прибавить", "+ add"], ["вернуть из сравнения", "restore from compare"], ["Выделение: протяните мышью или Shift+клик. Двойной клик по ячейке — ввести значение. Если поле числа пустое, «+» и «−» прибавляют/убавляют 1. Числа операций в тех же единицах, что на экране (галочка «сырые числа» переключает). Для «± %» введите, например, 15 или −5.", "Selection: drag with the mouse or Shift+click. Double-click a cell to enter a value. If the number field is empty, “+” and “−” add/subtract 1. Operation numbers are in the units shown on screen (the “raw numbers” checkbox switches). For “± %” enter e.g. 15 or −5."], ["Редактируемый файл: ", "Edited file: "], ["Сравнение: ", "Compare: "], ["в редактируемом ", "in edited file "], ["Сначала выделите ячейки", "Select cells first"], ["Введите число", "Enter a number"], ["Результат вне диапазона −32768…32767", "Result out of range −32768…32767"], ["Результат вне диапазона 0…65535", "Result out of range 0…65535"], ["возврат из сравнения", "restore from compare"], [" яч.)", " cells)"], ["Внимание: ", "Warning: "], [" ячеек вне пределов, заданных в описании (", " cells outside the definition limits ("], ["). Они выделены красным.", "). They are highlighted in red."], ["Вне диапазона 16 бит", "Out of 16-bit range"], ["новое", "new"], ["Записать", "Write"], ["Описание", "Definition"], ["Отдельные значения", "Single values"], ["Не карты, а одиночные константы калибровки. Значение вводится в показанных единицах; маска — в hex.", "Not maps but single calibration constants. Enter values in the units shown; masks in hex."], ["Адрес", "Address"], ["Что это", "Description"], ["Сейчас", "Current"], ["В сравнении", "In compare"], ["Неверное значение", "Invalid value"], ["Значение вне пределов описания (", "Value outside definition limits ("], ["). Всё равно записать?", "). Write anyway?"], ["Без описания", "Undefined"], ["без описания", "undefined"], ["ID оси X ", "X axis ID "], ["ID оси Y ", "Y axis ID "], ["Добавить в описания", "Add to definitions"], ["Добавить карту или значение", "Add a map or value"], ["например 3BB40", "e.g. 3BB40"], ["как есть (заголовок или данные)", "as is (header or data)"], ["из Titanium/WinOLS (данные −2)", "from Titanium/WinOLS (data −2)"], ["Найти карту", "Find map"], ["Добавить как одиночное значение", "Add as single value"], ["Без заголовка: ", "Without header: "], ["данные с ", "data from "], ["Добавить как таблицу без осей", "Add as table without axes"], ["Неверный адрес", "Invalid address"], ["заголовок по этому адресу", "header at this address"], ["адрес — начало данных, заголовок найден выше", "address is the data start, header found above"], ["адрес внутри данных карты", "address is inside map data"], ["Заголовок карты не найден. Если это таблица без осей — используйте строку «Без заголовка», если одно число — «одиночное значение».", "Map header not found. For a table without axes use the “Without header” row, for a single number use “single value”."], [": заголовок ", ": header "], [", данные ", ", data "], ["Уже описана: ", "Already defined: "], ["Открыть", "Open"], ["Добавить", "Add"], ["Адрес должен быть чётным и внутри 0x38000–0x3FFFF", "Address must be even and within 0x38000–0x3FFFF"], ["Проверьте адрес и размеры (адрес чётный, внутри калибровки)", "Check address and size (even address, inside calibration)"], ["Описание с этим адресом уже есть", "A definition with this address already exists"], ["Внимание: описания перекрываются: ", "Warning: definitions overlap: "], ["единица", "unit"], ["делитель", "divisor"], ["смещение", "offset"], ["Изменить описание", "Edit definition"], [" (данные)", " (data)"], [" (заголовок)", " (header)"], ["Название", "Name"], ["Уверенность", "Confidence"], ["Знаковые числа", "Signed values"], ["да (−32768…32767)", "yes (−32768…32767)"], ["нет (0…65535)", "no (0…65535)"], ["Размер X × Y", "Size X × Y"], ["Значения: ед. / делитель / смещение", "Values: unit / divisor / offset"], ["Ось X: ед. / делитель / смещение", "X axis: unit / divisor / offset"], ["Ось Y: ед. / делитель / смещение", "Y axis: unit / divisor / offset"], ["Пределы (в единицах)", "Limits (in units)"], ["мин.", "min"], ["макс.", "max"], ["за ними — красный", "outside shown in red"], ["Показывать в hex", "Show as hex"], ["нет", "no"], ["да", "yes"], ["Комментарий", "Comment"], ["Физическое значение = сырое / делитель + смещение. Пример: подача 0,01 мг → делитель 100; температура 0,1 K → делитель 10, смещение −273,1.", "Physical value = raw / divisor + offset. Example: fuel 0.01 mg → divisor 100; temperature 0.1 K → divisor 10, offset −273.1."], ["Сохранить описание", "Save definition"], ["Закрыть", "Close"], ["Удалить описание", "Delete definition"], ["Такой адрес уже описан", "This address is already defined"], ["По этому адресу нет заголовка карты", "No map header at this address"], ["? Данные в прошивке не меняются.", "? Firmware data is not changed."], ["Изменений в этой сессии нет.", "No changes in this session."], ["Журнал правок этой сессии", "Edit log of this session"], ["Время", "Time"], ["Действие", "Action"], ["Слов", "Words"], ["Детали", "Details"], ["Размер ", "Size "], [" байт, ожидается ", " bytes, expected "], [". Всё равно открыть?", ". Open anyway?"], ["Открыт ", "Opened "], ["Совет: откройте стоковый файл в «Сравнить с», чтобы видеть изменения", "Tip: open the stock file in “Compare with” to see changes"], ["описания загружены из ", "definitions loaded from "], ["Не удалось загрузить описания: ", "Could not load definitions: "], ["Заменить текущие описания встроенными? Ваши добавленные описания пропадут (сохраните их перед этим).", "Replace current definitions with the built-in ones? Definitions you added will be lost (save them first)."], ["встроенные описания", "built-in definitions"], ["ВНИМАНИЕ: контрольная сумма НЕ пересчитана. Нажмите «Пересчитать сумму» перед заливкой.", "WARNING: the checksum has NOT been recalculated. Press “Recalculate checksum” before flashing."], ["Файл сохранён как ", "File saved as "], ["Нужны оба файла: прошивка и файл сравнения", "Both files are needed: firmware and compare file"], ["адрес;карта;название;x;y;было;стало;было_физ;стало_физ;изменение_%", "address;map;name;x;y;old;new;old_phys;new_phys;change_%"], ["описания из прошлой сессии (браузер)", "definitions from previous session (browser)"], ["об/мин", "rpm"], ["мг воздуха", "mg air"], ["мг", "mg"], ["мбар", "mbar"], ["% педали", "% pedal"], ["% скважн.", "% duty"], ["коэф.", "factor"], ["Сток ", "Stock "], ["1 = вкл, 0 = выкл", "1 = on, 0 = off"], ["1 = вкл", "1 = on"], ["0 = EGR закрыт всегда", "0 = EGR always closed"], ["Потолок уставки наддува (min(уставка, это))", "Boost setpoint ceiling (min(setpoint, this))"], ["Порог недодува для ошибки пути 0x1D (уставка − факт)", "Underboost threshold for path 0x1D fault (setpoint − actual)"], ["Порог передува для ошибки пути 0x1D (уставка − факт)", "Overboost threshold for path 0x1D fault (setpoint − actual)"], ["Фикс. скважность наддува в аварийном режиме", "Fixed boost duty in limp mode"], ["Скважность наддува: максимум", "Boost duty: maximum"], ["Маска ошибок → аварийный режим (бит 14 = EGR, бит 15 = наддув)", "Fault mask → limp mode (bit 14 = EGR, bit 15 = boost)"], ["EGR: порог оборотов режима 9 (клапан закрыт выше этих оборотов)", "EGR: mode 9 rpm threshold (valve closed above this rpm)"], ["EGR: скважность в режимах «закрыт»", "EGR: duty in “closed” modes"], ["EGR: порог отклонения воздуха вверх (ошибка P0400)", "EGR: upper air deviation threshold (P0400 fault)"], ["EGR: порог отклонения воздуха вниз (ошибка P0400)", "EGR: lower air deviation threshold (P0400 fault)"], ["P0400: флаг включения ошибки", "P0400: fault enable flag"], ["Путь 0x1D (наддув): флаг включения ошибки", "Path 0x1D (boost): fault enable flag"], ["Адрес карты = начало заголовка (слово ID оси X). Данные лежат построчно по X: индекс = x*ny + y.", "Map address = start of header (X axis ID word). Data is stored row by row along X: index = x*ny + y."], ["Аварийный ограничитель момента (30 мг): неисправность педали/датчиков", "Limp-mode torque limiter (30 mg): pedal/sensor fault"], ["Аварийный потолок подачи = f(обороты), набор 1", "Limp-mode fuel ceiling = f(rpm), set 1"], ["Аварийный потолок подачи = f(обороты), набор 2", "Limp-mode fuel ceiling = f(rpm), set 2"], ["Вес 0x3C524 = f(атм. давление)", "Weight of 0x3C524 = f(atm. pressure)"], ["Вес 0x3CBA2 = f(ОЖ) (0)", "Weight of 0x3CBA2 = f(coolant) (0)"], ["Вес 0x3CFA4 = f(ОЖ)", "Weight of 0x3CFA4 = f(coolant)"], ["Вес 0x3D09C = f(атм. давление)", "Weight of 0x3D09C = f(atm. pressure)"], ["Вес отклонения наддува для EGR (0)", "Boost deviation weight for EGR (0)"], ["Весовая кривая (0)", "Weighting curve (0)"], ["Время накала = f(ОЖ)?", "Glow time = f(coolant)?"], ["Время послепускового накала = f(ОЖ)?", "Post-start glow time = f(coolant)?"], ["Добавка к наддуву = f(обороты, атм.) × C1D8 (нули)", "Boost offset = f(rpm, atm.) × C1D8 (zeros)"], ["Добавка к углу = f(обороты, канал 2) (0)", "Timing offset = f(rpm, channel 2) (0)"], ["Добавка к уставке EGR = f(обороты, ОЖ): на холодном EGR закрыт", "EGR setpoint offset = f(rpm, coolant): EGR closed when cold"], ["Дымовой ограничитель = f(обороты, масса воздуха), РАБОЧАЯ копия  [Titanium: Injection at part throttle]", "Smoke limiter = f(rpm, air mass), ACTIVE copy  [Titanium: Injection at part throttle]"], ["Дымовой ограничитель «ext» = f(обороты, воздух), подмешивается с коэф. 0x3B926 (=0)  [Titanium: Injection ext]", "Smoke limiter “ext” = f(rpm, air), blended with factor 0x3B926 (=0)  [Titanium: Injection ext]"], ["Замена ext-ограничителя при недостоверном ДМРВ (0)", "Substitute ext limiter when MAF implausible (0)"], ["Замена дымового ограничителя при недостоверном ДМРВ (60 мг)", "Substitute smoke limiter when MAF implausible (60 mg)"], ["Замещающая температура f(C004)", "Substitute temperature f(C004)"], ["Замещающее значение массы воздуха", "Substitute air mass value"], ["Замещающее значение массы воздуха 2", "Substitute air mass value 2"], ["Запрос водителя: подача = f(обороты, педаль %)  [Titanium: Fuel during acceleration]", "Driver demand: fuel = f(rpm, pedal %)  [Titanium: Fuel during acceleration]"], ["Запрос угла начала подачи в VP44 = f(обороты, подача)", "VP44 start-of-injection request = f(rpm, fuel)"], ["Коэффициент подмешивания ext-ограничителей = f(C118), в стоке все 0", "Blend factor for ext limiters = f(C118), all 0 in stock"], ["Коэффициент уставки EGR = f(обороты, температура)", "EGR setpoint factor = f(rpm, temperature)"], ["Коэффициент уставки наддува = f(температура) (1,0)", "Boost setpoint factor = f(temperature) (1.0)"], ["Кривая f(C206) (2,50)", "Curve f(C206) (2.50)"], ["Кривая f(DC5C)", "Curve f(DC5C)"], ["Кривая f(DC98) (1,0)", "Curve f(DC98) (1.0)"], ["Кривая по ОЖ (0)", "Coolant curve (0)"], ["Кривая по ОЖ 0…100 % (вентилятор?)", "Coolant curve 0…100 % (fan?)"], ["Кривая по ОЖ 40,8…8,0 (ХХ/пуск?)", "Coolant curve 40.8…8.0 (idle/start?)"], ["Кривая по отклонению наддува для EGR (0)", "Boost deviation curve for EGR (0)"], ["Кривая-константа 5100 об/мин", "Constant curve 5100 rpm"], ["Линейное масштабирование f(DC26)", "Linear scaling f(DC26)"], ["Накал (0)", "Glow (0)"], ["Накал = f(напряжение?, ОЖ)?", "Glow = f(voltage?, coolant)?"], ["Накал f(T, ОЖ) (0)", "Glow f(T, coolant) (0)"], ["Накал f(обороты, подача) (0)", "Glow f(rpm, fuel) (0)"], ["Ограничение/линеаризация скважности наддува", "Boost duty limit/linearisation"], ["Ограничитель момента (подача по оборотам), РАБОЧАЯ копия  [Titanium: Torque limiter 2]", "Torque limiter (fuel vs rpm), ACTIVE copy  [Titanium: Torque limiter 2]"], ["Ограничитель момента «ext», подмешивается с коэф. 0x3B926 (=0)  [Titanium: Torque limiter 1]", "Torque limiter “ext”, blended with factor 0x3B926 (=0)  [Titanium: Torque limiter 1]"], ["Окно контроля EGR/массы воздуха = f(обороты, подача) → P0400", "EGR/air mass monitoring window = f(rpm, fuel) → P0400"], ["Окно контроля отклонения наддува = f(обороты, подача)", "Boost deviation monitoring window = f(rpm, fuel)"], ["Окно обороты × подача 0/65,00 → C050", "rpm × fuel window 0/65.00 → C050"], ["Окно правдоподобия = f(обороты, подача)", "Plausibility window = f(rpm, fuel)"], ["Опережение на высоте = f(обороты, подача)", "Altitude timing advance = f(rpm, fuel)"], ["Опережение при холодном пуске = f(обороты, подача)", "Cold start timing advance = f(rpm, fuel)"], ["Опорный наддув для EGR (0)", "Reference boost for EGR (0)"], ["Переворот скважности EGR: 100 % − x", "EGR duty inversion: 100 % − x"], ["Пилотная скважность клапана наддува = f(обороты, подача), 0,01 %", "Boost valve pilot duty = f(rpm, fuel), 0.01 %"], ["Поправка ДМРВ = f(T, атм.) (1,0)", "MAF correction = f(T, atm.) (1.0)"], ["Поправка предела подачи = f(обороты, ОЖ)", "Fuel limit correction = f(rpm, coolant)"], ["Поправка угла = f(обороты, подача) (0)", "Timing correction = f(rpm, fuel) (0)"], ["Поправка угла = f(обороты, температура C242)", "Timing correction = f(rpm, temperature C242)"], ["Поправка уставки EGR по атм. давлению", "EGR setpoint correction for atm. pressure"], ["Поправка уставки ХХ = f(C01A)", "Idle setpoint correction = f(C01A)"], ["Потолок суммы поправок угла (16,00)", "Ceiling for summed timing corrections (16.00)"], ["Похоже на уставку оборотов ХХ = f(ОЖ, температура воздуха)", "Likely idle speed setpoint = f(coolant, air temperature)"], ["Похоже: момент трения = f(обороты, ОЖ)", "Likely: friction torque = f(rpm, coolant)"], ["Похоже: пересчёт момент ↔ подача", "Likely: torque ↔ fuel conversion"], ["Похоже: подача → момент = f(обороты, подача)", "Likely: fuel → torque = f(rpm, fuel)"], ["Пусковая подача = f(обороты, ОЖ)", "Start fuel = f(rpm, coolant)"], ["Регулятор ХХ / моментная карта = f(обороты, E23C)", "Idle controller / torque map = f(rpm, E23C)"], ["Связано с ХХ = f(E034) (0)", "Idle related = f(E034) (0)"], ["Связано с давлением наддува = f(обороты, DDC4)", "Boost pressure related = f(rpm, DDC4)"], ["Связано с пуском = f(ОЖ)", "Start related = f(coolant)"], ["Смещение по атм. давлению для защиты от перегрева (0)", "Atm. pressure offset for over-temperature protection (0)"], ["Снижение подачи = f(обороты, подача) × (C242 − порог)/4096 (по температуре)", "Fuel derating = f(rpm, fuel) × (C242 − threshold)/4096 (temperature)"], ["Снижение подачи при перегреве = f(ОЖ+смещение, C2B0)", "Over-temperature fuel derating = f(coolant+offset, C2B0)"], ["Снижение подачи при перегреве = f(температура C006, C2B0)", "Over-temperature fuel derating = f(temperature C006, C2B0)"], ["Снижение уставки наддува на высоте = f(обороты, подача)", "Altitude boost setpoint reduction = f(rpm, fuel)"], ["Угол, канал 2 = f(обороты, подача) (0)", "Timing, channel 2 = f(rpm, fuel) (0)"], ["Угол, канал 2, часть = f(обороты, подача) (0)", "Timing, channel 2, part = f(rpm, fuel) (0)"], ["Уставка EGR по массе воздуха = f(обороты, подача), 0,1 мг/такт  [Titanium: Phase of injection — подпись неверна]", "EGR air mass setpoint = f(rpm, fuel), 0.1 mg/stroke  [Titanium: Phase of injection — label is wrong]"], ["Уставка наддува, база = f(обороты, подача)  [Titanium: Turbo pressure]", "Boost setpoint, base = f(rpm, fuel)  [Titanium: Turbo pressure]"], ["Характеристика ДМРВ (сырое → расход)", "MAF characteristic (raw → flow)"], ["Блок:", "ECU:"], ["Определён блок: ", "ECU detected: "], ["Блок: ", "ECU: "], ["Карта f(", "Map f("], ["Кривая f(", "Curve f("], ["обороты", "rpm"], ["педаль", "pedal"], ["атм. давление", "atm. pressure"], ["подача", "fuel"], ["Рабочий набор данных 0x38000; второй набор 0x00000–0x07FFF код не использует.", "Working dataset 0x38000; the second set at 0x00000–0x07FFF is not used by the code."], ["Запрос водителя = f(обороты, педаль)  [Titanium: fuel during acceleration]", "Driver demand = f(rpm, pedal)  [Titanium: fuel during acceleration]"], ["Ограничитель подачи = f(атм. давление, обороты)  [Titanium: torque limiter, 4 кривые]", "Fuel limit = f(atm. pressure, rpm)  [Titanium: torque limiter, 4 curves]"], ["Ограничитель дыма = f(обороты, масса воздуха)", "Smoke limiter = f(rpm, air mass)"], ["Вход ограничителя дыма (поправка по температуре, в стоке 1:1)", "Smoke limiter input (temperature correction, 1:1 in stock)"], ["Пусковая подача = f(обороты, температура)", "Start fuel = f(rpm, temperature)"], ["Поправка по температуре топлива", "Fuel temperature correction"], ["Подача → уставка положения дозатора ТНВД  [Titanium: injection (Ext.)]", "Fuel → pump metering position setpoint  [Titanium: injection (Ext.)]"], ["[Titanium: phase of injection], процесс #45 вместе с другими картами впрыска", "[Titanium: phase of injection], process #45 with other injection maps"], ["Знаковые значения, похоже на угол впрыска", "Signed values, looks like injection timing"]];
+  const PAIRS = [["EDC15M редактор карт", "EDC15M map editor"], ["EDC15M · редактор карт", "EDC15M · map editor"], ["Прошивка:", "Firmware:"], ["Сравнить с (сток):", "Compare with (stock):"], ["Отменить", "Undo"], ["Пересчитать сумму", "Recalculate checksum"], ["Проверить сумму", "Verify checksum"], ["Сохранить файл", "Save file"], ["CSV изменений", "Changes CSV"], ["Описания:", "Definitions:"], ["Сохранить описания", "Save definitions"], ["Встроенные", "Built-in"], ["Карты", "Maps"], ["Значения", "Values"], ["Поиск", "Scan"], ["Журнал", "Log"], ["адрес, название, задача", "address, name, task"], ["все", "all"], ["только изменённые", "changed only"], ["Откройте файл прошивки (256 КБ). Для подсветки изменений откройте и стоковый файл в поле «Сравнить с».", "Open a firmware file (256 KB). To highlight changes, also open the stock file in “Compare with”."], ["Запись вне калибровки 0x38000–0x3FFFF запрещена: ", "Writing outside calibration 0x38000–0x3FFFF is not allowed: "], ["Значение вне 16 бит: ", "Value outside 16 bits: "], ["Нет открытого файла", "No file open"], ["Блок контрольной суммы не найден (нет маркера 55 55 00 00 56 56). Файл не распознан.", "Checksum block not found (no 55 55 00 00 56 56 marker). File not recognised."], ["блок ", "block "], ["уже верна", "already correct"], ["Проверка контрольной суммы", "Checksum check"], [" (по CFG, без маркера)", " (by CFG, no marker)"], ["ЕСТЬ расхождения — нажмите «Пересчитать сумму».", "MISMATCH found — press “Recalculate checksum”."], ["Все блоки верны.", "All blocks are correct."], ["Контрольная сумма уже верна, менять нечего.", "Checksum is already correct, nothing to change."], ["Пересчёт контрольной суммы (", "Checksum recalculation ("], [" бл.)", " blk)"], ["Контрольная сумма пересчитана", "Checksum recalculated"], [" (по CFG)", " (by CFG)"], ["Теперь можно сохранять файл.", "You can now save the file."], ["Отмена: ", "Undo: "], ["Отменять нечего", "Nothing to undo"], ["Не похоже на файл описаний (нет items)", "Does not look like a definitions file (no items)"], [" и ", " and "], ["шагов отмены: ", "undo steps: "], ["файл ", "file "], ["сумма байт (Galletto) ", "byte sum (Galletto) "], ["Сумма байт (Galletto): ", "Byte sum (Galletto): "], ["сравнение ", "compare "], ["отличается байт: ", "bytes differ: "], ["описаний: ", "definitions: "], ["перекрытие описаний: ", "overlapping definitions: "], ["нет заголовка", "no header"], ["изм.", "chg"], ["(без названия)", "(unnamed)"], ["Ничего не найдено", "Nothing found"], ["Изменений пока не было", "No changes yet"], [" сл.", " w"], ["Сначала откройте прошивку", "Open a firmware file first"], ["Все места калибровки, где читается корректный заголовок карты. Найдено ", "All calibration locations with a valid map header. Found "], [", из них без описания ", ", without definition "], [". Без описания ≠ неиспользуемая: часть карт код берёт через указатели в ОЗУ.", ". Undefined ≠ unused: some maps are fetched by the code through pointers in RAM."], ["описана", "defined"], ["новая", "new"], ["ось X ", "X axis "], [", ось Y ", ", Y axis "], ["Выберите карту слева или добавьте новую.", "Select a map on the left or add a new one."], ["По этому адресу в открытом файле нет корректного заголовка карты. Исправьте адрес в описании ниже или удалите описание.", "There is no valid map header at this address in the open file. Fix the address in the definition below or delete the definition."], ["значение", "value"], ["сырое ", "raw "], ["было ", "was "], ["вне пределов описания", "outside definition limits"], ["сырые числа", "raw numbers"], ["разница в %", "difference in %"], ["данные ", "data "], ["значения: ", "values: "], ["сырые", "raw"], [" (сырое / ", " (raw / "], ["пределы ", "limits "], ["задачи ", "tasks "], ["Выделено ячеек: ", "Selected cells: "], ["Выделить всё", "Select all"], ["число", "number"], ["Число для операции", "Number for operation"], ["= задать", "= set"], ["− убавить", "− subtract"], ["+ прибавить", "+ add"], ["вернуть из сравнения", "restore from compare"], ["Выделение: протяните мышью или Shift+клик. Двойной клик по ячейке — ввести значение. Если поле числа пустое, «+» и «−» прибавляют/убавляют 1. Числа операций в тех же единицах, что на экране (галочка «сырые числа» переключает). Для «± %» введите, например, 15 или −5.", "Selection: drag with the mouse or Shift+click. Double-click a cell to enter a value. If the number field is empty, “+” and “−” add/subtract 1. Operation numbers are in the units shown on screen (the “raw numbers” checkbox switches). For “± %” enter e.g. 15 or −5."], ["Редактируемый файл: ", "Edited file: "], ["Сравнение: ", "Compare: "], ["в редактируемом ", "in edited file "], ["Сначала выделите ячейки", "Select cells first"], ["Введите число", "Enter a number"], ["Результат вне диапазона −32768…32767", "Result out of range −32768…32767"], ["Результат вне диапазона 0…65535", "Result out of range 0…65535"], ["возврат из сравнения", "restore from compare"], [" яч.)", " cells)"], ["Внимание: ", "Warning: "], [" ячеек вне пределов, заданных в описании (", " cells outside the definition limits ("], ["). Они выделены красным.", "). They are highlighted in red."], ["Вне диапазона 16 бит", "Out of 16-bit range"], ["новое", "new"], ["Записать", "Write"], ["Описание", "Definition"], ["Отдельные значения", "Single values"], ["Не карты, а одиночные константы калибровки. Значение вводится в показанных единицах; маска — в hex.", "Not maps but single calibration constants. Enter values in the units shown; masks in hex."], ["Адрес", "Address"], ["Что это", "Description"], ["Сейчас", "Current"], ["В сравнении", "In compare"], ["Неверное значение", "Invalid value"], ["Значение вне пределов описания (", "Value outside definition limits ("], ["). Всё равно записать?", "). Write anyway?"], ["Без описания", "Undefined"], ["без описания", "undefined"], ["ID оси X ", "X axis ID "], ["ID оси Y ", "Y axis ID "], ["Добавить в описания", "Add to definitions"], ["Добавить карту или значение", "Add a map or value"], ["например 3BB40", "e.g. 3BB40"], ["как есть (заголовок или данные)", "as is (header or data)"], ["из Titanium/WinOLS (данные −2)", "from Titanium/WinOLS (data −2)"], ["Найти карту", "Find map"], ["Добавить как одиночное значение", "Add as single value"], ["Без заголовка: ", "Without header: "], ["данные с ", "data from "], ["Добавить как таблицу без осей", "Add as table without axes"], ["Неверный адрес", "Invalid address"], ["заголовок по этому адресу", "header at this address"], ["адрес — начало данных, заголовок найден выше", "address is the data start, header found above"], ["адрес внутри данных карты", "address is inside map data"], ["Заголовок карты не найден. Если это таблица без осей — используйте строку «Без заголовка», если одно число — «одиночное значение».", "Map header not found. For a table without axes use the “Without header” row, for a single number use “single value”."], [": заголовок ", ": header "], [", данные ", ", data "], ["Уже описана: ", "Already defined: "], ["Открыть", "Open"], ["Добавить", "Add"], ["Адрес должен быть чётным и внутри 0x38000–0x3FFFF", "Address must be even and within 0x38000–0x3FFFF"], ["Проверьте адрес и размеры (адрес чётный, внутри калибровки)", "Check address and size (even address, inside calibration)"], ["Описание с этим адресом уже есть", "A definition with this address already exists"], ["Внимание: описания перекрываются: ", "Warning: definitions overlap: "], ["единица", "unit"], ["делитель", "divisor"], ["смещение", "offset"], ["Изменить описание", "Edit definition"], [" (данные)", " (data)"], [" (заголовок)", " (header)"], ["Название", "Name"], ["Уверенность", "Confidence"], ["Знаковые числа", "Signed values"], ["да (−32768…32767)", "yes (−32768…32767)"], ["нет (0…65535)", "no (0…65535)"], ["Размер X × Y", "Size X × Y"], ["Значения: ед. / делитель / смещение", "Values: unit / divisor / offset"], ["Ось X: ед. / делитель / смещение", "X axis: unit / divisor / offset"], ["Ось Y: ед. / делитель / смещение", "Y axis: unit / divisor / offset"], ["Пределы (в единицах)", "Limits (in units)"], ["мин.", "min"], ["макс.", "max"], ["за ними — красный", "outside shown in red"], ["Показывать в hex", "Show as hex"], ["нет", "no"], ["да", "yes"], ["Комментарий", "Comment"], ["Физическое значение = сырое / делитель + смещение. Пример: подача 0,01 мг → делитель 100; температура 0,1 K → делитель 10, смещение −273,1.", "Physical value = raw / divisor + offset. Example: fuel 0.01 mg → divisor 100; temperature 0.1 K → divisor 10, offset −273.1."], ["Сохранить описание", "Save definition"], ["Закрыть", "Close"], ["Удалить описание", "Delete definition"], ["Такой адрес уже описан", "This address is already defined"], ["По этому адресу нет заголовка карты", "No map header at this address"], ["? Данные в прошивке не меняются.", "? Firmware data is not changed."], ["Изменений в этой сессии нет.", "No changes in this session."], ["Журнал правок этой сессии", "Edit log of this session"], ["Время", "Time"], ["Действие", "Action"], ["Слов", "Words"], ["Детали", "Details"], ["Размер ", "Size "], [" байт, ожидается ", " bytes, expected "], [". Всё равно открыть?", ". Open anyway?"], ["Открыт ", "Opened "], ["Совет: откройте стоковый файл в «Сравнить с», чтобы видеть изменения", "Tip: open the stock file in “Compare with” to see changes"], ["описания загружены из ", "definitions loaded from "], ["Не удалось загрузить описания: ", "Could not load definitions: "], ["Заменить текущие описания встроенными? Ваши добавленные описания пропадут (сохраните их перед этим).", "Replace current definitions with the built-in ones? Definitions you added will be lost (save them first)."], ["встроенные описания", "built-in definitions"], ["ВНИМАНИЕ: контрольная сумма НЕ пересчитана. Нажмите «Пересчитать сумму» перед заливкой.", "WARNING: the checksum has NOT been recalculated. Press “Recalculate checksum” before flashing."], ["Файл сохранён как ", "File saved as "], ["Нужны оба файла: прошивка и файл сравнения", "Both files are needed: firmware and compare file"], ["адрес;карта;название;x;y;было;стало;было_физ;стало_физ;изменение_%", "address;map;name;x;y;old;new;old_phys;new_phys;change_%"], ["описания из прошлой сессии (браузер)", "definitions from previous session (browser)"], ["об/мин", "rpm"], ["мг воздуха", "mg air"], ["мг", "mg"], ["мбар", "mbar"], ["% педали", "% pedal"], ["% скважн.", "% duty"], ["коэф.", "factor"], ["Сток ", "Stock "], ["1 = вкл, 0 = выкл", "1 = on, 0 = off"], ["1 = вкл", "1 = on"], ["0 = EGR закрыт всегда", "0 = EGR always closed"], ["Потолок уставки наддува (min(уставка, это))", "Boost setpoint ceiling (min(setpoint, this))"], ["Порог недодува для ошибки пути 0x1D (уставка − факт)", "Underboost threshold for path 0x1D fault (setpoint − actual)"], ["Порог передува для ошибки пути 0x1D (уставка − факт)", "Overboost threshold for path 0x1D fault (setpoint − actual)"], ["Фикс. скважность наддува в аварийном режиме", "Fixed boost duty in limp mode"], ["Скважность наддува: максимум", "Boost duty: maximum"], ["Маска ошибок → аварийный режим (бит 14 = EGR, бит 15 = наддув)", "Fault mask → limp mode (bit 14 = EGR, bit 15 = boost)"], ["EGR: порог оборотов режима 9 (клапан закрыт выше этих оборотов)", "EGR: mode 9 rpm threshold (valve closed above this rpm)"], ["EGR: скважность в режимах «закрыт»", "EGR: duty in “closed” modes"], ["EGR: порог отклонения воздуха вверх (ошибка P0400)", "EGR: upper air deviation threshold (P0400 fault)"], ["EGR: порог отклонения воздуха вниз (ошибка P0400)", "EGR: lower air deviation threshold (P0400 fault)"], ["P0400: флаг включения ошибки", "P0400: fault enable flag"], ["Путь 0x1D (наддув): флаг включения ошибки", "Path 0x1D (boost): fault enable flag"], ["Адрес карты = начало заголовка (слово ID оси X). Данные лежат построчно по X: индекс = x*ny + y.", "Map address = start of header (X axis ID word). Data is stored row by row along X: index = x*ny + y."], ["Аварийный ограничитель момента (30 мг): неисправность педали/датчиков", "Limp-mode torque limiter (30 mg): pedal/sensor fault"], ["Аварийный потолок подачи = f(обороты), набор 1", "Limp-mode fuel ceiling = f(rpm), set 1"], ["Аварийный потолок подачи = f(обороты), набор 2", "Limp-mode fuel ceiling = f(rpm), set 2"], ["Вес 0x3C524 = f(атм. давление)", "Weight of 0x3C524 = f(atm. pressure)"], ["Вес 0x3CBA2 = f(ОЖ) (0)", "Weight of 0x3CBA2 = f(coolant) (0)"], ["Вес 0x3CFA4 = f(ОЖ)", "Weight of 0x3CFA4 = f(coolant)"], ["Вес 0x3D09C = f(атм. давление)", "Weight of 0x3D09C = f(atm. pressure)"], ["Вес отклонения наддува для EGR (0)", "Boost deviation weight for EGR (0)"], ["Весовая кривая (0)", "Weighting curve (0)"], ["Время накала = f(ОЖ)?", "Glow time = f(coolant)?"], ["Время послепускового накала = f(ОЖ)?", "Post-start glow time = f(coolant)?"], ["Добавка к наддуву = f(обороты, атм.) × C1D8 (нули)", "Boost offset = f(rpm, atm.) × C1D8 (zeros)"], ["Добавка к углу = f(обороты, канал 2) (0)", "Timing offset = f(rpm, channel 2) (0)"], ["Добавка к уставке EGR = f(обороты, ОЖ): на холодном EGR закрыт", "EGR setpoint offset = f(rpm, coolant): EGR closed when cold"], ["Дымовой ограничитель = f(обороты, масса воздуха), РАБОЧАЯ копия  [Titanium: Injection at part throttle]", "Smoke limiter = f(rpm, air mass), ACTIVE copy  [Titanium: Injection at part throttle]"], ["Дымовой ограничитель «ext» = f(обороты, воздух), подмешивается с коэф. 0x3B926 (=0)  [Titanium: Injection ext]", "Smoke limiter “ext” = f(rpm, air), blended with factor 0x3B926 (=0)  [Titanium: Injection ext]"], ["Замена ext-ограничителя при недостоверном ДМРВ (0)", "Substitute ext limiter when MAF implausible (0)"], ["Замена дымового ограничителя при недостоверном ДМРВ (60 мг)", "Substitute smoke limiter when MAF implausible (60 mg)"], ["Замещающая температура f(C004)", "Substitute temperature f(C004)"], ["Замещающее значение массы воздуха", "Substitute air mass value"], ["Замещающее значение массы воздуха 2", "Substitute air mass value 2"], ["Запрос водителя: подача = f(обороты, педаль %)  [Titanium: Fuel during acceleration]", "Driver demand: fuel = f(rpm, pedal %)  [Titanium: Fuel during acceleration]"], ["Запрос угла начала подачи в VP44 = f(обороты, подача)", "VP44 start-of-injection request = f(rpm, fuel)"], ["Коэффициент подмешивания ext-ограничителей = f(C118), в стоке все 0", "Blend factor for ext limiters = f(C118), all 0 in stock"], ["Коэффициент уставки EGR = f(обороты, температура)", "EGR setpoint factor = f(rpm, temperature)"], ["Коэффициент уставки наддува = f(температура) (1,0)", "Boost setpoint factor = f(temperature) (1.0)"], ["Кривая f(C206) (2,50)", "Curve f(C206) (2.50)"], ["Кривая f(DC5C)", "Curve f(DC5C)"], ["Кривая f(DC98) (1,0)", "Curve f(DC98) (1.0)"], ["Кривая по ОЖ (0)", "Coolant curve (0)"], ["Кривая по ОЖ 0…100 % (вентилятор?)", "Coolant curve 0…100 % (fan?)"], ["Кривая по ОЖ 40,8…8,0 (ХХ/пуск?)", "Coolant curve 40.8…8.0 (idle/start?)"], ["Кривая по отклонению наддува для EGR (0)", "Boost deviation curve for EGR (0)"], ["Кривая-константа 5100 об/мин", "Constant curve 5100 rpm"], ["Линейное масштабирование f(DC26)", "Linear scaling f(DC26)"], ["Накал (0)", "Glow (0)"], ["Накал = f(напряжение?, ОЖ)?", "Glow = f(voltage?, coolant)?"], ["Накал f(T, ОЖ) (0)", "Glow f(T, coolant) (0)"], ["Накал f(обороты, подача) (0)", "Glow f(rpm, fuel) (0)"], ["Ограничение/линеаризация скважности наддува", "Boost duty limit/linearisation"], ["Ограничитель момента (подача по оборотам), РАБОЧАЯ копия  [Titanium: Torque limiter 2]", "Torque limiter (fuel vs rpm), ACTIVE copy  [Titanium: Torque limiter 2]"], ["Ограничитель момента «ext», подмешивается с коэф. 0x3B926 (=0)  [Titanium: Torque limiter 1]", "Torque limiter “ext”, blended with factor 0x3B926 (=0)  [Titanium: Torque limiter 1]"], ["Окно контроля EGR/массы воздуха = f(обороты, подача) → P0400", "EGR/air mass monitoring window = f(rpm, fuel) → P0400"], ["Окно контроля отклонения наддува = f(обороты, подача)", "Boost deviation monitoring window = f(rpm, fuel)"], ["Окно обороты × подача 0/65,00 → C050", "rpm × fuel window 0/65.00 → C050"], ["Окно правдоподобия = f(обороты, подача)", "Plausibility window = f(rpm, fuel)"], ["Опережение на высоте = f(обороты, подача)", "Altitude timing advance = f(rpm, fuel)"], ["Опережение при холодном пуске = f(обороты, подача)", "Cold start timing advance = f(rpm, fuel)"], ["Опорный наддув для EGR (0)", "Reference boost for EGR (0)"], ["Переворот скважности EGR: 100 % − x", "EGR duty inversion: 100 % − x"], ["Пилотная скважность клапана наддува = f(обороты, подача), 0,01 %", "Boost valve pilot duty = f(rpm, fuel), 0.01 %"], ["Поправка ДМРВ = f(T, атм.) (1,0)", "MAF correction = f(T, atm.) (1.0)"], ["Поправка предела подачи = f(обороты, ОЖ)", "Fuel limit correction = f(rpm, coolant)"], ["Поправка угла = f(обороты, подача) (0)", "Timing correction = f(rpm, fuel) (0)"], ["Поправка угла = f(обороты, температура C242)", "Timing correction = f(rpm, temperature C242)"], ["Поправка уставки EGR по атм. давлению", "EGR setpoint correction for atm. pressure"], ["Поправка уставки ХХ = f(C01A)", "Idle setpoint correction = f(C01A)"], ["Потолок суммы поправок угла (16,00)", "Ceiling for summed timing corrections (16.00)"], ["Похоже на уставку оборотов ХХ = f(ОЖ, температура воздуха)", "Likely idle speed setpoint = f(coolant, air temperature)"], ["Похоже: момент трения = f(обороты, ОЖ)", "Likely: friction torque = f(rpm, coolant)"], ["Похоже: пересчёт момент ↔ подача", "Likely: torque ↔ fuel conversion"], ["Похоже: подача → момент = f(обороты, подача)", "Likely: fuel → torque = f(rpm, fuel)"], ["Пусковая подача = f(обороты, ОЖ)", "Start fuel = f(rpm, coolant)"], ["Регулятор ХХ / моментная карта = f(обороты, E23C)", "Idle controller / torque map = f(rpm, E23C)"], ["Связано с ХХ = f(E034) (0)", "Idle related = f(E034) (0)"], ["Связано с давлением наддува = f(обороты, DDC4)", "Boost pressure related = f(rpm, DDC4)"], ["Связано с пуском = f(ОЖ)", "Start related = f(coolant)"], ["Смещение по атм. давлению для защиты от перегрева (0)", "Atm. pressure offset for over-temperature protection (0)"], ["Снижение подачи = f(обороты, подача) × (C242 − порог)/4096 (по температуре)", "Fuel derating = f(rpm, fuel) × (C242 − threshold)/4096 (temperature)"], ["Снижение подачи при перегреве = f(ОЖ+смещение, C2B0)", "Over-temperature fuel derating = f(coolant+offset, C2B0)"], ["Снижение подачи при перегреве = f(температура C006, C2B0)", "Over-temperature fuel derating = f(temperature C006, C2B0)"], ["Снижение уставки наддува на высоте = f(обороты, подача)", "Altitude boost setpoint reduction = f(rpm, fuel)"], ["Угол, канал 2 = f(обороты, подача) (0)", "Timing, channel 2 = f(rpm, fuel) (0)"], ["Угол, канал 2, часть = f(обороты, подача) (0)", "Timing, channel 2, part = f(rpm, fuel) (0)"], ["Уставка EGR по массе воздуха = f(обороты, подача), 0,1 мг/такт  [Titanium: Phase of injection — подпись неверна]", "EGR air mass setpoint = f(rpm, fuel), 0.1 mg/stroke  [Titanium: Phase of injection — label is wrong]"], ["Уставка наддува, база = f(обороты, подача)  [Titanium: Turbo pressure]", "Boost setpoint, base = f(rpm, fuel)  [Titanium: Turbo pressure]"], ["Характеристика ДМРВ (сырое → расход)", "MAF characteristic (raw → flow)"], ["Блок:", "ECU:"], ["Определён блок: ", "ECU detected: "], ["Блок: ", "ECU: "], ["Карта f(", "Map f("], ["Кривая f(", "Curve f("], ["обороты", "rpm"], ["педаль", "pedal"], ["атм. давление", "atm. pressure"], ["подача", "fuel"], ["Рабочий набор данных 0x38000; второй набор 0x00000–0x07FFF код не использует.", "Working dataset 0x38000; the second set at 0x00000–0x07FFF is not used by the code."], ["Запрос водителя = f(обороты, педаль)  [Titanium: fuel during acceleration]", "Driver demand = f(rpm, pedal)  [Titanium: fuel during acceleration]"], ["Ограничитель подачи = f(атм. давление, обороты)  [Titanium: torque limiter, 4 кривые]", "Fuel limit = f(atm. pressure, rpm)  [Titanium: torque limiter, 4 curves]"], ["Ограничитель дыма = f(обороты, масса воздуха)", "Smoke limiter = f(rpm, air mass)"], ["Вход ограничителя дыма (поправка по температуре, в стоке 1:1)", "Smoke limiter input (temperature correction, 1:1 in stock)"], ["Пусковая подача = f(обороты, температура)", "Start fuel = f(rpm, temperature)"], ["Поправка по температуре топлива", "Fuel temperature correction"], ["Подача → уставка положения дозатора ТНВД  [Titanium: injection (Ext.)]", "Fuel → pump metering position setpoint  [Titanium: injection (Ext.)]"], ["[Titanium: phase of injection], процесс #45 вместе с другими картами впрыска", "[Titanium: phase of injection], process #45 with other injection maps"], ["Знаковые значения, похоже на угол впрыска", "Signed values, looks like injection timing"]];
+  PAIRS.push(...[["Характеристика внутреннего сигнала DC5C в координаторе","Internal DC5C characteristic in fuel coordination"],["023518 → C116/C206; границы 1050–9400; единицы входа и выхода не установлены. Вызовы: 023518.","Result feeds C116/C206; input and output units remain unknown. Calls: 023518."],["Знаковая таблица по оборотам и E23C в координаторе подачи","Signed coordinator table versus rpm and E23C"],["023BAE → CC5A; слово «ХХ» не доказано; Y и физические единицы результата не подтверждены. Вызовы: 023BAE.","Result feeds CC5A; the idle interpretation and E23C units are not established. Calls: 023BAE."],["Преобразование подачи в величину моментной модели","Fuel-to-torque-model conversion"],["023D2A и 023DE6; расход топлива на Y согласуется с кодом, но Nm для результата не доказаны. Вызовы: 023D2A,023DE6.","The output is a model quantity; a conversion to Nm is not established. Calls: 023D2A,023DE6."],["Температурная составляющая моментной модели","Temperature-dependent torque-model term"],["023B4A, обороты × ОЖ; результат используется в суммах модели; «трение» вероятно, физический масштаб неизвестен. Вызовы: 023B4A.","Inputs are rpm and coolant. A friction interpretation is plausible, not proved. Calls: 023B4A."],["Преобразование по оборотам и внутреннему запросу E240","Torque-model conversion versus rpm and E240"],["023CE0 → локальная C118; Y нельзя называть физическим моментом без дополнительных данных. FFFF/8000-область не повод автоматически включать signed. Вызовы: 023CE0.","Result feeds local C118. The physical scale and interpretation of high-bit values are unresolved. Calls: 023CE0."],["Базовая величина по промежуточной C206, сток 250 сырых","Base term versus internal C206"],["02360A → CC44; 023630 прибавляет динамическую величину. Подпись «2,50» без доказанной физической шкалы не использовать. Вызовы: 02360A.","Stock output is 250 raw; there is no evidence for the previous implied physical scale. Calls: 02360A."],["Вес по внутреннему сигналу DC98, сток 1,0000","Weight versus internal DC98"],["0236B0 → [r0+4], 10000 в таблице, используется в нормировке; ось не подписывать физическим параметром без трассы. Вызовы: 0236B0.","10000 raw is unity in the subsequent multiply/divide. The input's physical meaning is unverified. Calls: 0236B0."],["Запрос водителя, обороты × ход педали → подача [Titanium: Fuel during acceleration]","Driver demand: rpm and pedal position to fuel quantity [Titanium: Fuel during acceleration]"],["026766; C1CC/педаль, 0,01 %; выход в ветке формирования подачи; OP-COM подтверждает шкалы каналов, а не значения каждой ячейки. Вызовы: 026766.","Pedal and fuel scales match diagnostics; the log does not validate every cell. Calls: 026766."],["Порог 5100 об/мин в автомате состояний 026B90","5100 rpm threshold curve in the 026B90 state machine"],["027E2A/56/B8: сравнения с C1F0 с гистерезисом и временем; не доказано, что это главный ограничитель оборотов двигателя. Вызовы: 027E2A,027E56,027EB8.","Used in timed hysteresis logic. Not proved to be the main rev limiter. Calls: 027E2A,027E56,027EB8."],["Параметр ветки 1 автомата 026B90, селектор CCE6 ≤ 3","State machine branch 1, CCE6 ≤ 3"],["0270C6: скорость C2B0 → CCF2 → CCF4; сток 6. Физическая единица результата не установлена. Вызовы: 0270C6.","Result to CCF4 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 0270C6."],["Параметр ветки 1, CCE6 = 4","State machine branch 1, CCE6 = 4"],["0270DE: CCF2 → CCF4; сток 6. Не подписывать CCE6 как номер передачи без доказательства. Вызовы: 0270DE.","Result to CCF4 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 0270DE."],["Параметр ветки 1, CCE6 = 5","State machine branch 1, CCE6 = 5"],["0270F6: CCF2 → CCF4; сток 6; единица результата не установлена. Вызовы: 0270F6.","Result to CCF4 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 0270F6."],["Параметр ветки 2, CCE6 ≤ 3","State machine branch 2, CCE6 ≤ 3"],["027450: CCF2 → CCF6; сток 6; единица результата не установлена. Вызовы: 027450.","Result to CCF6 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 027450."],["Параметр ветки 2, CCE6 = 4","State machine branch 2, CCE6 = 4"],["027468: CCF2 → CCF6; сток 6; единица результата не установлена. Вызовы: 027468.","Result to CCF6 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 027468."],["Параметр ветки 2, CCE6 = 5","State machine branch 2, CCE6 = 5"],["027480: CCF2 → CCF6; сток 6; единица результата не установлена. Вызовы: 027480.","Result to CCF6 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 027480."],["Параметр ветки 3, CCE6 ≤ 3","State machine branch 3, CCE6 ≤ 3"],["027714: CCF2 × CCFC → CCF8; сток 4–10; ось Y — внутреннее отклонение. Вызовы: 027714.","Result to CCF8 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 027714."],["Параметр ветки 3, CCE6 = 4","State machine branch 3, CCE6 = 4"],["027730: CCF2 × CCFC → CCF8; сток 4–8. Вызовы: 027730.","Result to CCF8 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 027730."],["Параметр ветки 3, CCE6 = 5","State machine branch 3, CCE6 = 5"],["02774C: CCF2 × CCFC → CCF8; сток 2–6. Вызовы: 02774C.","Result to CCF8 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 02774C."],["Параметр ветки 4, CCE6 ≤ 3","State machine branch 4, CCE6 ≤ 3"],["0279CC: CCF2 × CCFC → CCFA; Y из разности CCDA−CCF2 через 2102; сток 4–10. Вызовы: 0279CC.","Result to CCFA in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 0279CC."],["Параметр ветки 4, CCE6 = 4","State machine branch 4, CCE6 = 4"],["0279E8: CCF2 × CCFC → CCFA; сток 4–8. Вызовы: 0279E8.","Result to CCFA in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 0279E8."],["Параметр ветки 4, CCE6 = 5","State machine branch 4, CCE6 = 5"],["027A04: CCF2 × CCFC → CCFA; сток 4–6. Вызовы: 027A04.","Result to CCFA in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 027A04."],["База заданной массы свежего воздуха для EGR [Titanium: Phase of injection, неверная подпись]","EGR fresh-air mass setpoint: rpm × fuel quantity [Titanium: Phase of injection, incorrect label]"],["01E82E → C2E4 → PI 01ECF2–01ED02; не карта угла. OP-COM показывает отдельный канал EGR Command в мг/такт. Вызовы: 01E82E.","Feeds C2E4 and the EGR PI loop. Titanium's injection-phase label is wrong. Calls: 01E82E."],["Поправка EGR по бародавлению с двумя трактовками","Barometric EGR correction: additive or multiplicative by mode"],["01E89E–01E8CA: C9D0=2 → множитель /10000; иначе добавка к уставке воздуха /10. Стоковый параметр режима = 1 (адрес 392B0), поэтому штатный масштаб верен, но для всех режимов подпись неверна. Вызовы: 01E8A6,01E8C6.","Stock mode 1 adds the result in 0.1 mg/stroke; mode 2 uses raw /10000 as a multiplier. The display shows the stock mode. Calls: 01E8A6,01E8C6."],["Множитель уставки EGR по оборотам и C004","EGR setpoint multiplier versus rpm and C004"],["01E8E2 → умножение /10000; в стоке нейтрален. Вызовы: 01E8E2.","Divisor 10000. The stock curve is neutral. Calls: 01E8E2."],["Добавка к заданной массе свежего воздуха по оборотам и ОЖ","Coolant-based addition to EGR air-mass target"],["01E90C; сток 0…545 мг/такт. Рост цели уменьшает запрос EGR, но сама карта не гарантирует механическое закрытие. Вызовы: 01E90C.","Stock 0–545 mg/stroke. A higher fresh-air target is not proof that the valve physically closes. Calls: 01E90C."],["Верхний предел отклонения воздушного контура EGR +75 мг/такт","Upper EGR air-mass deviation threshold (P0400)"],["01EE9A/01EF5E используют базу указателя 38FCE; путь 1E бит 4; не положение EGR.","Stock +75 mg/stroke; path 1E, bit 4."],["Нижний предел отклонения воздушного контура EGR −75 мг/такт","Lower EGR air-mass deviation threshold (P0400)"],["01EF06/01EFA8, смещение +2 от 3A680, путь 1E бит 5.","Stock −75 mg/stroke; path 1E, bit 5."],["Верхний порог оборотов режима EGR 9 с гистерезисом","Upper rpm threshold for EGR mode 9"],["01F024–01F046; 3600, нижний порог 3500. «0 = EGR закрыт всегда» убрать: отдельная ветка, есть приоритетные условия и выход диагностики; не механический факт.","Stock upper/lower thresholds are 3600/3500 rpm. A zero threshold does not guarantee mechanical closure in every mode."],["Резервная команда EGR 1 % для группы режимов","Substitute EGR duty for a group of modes"],["01F184/01F1A2; есть отдельные подстановки режимов 1 и 10; стенд зарегистрировал 3 %, поэтому это не общее состояние «клапан закрыт».","Stock 1%. Modes 1 and 10 have separate substitutions; the bench logged a 3% command."],["Коэффициент аварийной ветки оценивания сигнала при проблеме ДМРВ","Coefficient in the MAF fallback calculation"],["015F2C: X=C220 (давление во впуске), Y=C21E (атмосферное); результат умножает C004 через /10000 перед 3A6DC. Это не масса воздуха на выходе. Вызовы: 015F2C.","Inputs are manifold and atmospheric pressure; multiplies the C004 term before 0x3A6DC. Output is raw /10000, not mass. Calls: 015F2C."],["Таблица оценки резервного параметра C218","Fallback estimate C218"],["015F82: X=C004 или C004×коэфф., Y=C220 или C21E; результат — вход резервной ветки дымового лимита, не прямой замер массы. Сток практически повторяет ось давления. Вызовы: 015F82.","X is C004 or its scaled form, Y is manifold or atmospheric pressure depending on mode. C218 is not measured air mass. Calls: 015F82."],["Множитель расчётной массы воздуха по C004 и C21E","Air-mass correction multiplier versus C004 and C21E"],["015E3A→015E6C умножение /10000. Заголовки совпадают с входами кода, но сырые узлы Y=10,20 необычны для мбар; таблица всюду 1,0 и лог не проверяет фактический диапазон. Вызовы: 015E3A.","Divisor 10000. Stock equals 1.0 everywhere; the raw Y knots are unusual and the log does not validate that range. Calls: 015E3A."],["Знаковая характеристика сырого канала ДМРВ","Signed MAF sensor characteristic"],["015E00/015E10; затем среднее и пересчёт через обороты. Результат самой таблицы не следует сразу подписывать «мг/такт». Вызовы: 015E00,015E10.","The output is averaged and converted using rpm; do not label the table values themselves mg/stroke. Calls: 015E00,015E10."],["Инверсия команды EGR на 0…100 %","EGR duty inversion: 100% minus input duty"],["01F004; X и выход — скважность /100; текущие определения показывают сырые 0…10000. Есть ветки подстановки после инверсии. Вызовы: 01F004.","Both axes of this conversion use raw /100 for duty. Some modes replace the inverted result. Calls: 01F004."],["Вес поправки EGR от отклонения наддува","Weight of boost-error correction to EGR target"],["01E92C, 01E9B8: результат участвует как коэффициент /10000, в стоке 0. Вызовы: 01E92C.","The result is a /10000 coefficient. Zero throughout the stock table. Calls: 01E92C."],["Опорное давление в отдельной поправке EGR","Reference pressure in the EGR correction branch"],["01E944; результат участвует в образовании отклонения перед 3A8C2; сток 0, не основная уставка наддува. Вызовы: 01E944.","Feeds the boost deviation term before 0x3A8C2. Not the main boost target. Calls: 01E944."],["Кривая добавки EGR по знаковому отклонению давления","EGR fresh-air target correction versus signed pressure error"],["01E9A8, 01E9B4–01E9C8; X −1500…1500 в домене давления, выход взвешивается и добавляется к воздушной уставке; сток 0. Вызовы: 01E9A8.","The result is weighted before adding it to the air-mass setpoint. Zero in stock. Calls: 01E9A8."],["Флаг записи диагностики P0400 в заголовке пути 1E","P0400 diagnostic enable flag"],["Таблица DTC + вызовы 014002 из 01EBB6. Не выключатель команды управления EGR.","Path 1E fault header. Does not switch off EGR control."],["Флаг записи диагностики P1125, путь 1D","P1125 diagnostic enable flag"],["Таблица DTC + вызовы 014002 из 01F6B8. Не выключатель управления турбиной.","Path 1D fault header. Does not switch off boost control."],["Параметр пускового автомата по ОЖ","Coolant-dependent start-state parameter"],["0257BE/025BA4 → CCB6/E224; 42 в каждой ячейке. Формат «секунды» или «мг» не доказан. Вызовы: 0257BE,025BA4.","Feeds CCB6/E224; stock 42 raw. The output unit is unresolved. Calls: 0257BE,025BA4."],["Пусковая подача по оборотам и ОЖ","Starting fuel quantity versus rpm and coolant"],["025AF4 в задаче 0257E4; stock 0…75 по шкале /100; отдельная ветка пуска. Вызовы: 025AF4.","An explicit cranking/start branch; stock fuel-unit scale /100. Calls: 025AF4."],["Оборотный порог перехода пускового автомата по ОЖ","Coolant-dependent rpm threshold in starting state machine"],["0259DA–0259E6: результат сравнивается с FC68, затем выставляется CCA7=3. Значение — 1000…1250 об/мин, не подача. Вызовы: 0259DA.","Compared against rpm before CCA7 becomes 3. Stock 1000–1250 rpm. Calls: 0259DA."],["Маска источников, разрешающих аварийную ветку ограничения подачи","Fault-source mask for fallback fuel limiting"],["0229EA–022A10: старшие биты от агрегатов FDB6/FDB5; записываемые статусы P0400/P1125 подтверждают связь, но это не непосредственные флаги кодов и не выключатель регуляторов.","Bits 14 and 15 are formed from aggregated fault states, not individual DTC flags or regulator switches."],["Вспомогательный дымовой потолок ext [Titanium: Injection ext]","Auxiliary smoke ceiling (ext) [Titanium: Injection ext]"],["022726; в ветке ext берётся минимум с 3B8BE, затем прибавляется только положительная дельта с весом 3B926. Стоковый вес ноль. Вызовы: 022726.","The ext path can add only a positive difference, weighted by 0x3B926. Stock weight is zero. Calls: 022726."],["Резервный ext-потолок по оборотам и оценке C218","Auxiliary smoke ceiling with invalid MAF"],["02273C при недостоверном ДМРВ; Y — не измеренные мг воздуха. Стоковый выход 0, основного дымового лимита не заменяет. Вызовы: 02273C.","Y is fallback estimate C218, not measured air mass. Stock output is zero. Calls: 02273C."],["Вспомогательный потолок подачи по оборотам ext [Titanium: Torque limiter 1]","Auxiliary rpm-based fuel ceiling (ext) [Titanium: Torque limiter 1]"],["022756; не основной 3BA44; результат входит в условную добавку через 3B926. Вызовы: 022756.","Not the main limiter. Its contribution uses the zero stock weight in 0x3B926. Calls: 022756."],["Вес положительной добавки ext к лимиту, вход C2E0/локальная C118","Weight of the positive ext correction to the fuel ceiling"],["0222C0→0226E2; 02278C–0227A6: max(0, ext−текущий лимит) × вес /10000. Не симметричное смешивание. Сток 0. Вызовы: 0226E2.","Adds max(0, ext minus current limit) times raw /10000; not a symmetric blend. Stock zero. Calls: 0226E2."],["Знаковая добавка к пределу подачи по оборотам и ОЖ","Signed fuel-ceiling offset versus rpm and coolant"],["022854–02286E, только в разрешённом диапазоне оборотов; 02286E прибавляет к C9F6. Вызовы: 022854.","Added in the enabled rpm window. Calls: 022854."],["Основной потолок подачи по оборотам [Titanium: Torque limiter 2]","Main rpm-based fuel ceiling [Titanium: Torque limiter 2]"],["0223EA; используется вместе с дымовым потолком; это подача, не Nm. Вызовы: 0223EA.","Combined with the smoke limiter; values are fuel quantity, not Nm. Calls: 0223EA."],["Альтернативный потолок подачи в аварийной ветке","Alternative rpm-based fuel ceiling in a fallback branch"],["0223D8; сток 0…30 мг/такт по оборотам, не всегда фиксированные 30. Вызовы: 0223D8.","Stock cells span 0–30 mg/stroke, not a constant 30. Calls: 0223D8."],["Основной дымовой потолок по оборотам и измеренной массе воздуха [Titanium: Injection at part throttle]","Main smoke ceiling versus rpm and measured air mass [Titanium: Injection at part throttle]"],["0221D8/022304; ветка достоверного C216, выход перед общим min. Вызовы: 0221D8,022304.","Used in the valid-MAF branch. Calls: 0221D8,022304."],["Резервный дымовой потолок по оборотам и оценке C218","Backup smoke ceiling versus rpm and estimate C218"],["0221F4/02231E; 60 мг/такт в сетке не означает итоговую подачу; Y нельзя подписывать измеренной массой воздуха. Вызовы: 0221F4,02231E.","The stock table returns 60 mg/stroke; this is not a command to inject 60 mg/stroke. Calls: 0221F4,02231E."],["Температурный потолок подачи по ОЖ со смещением и скорости","Coolant-based fuel ceiling versus corrected coolant temperature and road speed"],["0228E8; Y=C2B0 из блока скорости 016492, диагностический домен 0,01 км/ч; 022904–022924 берёт min, а не вычитает величину карты. Вызовы: 0228E8.","Y is speed from C2B0 (/100 km/h). The code takes a minimum; it does not subtract the result. Calls: 0228E8."],["Температурный потолок подачи по C006 и скорости","C006-temperature fuel ceiling versus road speed"],["0228FC; тот же min, C006 — температурный вход, связь с маслом правдоподобна по пути P0195, не подтверждена исправным логом этого блока. Вызовы: 0228FC.","Y is C2B0 (/100 km/h). This is a ceiling. An oil-temperature interpretation of C006 is plausible, not proved by the bench log. Calls: 0228FC."],["Аварийный потолок подачи по оборотам, ветка 1","RPM-dependent fallback fuel ceiling, branch 1"],["022AB2; сток 0…30 мг/такт; затем идёт отдельная логика выбора окончательного предела. Вызовы: 022AB2.","Stock 0–30 mg/stroke; later logic selects the effective ceiling. Calls: 022AB2."],["Аварийный потолок подачи по оборотам, ветка 2","RPM-dependent fallback fuel ceiling, branch 2"],["022AA0; другой выбор по состоянию, не взаимозаменяемая копия в коде. Вызовы: 022AA0.","Selected in a different state; not a duplicate in the code. Calls: 022AA0."],["Добавка к температуре для защитного потолка, X=барометр","Barometric temperature offset for fuel protection"],["0228A4→0228B6; результат в домене 0,1 K температуры, не мбар; сток обнулён. Вызовы: 0228A4.","Output is a temperature difference in 0.1 K, not pressure. Zero in stock. Calls: 0228A4."],["Вес уменьшения подачи по температуре от насоса","Weight of pump-temperature fuel derating"],["022344; таблица 0…4096 и деление на 4096 в этой цепочке; коэффициент 0…1, не готовая подача для вычитания. Вызовы: 022344.","4096 raw is unity. The table is a coefficient, not a quantity to subtract directly. Calls: 022344."],["Базовая уставка оборотов ХХ по C002 × C004","Base idle-speed target versus coolant and intake temperature"],["035712→D662 и далее к запросу ХХ; 800–1100 об/мин. В стендовом логе канал цели ХХ 1000, мотор 0; это не проверка всей сетки. Вызовы: 035562,035694,035712,03575C.","Stock 800–1100 rpm. Bench logs show a 1000 rpm target with the engine stopped. Calls: 035562,035694,035712,03575C."],["Отдельный нижний порог уставки ХХ при соответствующих условиях","Conditional lower bound for idle target versus C01A"],["03597C/035A10; 035A1E–035A32 выбирает большее из D662 и результата. Это не прибавка 800 об/мин; X=C01A, вероятно питание, физическая шкала не доказана. Вызовы: 03597C,035A10.","The code takes max(base, result) in this branch. Stock 800 rpm is not added to the base. Calls: 03597C,035A10."],["Величина по ОЖ пускового/переходного контура C2D0","Coolant-dependent transition value C2D0"],["0255BC→C2D0 в ветке C11E; читает 034A34. Роль после расчёта и единицы не считать доказанными. Вызовы: 0255BC.","Read again by task 0x34A34; physical output units are unresolved. Calls: 0255BC."],["Условный нижний предел цели ХХ по внутреннему E034","Conditional lower bound for idle target versus E034"],["035B50→D670; 035B58–035B72 выбирает максимум в ветке C112=10000; сток ноль. Вызовы: 035B50.","The controller compares this with the target in the C112=10000 branch. Stock zero. Calls: 035B50."],["Ограничитель абсолютной цели наддува, 2100 мбар","Normal boost target ceiling, absolute pressure"],["Блок 3C3A6+4, сравнение в задаче 0160C4 перед C224. Не ограничитель фактического давления.","Stock 2100 mbar. Limits requested pressure, not actual manifold pressure."],["Резервная команда регулятора наддува 30 % до выходной таблицы","Fallback boost duty before output conversion"],["01F8D8–01F8EC, C226/C228, после чего 3C7E0. Стенд показывает 30 % диагностической команды, не положение клапана.","Stock 30%. The bench log confirms the reported command, not valve position."],["Недодув: цель минус факт больше +250 мбар","Underboost threshold: target minus actual > +250 mbar"],["01FDCE→01FDF8, путь 1D/бит 4, P1125 по таблице. Проверка только при разрешённых условиях.","Path 1D, bit 4 (P1125); only when monitoring is enabled."],["Передув: цель минус факт меньше −150 мбар","Overboost threshold: target minus actual < −150 mbar"],["01FE1A→01FE40, путь 1D/бит 5, P1125 по таблице.","Path 1D, bit 5 (P1125); only when monitoring is enabled."],["Верхний предел промежуточной суммы до добавления P","Upper boost duty bound before addition of P"],["01FCC4–01FD38 (указатель 39002; пара 6500/0); окончательный предел до выходного преобразования — другое слово 3C3F6 (39004 → 01FD72).","Used by pointer 0x39002; stock 65%. Not the post-P limit."],["Верхний предел скважности наддува после добавления P","Upper boost duty bound after addition of P"],["Указатель 39004 → 01FD72; 65 % в стоке. Предел применяется до выходной карты 3C7E0.","Used by pointer 0x39004 at 0x01FD72. Stock 65%; applied before output table 0x3C7E0."],["Знаковая поправка обучения/оценки атмосферного давления","Signed barometric learning correction versus rpm and DDC4"],["01F568, 01F574–01F582 и 01F5EC. Участвует в формировании барометрического C21E, не в прямой карте цели наддува. Y=дельта оборотов DDC4. Вызовы: 01F568.","Contributes to C21E; not a direct boost target correction. DDC4 is an rpm difference. Calls: 01F568."],["Базовая абсолютная цель наддува [Titanium: Turbo pressure]","Base absolute boost-pressure target versus rpm and requested fuel [Titanium: Turbo pressure]"],["01614C; Y=C1EC+C1D0, не просто фактическая подача; затем высота, температура и ограничение 3C3AA. Вызовы: 01614C.","Y uses C1EC+C1D0; the final target has further corrections and a ceiling. Calls: 01614C."],["Знаковая высотная добавка к цели наддува","Signed altitude offset to the boost target"],["016164→016190→0161A0; сток −350…0 мбар, вес 3C5A8. Вызовы: 016164.","Stock −350 to 0 mbar; the barometric weight is 0x3C5A8. Calls: 016164."],["Вес высотной добавки по бародавлению","Barometric weight for the altitude boost-target offset"],["016178→016190, деление на 10000; примерно 100 % до 750 мбар и 0 от 950 мбар. Вызовы: 016178.","Divisor 10000; stock reaches unity at low pressure and zero near 950 mbar. Calls: 016178."],["Условная добавка к наддуву по оборотам и атмосферному давлению","Conditional boost target offset versus rpm and barometric pressure"],["016224–01625E: обходится без флага 0x20, иначе умножается на C1D8/10000. Нули в стоке. Вызовы: 01623E.","Gated by flag 0x20 and weighted by C1D8/10000. Zero in stock. Calls: 01623E."],["Температурный множитель цели наддува","Temperature multiplier for boost target"],["0161D2→0161EC; /10000, в стоке 1,00. Вызовы: 0161D2.","Divisor 10000; stock 1.0. Calls: 0161D2."],["Преобразование скважности регулятора в выходную скважность","Boost duty conversion: rpm × input duty to output duty"],["01FE7E–01FEEC: Y=CBB4, промежуточная скважность /100, не мг; X=обороты; есть последующая подстановка. Вызовы: 01FE86.","Y is CBB4 duty (/100), not fuel quantity. The result feeds C04C unless replaced by another command. Calls: 01FE86."],["Базовая скважность клапана наддува","Base boost-solenoid duty versus rpm and fuel"],["01FA44, X=обороты, Y=подача в ветке выбора; 0…65 %; не лимит топлива. Вызовы: 01FA44.","Stock 0–65%; not a fuel limiter. Calls: 01FA44."],["Базовое значение второго канала запроса VP44","Base value for VP44 request channel 2"],["0185E0 → r8, затем C212/C250; сток ноль, физическая размерность канала пока не подтверждена. Вызовы: 0185E0.","Feeds C212/C250. Physical output scale is not established. Calls: 0185E0."],["Добавка ко второму каналу VP44 с весом 3CBF0","Addition to VP44 request channel 2"],["0185F8→018620/018624; сток ноль; не вводить единицу «градус» автоматически. Вызовы: 0185F8.","Weighted by 0x3CBF0. Stock zero. Calls: 0185F8."],["Коэффициент добавки 3CBA2 по ОЖ, масштаб /1000","Coolant weight for channel-2 correction"],["01860C→01861C→018620; делитель 0x3E8, а не /10000. Нули в стоке. Вызовы: 01860C.","The code divides by 1000, not 10000. Stock zero. Calls: 01860C."],["Добавка к основному запросу начала подачи по второму каналу","Timing request offset versus rpm and channel 2"],["018636→01865C; зависимость от r8, а не от массы топлива; сток ноль. Вызовы: 018636.","Y is the channel-2 term, not fuel. Stock zero. Calls: 018636."],["Основной запрос начала подачи/впрыска для VP44","Base VP44 start-of-delivery request versus rpm and fuel"],["01867C→C214→C252; не ограничитель наддува. Оставить сырые 2030…3320, пока не связан однозначно с диагностическим градусным каналом. Вызовы: 01867C.","Feeds C214/C252. A conversion of these raw table values to physical degrees has not been established. Calls: 01867C."],["Знаковая температурная поправка запроса начала подачи","Signed temperature correction to VP44 timing request"],["01864E→01865C, ось C242 от PSG. Температурный домен согласован с сеткой; точный источник и перевод выхода в градусы не доказаны работающим логом. Вызовы: 01864E.","The temperature-like source C242 comes from the pump controller; physical output angle remains unverified. Calls: 01864E."],["Вес 3CFA4 по температурному аргументу, масштаб /10000","Coolant weight for the timing correction 0x3CFA4"],["02C636/02C65A→02C67E; штатная ветка берёт C104 (ОЖ либо подстановка); альтернативный режим 2 передаёт r9 из другой цепочки. Не обещать температуру во всех вариантах. Вызовы: 02C636,02C65A.","Stock branch uses C104, which is coolant or a substituted value. Divisor 10000. Calls: 02C636,02C65A."],["Вес высотной поправки 3D09C","Barometric weight for timing correction 0x3D09C"],["02C71A/02C72C→02C74C; коэффициент /10000; штатная ветка берёт C21E/барометр, только конфигурация 2 выбирает C004. Вызовы: 02C71A,02C72C.","Stock branch reads C21E. The alternate configuration selects C004. Divisor 10000. Calls: 02C71A,02C72C."],["Знаковая температурно-взвешенная поправка начала подачи","Signed, temperature-weighted timing correction"],["02C628/02C64A → 3CEFC; это не только опережение: ячейки −700…1300; работа исключительно на пуске не установлена, Y зависит от CD1C. Вызовы: 02C628,02C64A.","Contains positive and negative values; a start-only role is not established. The input has an alternate mode. Calls: 02C628,02C64A."],["Высотная составляющая поправки начала подачи","Altitude-dependent timing correction"],["02C6EA/02C6FE и вес 3CF50; градусный масштаб не установлен. Вызовы: 02C6EA,02C6FE.","Weighted by 0x3CF50; physical units for the output are not established. Calls: 02C6EA,02C6FE."],["Верхний потолок суммы поправок начала подачи","Upper ceiling for the summed timing corrections"],["02C8AC→02C8C0–02C8CC; X=обороты, Y=ОЖ; 1600 сырых. Подпись 16,00 не доказывает физические °. Вызовы: 02C8AC.","Stock 1600 raw. Do not infer 16 physical degrees from the table alone. Calls: 02C8AC."],["Карта дополнительной поправки запроса начала подачи, селектор C0D7=2","Additional timing correction, selector C0D7 = 2"],["38DD6 → 02C4E2/4E6 → CD1E → 02C6A2/6B6 → сумма 02C6CA. Сток 1500 во всех 4 ячейках. Вызовы: 02C6A2,02C6B6.","Pointer 0x38DD6 through RAM CD1E; stock 1500 raw. The Y source depends on configuration. Calls: 02C6A2,02C6B6."],["Карта дополнительной поправки запроса начала подачи, селектор C0D7=3","Additional timing correction, selector C0D7 = 3"],["38DD8 → 02C4EC/4F0 → CD1E → 02C6A2/6B6 → сумма 02C6CA. Сток 1500 во всех 4 ячейках. Вызовы: 02C6A2,02C6B6.","Pointer 0x38DD8 through RAM CD1E; stock 1500 raw. The Y source depends on configuration. Calls: 02C6A2,02C6B6."],["Карта дополнительной поправки запроса начала подачи, прочие ненулевые селекторы","Additional timing correction, other nonzero selectors"],["38DD4 → 02C4F6/4FA → CD1E → 02C6A2/6B6 → сумма 02C6CA. Сток −200…1300; знак нужен; градусный масштаб не подтверждён. Вызовы: 02C6A2,02C6B6.","Pointer 0x38DD4 through RAM CD1E. Signed stock output −200…1300 raw; angle scale unverified. Calls: 02C6A2,02C6B6."],["Дополнительная поправка начала подачи A, вес 3D478","Additional timing correction A, weighted by 0x3D478"],["02C77A→02C7E0→02C7FC; обе составляющие в стоке обнулены. Вызовы: 02C77A.","Stock table and weight are both zero. Calls: 02C77A."],["Дополнительная поправка начала подачи B, вес 3D48C","Additional timing correction B, weighted by 0x3D48C"],["02C828→02C864→02C880; обе составляющие в стоке обнулены. Вызовы: 02C828.","Stock table and weight are both zero. Calls: 02C828."],["Вес карты 3D3E0, масштаб результата /10000","Weight for timing table 0x3D3E0"],["02C7E0; X=знаковый внутренний CD22; физических единиц X не назначать, сток ноль. Вызовы: 02C7E0.","Signed internal X signal CD22; output divisor 10000. Stock zero. Calls: 02C7E0."],["Вес карты 3D42C, масштаб результата /10000","Weight for timing table 0x3D42C"],["02C864; X=знаковый внутренний CD22 во второй ветке; сток ноль. Вызовы: 02C864.","Signed internal X signal CD22 in the second branch; output divisor 10000. Stock zero. Calls: 02C864."],["Выдержка в автомате накала, по ОЖ","Coolant-dependent glow-state time threshold"],["036E00→D9D4; 036EF6–036F24 сравнение с прошедшим временем FBFC. Доказан таймер, конкретная стадия и единица тика не удостоверены. Вызовы: 036E00.","Compared against elapsed time. The exact stage and time tick are unverified. Calls: 036E00."],["Выдержка второй ветки автомата накала, по ОЖ","Coolant-dependent time threshold in another glow branch"],["036E54→D9D6; 036E7E сравнивает истекшее время. Не выдавать как универсальное время накала. Вызовы: 036E54.","Result compared against elapsed time; not a universal glow duration. Calls: 036E54."],["Выдержка накала D9DA по ОЖ и C01A/C00A в разных ветках","Glow-state time threshold D9DA"],["036B88/036B9E/036BF0/036C06; результат сравнивается с таймером. Одна безусловная подпись X «напряжение» не доказана. Вызовы: 036B88,036B9E,036BF0,036C06.","X is C01A or C00A by branch. A single physical X unit is not established. Calls: 036B88,036B9E,036BF0,036C06."],["Условный признак в блоке накала по оборотам и FC36","Glow-state condition versus rpm and FC36"],["0371E8; результат используется как логическое условие, не время и не скважность; нули в стоке. Вызовы: 0371E8.","Used as a logical condition, not a timer or duty. Stock zero. Calls: 0371E8."],["Условный признак накала по C004 и ОЖ","Glow-state condition versus C004 and coolant"],["036F72–036F7C: результат проверяется и выставляет бит D9D2; не время накала, сток ноль. Вызовы: 036F72.","Result controls a D9D2 flag, not duration. Stock zero. Calls: 036F72."],["Условный признак накала по оборотам и C20A","Glow-state condition versus rpm and C20A"],["036B30→C0F4→036F8C, результат в бит D9D2; ось Y не является прямым FC36. Не назначать мг/такт без подтверждения домена C20A. Вызовы: 036F8C.","Y is C20A, not a direct FC36 load. Result controls a D9D2 flag. Stock zero. Calls: 036F8C."],["Штатная команда скважности соленоида вихревых заслонок","Swirl-solenoid duty command versus rpm and fuel"],["015B3C→C050; 0/6500 = 0/65 % команды. Альтернативные источники 015B26/68/72; OP-COM отделяет этот соленоид, но 65 %=механически закрыто не измерено. Вызовы: 015B3C.","Stock commands are 0 and 65%. The diagnostic channel and C050 code path identify the command; polarity and flap travel were not measured. Other branches can replace it. Calls: 015B3C."],["Условие для автомата C2B6 по температуре ОЖ","Coolant-dependent condition in C2B6 state machine"],["024554→CC74; проверяется на ноль, влияет на переход 0xC0/0x81 совместно с порогом температуры. Домены выхода не подтверждены. Вызовы: 024554.","Checks CC74 for zero and branches with a coolant threshold. Output units unresolved. Calls: 024554."],["Нормированная температурная кривая в задаче 0352xx","Normalized coolant curve in task 0x352xx"],["03538E → C0F2/DDD6, 0…10000. Привязки к физическому вентилятору не установлено, знак вопроса лучше заменить наблюдаемой ролью. Вызовы: 03538E.","0–10000 raw to C0F2/DDD6. No confirmed connection to the physical fan. Calls: 03538E."],["Окно разрешения контроля отклонения наддува","Enable window for boost-deviation diagnosis"],["01F782, порог 0x400; дополнительно нужны другие условия. 0/1024 не давление и не предел наддува. Вызовы: 01F782.","0/1024 gate with additional conditions. Not a pressure limit. Calls: 01F782."],["Окно разрешения контроля отклонения массы воздуха EGR, P0400","Enable window for EGR air-mass deviation diagnosis (P0400)"],["01ED2A: FC6A здесь обороты, FC68 здесь копия FC36; 0/1024. Уточнение важно: имена временных RAM-зон меняют смысл между задачами. Вызовы: 01ED2A.","In this task FC6A carries rpm and FC68 holds fuel quantity. Output is a diagnostic gate. Calls: 01ED2A."],["Окно диагностической ветки 0336xx по оборотам и подаче","RPM/load gate for diagnostic task 0x336xx"],["0336A8→DDFA; >=1024 выставляет бит 0x100 в маске разрешений; конкретную ошибку по одному этому окну не определять. Вызовы: 0336A8.","A result of at least 1024 sets bit 0x100 of the gate mask. It does not identify a DTC by itself. Calls: 0336A8."],["Характеристика внутреннего сигнала CBDE → CBE0","Internal characteristic CBDE to CBE0"],["02037C/020524; 020384 вычитает 0x15A3 и кладёт в специальное окно F400. Физическая величина и signed-поведение за границей 32767 не доказаны. Вызовы: 02037C,020524.","Used before a fixed subtraction and a write to the F400 window. Physical scale and high-bit behavior are unresolved. Calls: 02037C,020524."],["Кривая температурного порога для ветки управления 0373xx","Temperature threshold curve for task 0x373xx"],["0374D2→D9F4; разность с порогом плюс 2731 перед сравнением/гистерезисом по ОЖ, не подмена показаний датчика. X=C004 → C0E8 в 03740E–037412. Вызовы: 0374D2.","Used to construct a threshold for a coolant comparison; not a substitute sensor reading. Calls: 0374D2."],["об/мин","rpm"],["мг топлива/такт","mg fuel/stroke"],["мг воздуха/такт","mg air/stroke"],["мг","mg"],["% педали","% pedal"],["мг воздуха","mg air"],["мбар","mbar"],["% скважн.","% duty"],["км/ч","km/h"],["коэф.","factor"],["°C разницы","°C difference"],["Последняя проверка: 92 прямые карты и 3 косвенные.","Last audit: 92 direct maps and 3 indirect maps."],["Аудит карт Frontera","Frontera map audit"]]);
   const KEY = 'edc15m_lang';
   const map = new Map(PAIRS);
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -4309,8 +4426,8 @@ window.__edc={S,parseHeader,geom,writeWords,applyOp,undo,sum16};
   const sel = document.getElementById('lang');
   sel.value = lang;
   sel.onchange = () => { lang = sel.value; try { localStorage.setItem(KEY, lang); } catch (e) {} apply(); };
-  window.__edcLang = { tr, get lang(){ return lang; } };
   apply();
+  window.__edcLang = { tr, get lang(){ return lang; } };
 })();
 </script>
 </body>

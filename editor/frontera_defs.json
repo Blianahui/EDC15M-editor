@@ -7,7 +7,7 @@
   {
    "addr": "0x391DA",
    "kind": "1D",
-   "name": "Curve f(DC5C)",
+   "name": "Internal DC5C characteristic in fuel coordination",
    "conf": "L",
    "tasks": "2327C 2329C",
    "signed": false,
@@ -22,12 +22,12 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result feeds C116/C206; input and output units remain unknown. Calls: 023518."
   },
   {
    "addr": "0x39512",
    "kind": "2D",
-   "name": "Idle controller / torque map = f(rpm, E23C)",
+   "name": "Signed coordinator table versus rpm and E23C",
    "conf": "L",
    "tasks": "2327C 2329C",
    "signed": true,
@@ -46,13 +46,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result feeds CC5A; the idle interpretation and E23C units are not established. Calls: 023BAE."
   },
   {
    "addr": "0x395BA",
    "kind": "2D",
-   "name": "Likely: fuel → torque = f(rpm, fuel)",
-   "conf": "M",
+   "name": "Fuel-to-torque-model conversion",
+   "conf": "L",
    "tasks": "2327C 2329C",
    "signed": false,
    "x": {
@@ -70,13 +70,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "The output is a model quantity; a conversion to Nm is not established. Calls: 023D2A,023DE6."
   },
   {
    "addr": "0x39662",
    "kind": "2D",
-   "name": "Likely: friction torque = f(rpm, coolant)",
-   "conf": "M",
+   "name": "Temperature-dependent torque-model term",
+   "conf": "L",
    "tasks": "2327C 2329C",
    "signed": false,
    "x": {
@@ -94,12 +94,12 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Inputs are rpm and coolant. A friction interpretation is plausible, not proved. Calls: 023B4A."
   },
   {
    "addr": "0x396D4",
    "kind": "2D",
-   "name": "Likely: torque ↔ fuel conversion",
+   "name": "Torque-model conversion versus rpm and E240",
    "conf": "L",
    "tasks": "2327C 2329C",
    "signed": false,
@@ -118,13 +118,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result feeds local C118. The physical scale and interpretation of high-bit values are unresolved. Calls: 023CE0."
   },
   {
    "addr": "0x397F0",
    "kind": "1D",
-   "name": "Curve f(C206) (2.50)",
-   "conf": "L",
+   "name": "Base term versus internal C206",
+   "conf": "H",
    "tasks": "2327C 2329C",
    "signed": false,
    "x": {
@@ -138,13 +138,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Stock output is 250 raw; there is no evidence for the previous implied physical scale. Calls: 02360A."
   },
   {
    "addr": "0x39808",
    "kind": "1D",
-   "name": "Curve f(DC98) (1.0)",
-   "conf": "L",
+   "name": "Weight versus internal DC98",
+   "conf": "H",
    "tasks": "2327C 2329C",
    "signed": false,
    "x": {
@@ -154,16 +154,16 @@
    },
    "y": null,
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "factor",
+    "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "10000 raw is unity in the subsequent multiply/divide. The input's physical meaning is unverified. Calls: 0236B0."
   },
   {
    "addr": "0x39886",
    "kind": "2D",
-   "name": "Driver demand: fuel = f(rpm, pedal %)  [Titanium: Fuel during acceleration]",
+   "name": "Driver demand: rpm and pedal position to fuel quantity [Titanium: Fuel during acceleration]",
    "conf": "H",
    "tasks": "25F98 25FB6 2605C 2615C 26192 261C2 26352 2637E 263AA",
    "signed": false,
@@ -178,19 +178,19 @@
     "offset": 0
    },
    "v": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
-   "note": "",
+   "note": "Pedal and fuel scales match diagnostics; the log does not validate every cell. Calls: 026766.",
    "min": 0,
    "max": 7000
   },
   {
    "addr": "0x39C94",
    "kind": "1D",
-   "name": "Constant curve 5100 rpm",
-   "conf": "L",
+   "name": "5100 rpm threshold curve in the 026B90 state machine",
+   "conf": "H",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
@@ -204,18 +204,18 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Used in timed hysteresis logic. Not proved to be the main rev limiter. Calls: 027E2A,027E56,027EB8."
   },
   {
    "addr": "0x39F6C",
    "kind": "1D",
-   "name": "",
+   "name": "State machine branch 1, CCE6 ≤ 3",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "km/h",
+    "scale": 100,
     "offset": 0
    },
    "y": null,
@@ -224,18 +224,18 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result to CCF4 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 0270C6."
   },
   {
    "addr": "0x39F84",
    "kind": "1D",
-   "name": "",
+   "name": "State machine branch 1, CCE6 = 4",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "km/h",
+    "scale": 100,
     "offset": 0
    },
    "y": null,
@@ -244,18 +244,18 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result to CCF4 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 0270DE."
   },
   {
    "addr": "0x39F9C",
    "kind": "1D",
-   "name": "",
+   "name": "State machine branch 1, CCE6 = 5",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "km/h",
+    "scale": 100,
     "offset": 0
    },
    "y": null,
@@ -264,18 +264,18 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result to CCF4 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 0270F6."
   },
   {
    "addr": "0x39FB4",
    "kind": "1D",
-   "name": "",
+   "name": "State machine branch 2, CCE6 ≤ 3",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "km/h",
+    "scale": 100,
     "offset": 0
    },
    "y": null,
@@ -284,18 +284,18 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result to CCF6 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 027450."
   },
   {
    "addr": "0x39FCC",
    "kind": "1D",
-   "name": "",
+   "name": "State machine branch 2, CCE6 = 4",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "km/h",
+    "scale": 100,
     "offset": 0
    },
    "y": null,
@@ -304,18 +304,18 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result to CCF6 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 027468."
   },
   {
    "addr": "0x39FE4",
    "kind": "1D",
-   "name": "",
+   "name": "State machine branch 2, CCE6 = 5",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "km/h",
+    "scale": 100,
     "offset": 0
    },
    "y": null,
@@ -324,18 +324,18 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result to CCF6 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 027480."
   },
   {
    "addr": "0x39FFC",
    "kind": "2D",
-   "name": "",
+   "name": "State machine branch 3, CCE6 ≤ 3",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "km/h",
+    "scale": 100,
     "offset": 0
    },
    "y": {
@@ -348,18 +348,18 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result to CCF8 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 027714."
   },
   {
    "addr": "0x3A04A",
    "kind": "2D",
-   "name": "",
+   "name": "State machine branch 3, CCE6 = 4",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "km/h",
+    "scale": 100,
     "offset": 0
    },
    "y": {
@@ -372,18 +372,18 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result to CCF8 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 027730."
   },
   {
    "addr": "0x3A098",
    "kind": "2D",
-   "name": "",
+   "name": "State machine branch 3, CCE6 = 5",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "km/h",
+    "scale": 100,
     "offset": 0
    },
    "y": {
@@ -396,18 +396,18 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result to CCF8 in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 02774C."
   },
   {
    "addr": "0x3A0E6",
    "kind": "2D",
-   "name": "",
+   "name": "State machine branch 4, CCE6 ≤ 3",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "km/h",
+    "scale": 100,
     "offset": 0
    },
    "y": {
@@ -420,18 +420,18 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result to CCFA in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 0279CC."
   },
   {
    "addr": "0x3A134",
    "kind": "2D",
-   "name": "",
+   "name": "State machine branch 4, CCE6 = 4",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "km/h",
+    "scale": 100,
     "offset": 0
    },
    "y": {
@@ -444,18 +444,18 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result to CCFA in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 0279E8."
   },
   {
    "addr": "0x3A182",
    "kind": "2D",
-   "name": "",
+   "name": "State machine branch 4, CCE6 = 5",
    "conf": "M",
    "tasks": "26B90 26BA6",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "km/h",
+    "scale": 100,
     "offset": 0
    },
    "y": {
@@ -468,12 +468,12 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result to CCFA in task 0x026B90; X is derived from the road-speed signal. The output units and interpretation of CCE6 are not confirmed. Calls: 027A04."
   },
   {
    "addr": "0x3A2CE",
    "kind": "2D",
-   "name": "EGR air mass setpoint = f(rpm, fuel), 0.1 mg/stroke  [Titanium: Phase of injection — label is wrong]",
+   "name": "EGR fresh-air mass setpoint: rpm × fuel quantity [Titanium: Phase of injection, incorrect label]",
    "conf": "H",
    "tasks": "1E772 1E78A",
    "signed": false,
@@ -483,21 +483,21 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
    "v": {
-    "unit": "mg air",
+    "unit": "mg air/stroke",
     "scale": 10,
     "offset": 0
    },
-   "note": ""
+   "note": "Feeds C2E4 and the EGR PI loop. Titanium's injection-phase label is wrong. Calls: 01E82E."
   },
   {
    "addr": "0x3A4D4",
    "kind": "1D",
-   "name": "EGR setpoint correction for atm. pressure",
+   "name": "Barometric EGR correction: additive or multiplicative by mode",
    "conf": "H",
    "tasks": "1E772 1E78A",
    "signed": false,
@@ -508,40 +508,16 @@
    },
    "y": null,
    "v": {
-    "unit": "mg air",
+    "unit": "mg air/stroke",
     "scale": 10,
     "offset": 0
    },
-   "note": ""
+   "note": "Stock mode 1 adds the result in 0.1 mg/stroke; mode 2 uses raw /10000 as a multiplier. The display shows the stock mode. Calls: 01E8A6,01E8C6."
   },
   {
    "addr": "0x3A528",
    "kind": "2D",
-   "name": "EGR setpoint factor = f(rpm, temperature)",
-   "conf": "M",
-   "tasks": "1E772 1E78A",
-   "signed": false,
-   "x": {
-    "unit": "rpm",
-    "scale": 1,
-    "offset": 0
-   },
-   "y": {
-    "unit": "°C",
-    "scale": 10,
-    "offset": -273.1
-   },
-   "v": {
-    "unit": "factor",
-    "scale": 10000,
-    "offset": 0
-   },
-   "note": ""
-  },
-  {
-   "addr": "0x3A5D0",
-   "kind": "2D",
-   "name": "EGR setpoint offset = f(rpm, coolant): EGR closed when cold",
+   "name": "EGR setpoint multiplier versus rpm and C004",
    "conf": "H",
    "tasks": "1E772 1E78A",
    "signed": false,
@@ -556,23 +532,123 @@
     "offset": -273.1
    },
    "v": {
-    "unit": "mg air",
+    "unit": "factor",
+    "scale": 10000,
+    "offset": 0
+   },
+   "note": "Divisor 10000. The stock curve is neutral. Calls: 01E8E2."
+  },
+  {
+   "addr": "0x3A5D0",
+   "kind": "2D",
+   "name": "Coolant-based addition to EGR air-mass target",
+   "conf": "H",
+   "tasks": "1E772 1E78A",
+   "signed": false,
+   "x": {
+    "unit": "rpm",
+    "scale": 1,
+    "offset": 0
+   },
+   "y": {
+    "unit": "°C",
+    "scale": 10,
+    "offset": -273.1
+   },
+   "v": {
+    "unit": "mg air/stroke",
     "scale": 10,
     "offset": 0
    },
-   "note": ""
+   "note": "Stock 0–545 mg/stroke. A higher fresh-air target is not proof that the valve physically closes. Calls: 01E90C."
+  },
+  {
+   "addr": "0x3A680",
+   "kind": "scalar",
+   "name": "Upper EGR air-mass deviation threshold (P0400)",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "mg air/stroke",
+    "scale": 10,
+    "offset": 0
+   },
+   "note": "Stock +75 mg/stroke; path 1E, bit 4."
+  },
+  {
+   "addr": "0x3A682",
+   "kind": "scalar",
+   "name": "Lower EGR air-mass deviation threshold (P0400)",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "mg air/stroke",
+    "scale": 10,
+    "offset": 0
+   },
+   "note": "Stock −75 mg/stroke; path 1E, bit 5."
+  },
+  {
+   "addr": "0x3A68A",
+   "kind": "scalar",
+   "name": "Upper rpm threshold for EGR mode 9",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "rpm",
+    "scale": 1,
+    "offset": 0
+   },
+   "note": "Stock upper/lower thresholds are 3600/3500 rpm. A zero threshold does not guarantee mechanical closure in every mode."
+  },
+  {
+   "addr": "0x3A698",
+   "kind": "scalar",
+   "name": "Substitute EGR duty for a group of modes",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "% duty",
+    "scale": 100,
+    "offset": 0
+   },
+   "note": "Stock 1%. Modes 1 and 10 have separate substitutions; the bench logged a 3% command."
   },
   {
    "addr": "0x3A6C4",
    "kind": "2D",
-   "name": "Substitute air mass value",
-   "conf": "L",
+   "name": "Coefficient in the MAF fallback calculation",
+   "conf": "H",
    "tasks": "15C84",
    "signed": false,
    "x": {
-    "unit": "",
+    "unit": "mbar",
     "scale": 1,
     "offset": 0
+   },
+   "y": {
+    "unit": "mbar",
+    "scale": 1,
+    "offset": 0
+   },
+   "v": {
+    "unit": "factor",
+    "scale": 10000,
+    "offset": 0
+   },
+   "note": "Inputs are manifold and atmospheric pressure; multiplies the C004 term before 0x3A6DC. Output is raw /10000, not mass. Calls: 015F2C."
+  },
+  {
+   "addr": "0x3A6DC",
+   "kind": "2D",
+   "name": "Fallback estimate C218",
+   "conf": "M",
+   "tasks": "15C84",
+   "signed": false,
+   "x": {
+    "unit": "°C",
+    "scale": 10,
+    "offset": -273.1
    },
    "y": {
     "unit": "mbar",
@@ -584,37 +660,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
-  },
-  {
-   "addr": "0x3A6DC",
-   "kind": "2D",
-   "name": "Substitute air mass value 2",
-   "conf": "L",
-   "tasks": "15C84",
-   "signed": false,
-   "x": {
-    "unit": "°C",
-    "scale": 10,
-    "offset": -273.1
-   },
-   "y": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "v": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": ""
+   "note": "X is C004 or its scaled form, Y is manifold or atmospheric pressure depending on mode. C218 is not measured air mass. Calls: 015F82."
   },
   {
    "addr": "0x3A744",
    "kind": "2D",
-   "name": "MAF correction = f(T, atm.) (1.0)",
-   "conf": "M",
+   "name": "Air-mass correction multiplier versus C004 and C21E",
+   "conf": "H",
    "tasks": "15C84",
    "signed": false,
    "x": {
@@ -632,12 +684,12 @@
     "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "Divisor 10000. Stock equals 1.0 everywhere; the raw Y knots are unusual and the log does not validate that range. Calls: 015E3A."
   },
   {
    "addr": "0x3A75C",
    "kind": "1D",
-   "name": "MAF characteristic (raw → flow)",
+   "name": "Signed MAF sensor characteristic",
    "conf": "H",
    "tasks": "15C84",
    "signed": true,
@@ -652,33 +704,33 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "The output is averaged and converted using rpm; do not label the table values themselves mg/stroke. Calls: 015E00,015E10."
   },
   {
    "addr": "0x3A7C4",
    "kind": "1D",
-   "name": "EGR duty inversion: 100 % − x",
+   "name": "EGR duty inversion: 100% minus input duty",
    "conf": "H",
    "tasks": "1EBB6 1EBD0",
    "signed": false,
    "x": {
-    "unit": "",
-    "scale": 1,
+    "unit": "% duty",
+    "scale": 100,
     "offset": 0
    },
    "y": null,
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "% duty",
+    "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "Both axes of this conversion use raw /100 for duty. Some modes replace the inverted result. Calls: 01F004."
   },
   {
    "addr": "0x3A7D0",
    "kind": "2D",
-   "name": "Boost deviation weight for EGR (0)",
-   "conf": "M",
+   "name": "Weight of boost-error correction to EGR target",
+   "conf": "H",
    "tasks": "1E772 1E78A",
    "signed": false,
    "x": {
@@ -687,22 +739,22 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "factor",
+    "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "The result is a /10000 coefficient. Zero throughout the stock table. Calls: 01E92C."
   },
   {
    "addr": "0x3A81C",
    "kind": "2D",
-   "name": "Reference boost for EGR (0)",
-   "conf": "M",
+   "name": "Reference pressure in the EGR correction branch",
+   "conf": "H",
    "tasks": "1E772 1E78A",
    "signed": false,
    "x": {
@@ -711,41 +763,67 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
    "v": {
-    "unit": "",
+    "unit": "mbar",
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Feeds the boost deviation term before 0x3A8C2. Not the main boost target. Calls: 01E944."
   },
   {
    "addr": "0x3A8C2",
    "kind": "1D",
-   "name": "Boost deviation curve for EGR (0)",
-   "conf": "M",
+   "name": "EGR fresh-air target correction versus signed pressure error",
+   "conf": "H",
    "tasks": "1E772 1E78A",
-   "signed": false,
+   "signed": true,
    "x": {
-    "unit": "",
+    "unit": "mbar",
     "scale": 1,
     "offset": 0
    },
    "y": null,
    "v": {
+    "unit": "mg air/stroke",
+    "scale": 10,
+    "offset": 0
+   },
+   "note": "The result is weighted before adding it to the air-mass setpoint. Zero in stock. Calls: 01E9A8."
+  },
+  {
+   "addr": "0x3AFEE",
+   "kind": "scalar",
+   "name": "P0400 diagnostic enable flag",
+   "conf": "H",
+   "signed": false,
+   "v": {
     "unit": "",
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Path 1E fault header. Does not switch off EGR control."
+  },
+  {
+   "addr": "0x3B0FE",
+   "kind": "scalar",
+   "name": "P1125 diagnostic enable flag",
+   "conf": "H",
+   "signed": false,
+   "v": {
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "note": "Path 1D fault header. Does not switch off boost control."
   },
   {
    "addr": "0x3B3EC",
    "kind": "1D",
-   "name": "Start related = f(coolant)",
+   "name": "Coolant-dependent start-state parameter",
    "conf": "L",
    "tasks": "2574A 25B8A",
    "signed": false,
@@ -760,13 +838,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Feeds CCB6/E224; stock 42 raw. The output unit is unresolved. Calls: 0257BE,025BA4."
   },
   {
    "addr": "0x3B418",
    "kind": "2D",
-   "name": "Start fuel = f(rpm, coolant)",
-   "conf": "M",
+   "name": "Starting fuel quantity versus rpm and coolant",
+   "conf": "H",
    "tasks": "257E4 257FC",
    "signed": false,
    "x": {
@@ -780,17 +858,17 @@
     "offset": -273.1
    },
    "v": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "An explicit cranking/start branch; stock fuel-unit scale /100. Calls: 025AF4."
   },
   {
    "addr": "0x3B4D2",
    "kind": "1D",
-   "name": "Start related = f(coolant)",
-   "conf": "L",
+   "name": "Coolant-dependent rpm threshold in starting state machine",
+   "conf": "H",
    "tasks": "257E4 257FC",
    "signed": false,
    "x": {
@@ -800,16 +878,30 @@
    },
    "y": null,
    "v": {
+    "unit": "rpm",
+    "scale": 1,
+    "offset": 0
+   },
+   "note": "Compared against rpm before CCA7 becomes 3. Stock 1000–1250 rpm. Calls: 0259DA."
+  },
+  {
+   "addr": "0x3B510",
+   "kind": "scalar",
+   "name": "Fault-source mask for fallback fuel limiting",
+   "conf": "H",
+   "signed": false,
+   "hex": true,
+   "v": {
     "unit": "",
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Bits 14 and 15 are formed from aggregated fault states, not individual DTC flags or regulator switches."
   },
   {
    "addr": "0x3B52E",
    "kind": "2D",
-   "name": "Smoke limiter “ext” = f(rpm, air), blended with factor 0x3B926 (=0)  [Titanium: Injection ext]",
+   "name": "Auxiliary smoke ceiling (ext) [Titanium: Injection ext]",
    "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
@@ -819,24 +911,24 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg air",
+    "unit": "mg air/stroke",
     "scale": 10,
     "offset": 0
    },
    "v": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
-   "note": "",
+   "note": "The ext path can add only a positive difference, weighted by 0x3B926. Stock weight is zero. Calls: 022726.",
    "min": 0,
    "max": 7000
   },
   {
    "addr": "0x3B6F6",
    "kind": "2D",
-   "name": "Substitute ext limiter when MAF implausible (0)",
-   "conf": "M",
+   "name": "Auxiliary smoke ceiling with invalid MAF",
+   "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
    "x": {
@@ -845,21 +937,21 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg air",
-    "scale": 10,
+    "unit": "mbar",
+    "scale": 1,
     "offset": 0
    },
    "v": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "Y is fallback estimate C218, not measured air mass. Stock output is zero. Calls: 02273C."
   },
   {
    "addr": "0x3B8BE",
    "kind": "1D",
-   "name": "Torque limiter “ext”, blended with factor 0x3B926 (=0)  [Titanium: Torque limiter 1]",
+   "name": "Auxiliary rpm-based fuel ceiling (ext) [Titanium: Torque limiter 1]",
    "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
@@ -870,18 +962,18 @@
    },
    "y": null,
    "v": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
-   "note": "",
+   "note": "Not the main limiter. Its contribution uses the zero stock weight in 0x3B926. Calls: 022756.",
    "min": 0,
    "max": 7000
   },
   {
    "addr": "0x3B926",
    "kind": "1D",
-   "name": "Blend factor for ext limiters = f(C118), all 0 in stock",
+   "name": "Weight of the positive ext correction to the fuel ceiling",
    "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
@@ -896,13 +988,13 @@
     "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "Adds max(0, ext minus current limit) times raw /10000; not a symmetric blend. Stock zero. Calls: 0226E2."
   },
   {
    "addr": "0x3B966",
    "kind": "2D",
-   "name": "Fuel limit correction = f(rpm, coolant)",
-   "conf": "M",
+   "name": "Signed fuel-ceiling offset versus rpm and coolant",
+   "conf": "H",
    "tasks": "22240 22260",
    "signed": true,
    "x": {
@@ -916,16 +1008,16 @@
     "offset": -273.1
    },
    "v": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "Added in the enabled rpm window. Calls: 022854."
   },
   {
    "addr": "0x3BA44",
    "kind": "1D",
-   "name": "Torque limiter (fuel vs rpm), ACTIVE copy  [Titanium: Torque limiter 2]",
+   "name": "Main rpm-based fuel ceiling [Titanium: Torque limiter 2]",
    "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
@@ -936,18 +1028,18 @@
    },
    "y": null,
    "v": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
-   "note": "",
+   "note": "Combined with the smoke limiter; values are fuel quantity, not Nm. Calls: 0223EA.",
    "min": 0,
    "max": 7000
   },
   {
    "addr": "0x3BAAC",
    "kind": "1D",
-   "name": "Limp-mode torque limiter (30 mg): pedal/sensor fault",
+   "name": "Alternative rpm-based fuel ceiling in a fallback branch",
    "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
@@ -958,16 +1050,16 @@
    },
    "y": null,
    "v": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "Stock cells span 0–30 mg/stroke, not a constant 30. Calls: 0223D8."
   },
   {
    "addr": "0x3BB14",
    "kind": "2D",
-   "name": "Smoke limiter = f(rpm, air mass), ACTIVE copy  [Titanium: Injection at part throttle]",
+   "name": "Main smoke ceiling versus rpm and measured air mass [Titanium: Injection at part throttle]",
    "conf": "H",
    "tasks": "220EC 22240 22260",
    "signed": false,
@@ -977,23 +1069,23 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg air",
+    "unit": "mg air/stroke",
     "scale": 10,
     "offset": 0
    },
    "v": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
-   "note": "",
+   "note": "Used in the valid-MAF branch. Calls: 0221D8,022304.",
    "min": 0,
    "max": 7000
   },
   {
    "addr": "0x3BC22",
    "kind": "2D",
-   "name": "Substitute smoke limiter when MAF implausible (60 mg)",
+   "name": "Backup smoke ceiling versus rpm and estimate C218",
    "conf": "H",
    "tasks": "220EC 22240 22260",
    "signed": false,
@@ -1003,22 +1095,22 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg air",
-    "scale": 10,
+    "unit": "mbar",
+    "scale": 1,
     "offset": 0
    },
    "v": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "The stock table returns 60 mg/stroke; this is not a command to inject 60 mg/stroke. Calls: 0221F4,02231E."
   },
   {
    "addr": "0x3BC3A",
    "kind": "2D",
-   "name": "Over-temperature fuel derating = f(coolant+offset, C2B0)",
-   "conf": "M",
+   "name": "Coolant-based fuel ceiling versus corrected coolant temperature and road speed",
+   "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
    "x": {
@@ -1027,21 +1119,21 @@
     "offset": -273.1
    },
    "y": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "v": {
-    "unit": "mg",
+    "unit": "km/h",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "v": {
+    "unit": "mg fuel/stroke",
+    "scale": 100,
+    "offset": 0
+   },
+   "note": "Y is speed from C2B0 (/100 km/h). The code takes a minimum; it does not subtract the result. Calls: 0228E8."
   },
   {
    "addr": "0x3BCB0",
    "kind": "2D",
-   "name": "Over-temperature fuel derating = f(temperature C006, C2B0)",
+   "name": "C006-temperature fuel ceiling versus road speed",
    "conf": "M",
    "tasks": "22240 22260",
    "signed": false,
@@ -1051,22 +1143,22 @@
     "offset": -273.1
    },
    "y": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "v": {
-    "unit": "mg",
+    "unit": "km/h",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "v": {
+    "unit": "mg fuel/stroke",
+    "scale": 100,
+    "offset": 0
+   },
+   "note": "Y is C2B0 (/100 km/h). This is a ceiling. An oil-temperature interpretation of C006 is plausible, not proved by the bench log. Calls: 0228FC."
   },
   {
    "addr": "0x3BD80",
    "kind": "1D",
-   "name": "Limp-mode fuel ceiling = f(rpm), set 1",
-   "conf": "M",
+   "name": "RPM-dependent fallback fuel ceiling, branch 1",
+   "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
    "x": {
@@ -1076,17 +1168,17 @@
    },
    "y": null,
    "v": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "Stock 0–30 mg/stroke; later logic selects the effective ceiling. Calls: 022AB2."
   },
   {
    "addr": "0x3BDE8",
    "kind": "1D",
-   "name": "Limp-mode fuel ceiling = f(rpm), set 2",
-   "conf": "M",
+   "name": "RPM-dependent fallback fuel ceiling, branch 2",
+   "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
    "x": {
@@ -1096,17 +1188,17 @@
    },
    "y": null,
    "v": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "Selected in a different state; not a duplicate in the code. Calls: 022AA0."
   },
   {
    "addr": "0x3BE50",
    "kind": "1D",
-   "name": "Atm. pressure offset for over-temperature protection (0)",
-   "conf": "M",
+   "name": "Barometric temperature offset for fuel protection",
+   "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
    "x": {
@@ -1116,17 +1208,17 @@
    },
    "y": null,
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "°C difference",
+    "scale": 10,
     "offset": 0
    },
-   "note": ""
+   "note": "Output is a temperature difference in 0.1 K, not pressure. Zero in stock. Calls: 0228A4."
   },
   {
    "addr": "0x3BE90",
    "kind": "2D",
-   "name": "Fuel derating = f(rpm, fuel) × (C242 − threshold)/4096 (temperature)",
-   "conf": "M",
+   "name": "Weight of pump-temperature fuel derating",
+   "conf": "H",
    "tasks": "22240 22260",
    "signed": false,
    "x": {
@@ -1135,22 +1227,22 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "factor",
+    "scale": 4096,
     "offset": 0
    },
-   "note": ""
+   "note": "4096 raw is unity. The table is a coefficient, not a quantity to subtract directly. Calls: 022344."
   },
   {
    "addr": "0x3C21C",
    "kind": "2D",
-   "name": "Likely idle speed setpoint = f(coolant, air temperature)",
-   "conf": "M",
+   "name": "Base idle-speed target versus coolant and intake temperature",
+   "conf": "H",
    "tasks": "35516 355B6",
    "signed": false,
    "x": {
@@ -1168,12 +1260,12 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Stock 800–1100 rpm. Bench logs show a 1000 rpm target with the engine stopped. Calls: 035562,035694,035712,03575C."
   },
   {
    "addr": "0x3C292",
    "kind": "1D",
-   "name": "Idle setpoint correction = f(C01A)",
+   "name": "Conditional lower bound for idle target versus C01A",
    "conf": "M",
    "tasks": "355B6",
    "signed": false,
@@ -1188,12 +1280,12 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "The code takes max(base, result) in this branch. Stock 800 rpm is not added to the base. Calls: 03597C,035A10."
   },
   {
    "addr": "0x3C2A6",
    "kind": "1D",
-   "name": "Coolant curve 40.8…8.0 (idle/start?)",
+   "name": "Coolant-dependent transition value C2D0",
    "conf": "L",
    "tasks": "24C98 24CB8",
    "signed": false,
@@ -1208,13 +1300,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Read again by task 0x34A34; physical output units are unresolved. Calls: 0255BC."
   },
   {
    "addr": "0x3C2FA",
    "kind": "1D",
-   "name": "Idle related = f(E034) (0)",
-   "conf": "L",
+   "name": "Conditional lower bound for idle target versus E034",
+   "conf": "H",
    "tasks": "355B6",
    "signed": false,
    "x": {
@@ -1224,17 +1316,100 @@
    },
    "y": null,
    "v": {
-    "unit": "",
+    "unit": "rpm",
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "The controller compares this with the target in the C112=10000 branch. Stock zero. Calls: 035B50."
+  },
+  {
+   "addr": "0x3C3AA",
+   "kind": "scalar",
+   "name": "Normal boost target ceiling, absolute pressure",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "mbar",
+    "scale": 1,
+    "offset": 0
+   },
+   "min": 1800,
+   "max": 2400,
+   "note": "Stock 2100 mbar. Limits requested pressure, not actual manifold pressure."
+  },
+  {
+   "addr": "0x3C3B2",
+   "kind": "scalar",
+   "name": "Fallback boost duty before output conversion",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "% duty",
+    "scale": 100,
+    "offset": 0
+   },
+   "note": "Stock 30%. The bench log confirms the reported command, not valve position."
+  },
+  {
+   "addr": "0x3C3B4",
+   "kind": "scalar",
+   "name": "Underboost threshold: target minus actual > +250 mbar",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "mbar",
+    "scale": 1,
+    "offset": 0
+   },
+   "note": "Path 1D, bit 4 (P1125); only when monitoring is enabled."
+  },
+  {
+   "addr": "0x3C3B6",
+   "kind": "scalar",
+   "name": "Overboost threshold: target minus actual < −150 mbar",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "mbar",
+    "scale": 1,
+    "offset": 0
+   },
+   "note": "Path 1D, bit 5 (P1125); only when monitoring is enabled."
+  },
+  {
+   "addr": "0x3C3F2",
+   "kind": "scalar",
+   "name": "Upper boost duty bound before addition of P",
+   "conf": "H",
+   "signed": true,
+   "v": {
+    "unit": "% duty",
+    "scale": 100,
+    "offset": 0
+   },
+   "note": "Used by pointer 0x39002; stock 65%. Not the post-P limit."
+  },
+  {
+   "addr": "0x3C3F6",
+   "kind": "scalar",
+   "tasks": "1F6B8",
+   "signed": true,
+   "x": null,
+   "y": null,
+   "v": {
+    "unit": "% duty",
+    "scale": 100,
+    "offset": 0
+   },
+   "name": "Upper boost duty bound after addition of P",
+   "conf": "H",
+   "note": "Used by pointer 0x39004 at 0x01FD72. Stock 65%; applied before output table 0x3C7E0."
   },
   {
    "addr": "0x3C3FC",
    "kind": "2D",
-   "name": "Boost pressure related = f(rpm, DDC4)",
-   "conf": "L",
+   "name": "Signed barometric learning correction versus rpm and DDC4",
+   "conf": "M",
    "tasks": "1F2AC 1F2C6",
    "signed": true,
    "x": {
@@ -1243,21 +1418,21 @@
     "offset": 0
    },
    "y": {
-    "unit": "",
+    "unit": "rpm",
     "scale": 1,
     "offset": 0
    },
    "v": {
-    "unit": "",
+    "unit": "mbar",
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Contributes to C21E; not a direct boost target correction. DDC4 is an rpm difference. Calls: 01F568."
   },
   {
    "addr": "0x3C46E",
    "kind": "2D",
-   "name": "Boost setpoint, base = f(rpm, fuel)  [Titanium: Turbo pressure]",
+   "name": "Base absolute boost-pressure target versus rpm and requested fuel [Titanium: Turbo pressure]",
    "conf": "H",
    "tasks": "160C4 160E4",
    "signed": false,
@@ -1267,7 +1442,7 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
@@ -1276,14 +1451,14 @@
     "scale": 1,
     "offset": 0
    },
-   "note": "",
+   "note": "Y uses C1EC+C1D0; the final target has further corrections and a ceiling. Calls: 01614C.",
    "min": 900,
    "max": 2400
   },
   {
    "addr": "0x3C524",
    "kind": "2D",
-   "name": "Altitude boost setpoint reduction = f(rpm, fuel)",
+   "name": "Signed altitude offset to the boost target",
    "conf": "H",
    "tasks": "160C4 160E4",
    "signed": true,
@@ -1293,7 +1468,7 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
@@ -1302,12 +1477,12 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Stock −350 to 0 mbar; the barometric weight is 0x3C5A8. Calls: 016164."
   },
   {
    "addr": "0x3C5A8",
    "kind": "1D",
-   "name": "Weight of 0x3C524 = f(atm. pressure)",
+   "name": "Barometric weight for the altitude boost-target offset",
    "conf": "H",
    "tasks": "160C4 160E4",
    "signed": false,
@@ -1322,13 +1497,13 @@
     "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "Divisor 10000; stock reaches unity at low pressure and zero near 950 mbar. Calls: 016178."
   },
   {
    "addr": "0x3C5D4",
    "kind": "2D",
-   "name": "Boost offset = f(rpm, atm.) × C1D8 (zeros)",
-   "conf": "M",
+   "name": "Conditional boost target offset versus rpm and barometric pressure",
+   "conf": "H",
    "tasks": "160C4 160E4",
    "signed": false,
    "x": {
@@ -1346,13 +1521,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Gated by flag 0x20 and weighted by C1D8/10000. Zero in stock. Calls: 01623E."
   },
   {
    "addr": "0x3C79C",
    "kind": "1D",
-   "name": "Boost setpoint factor = f(temperature) (1.0)",
-   "conf": "M",
+   "name": "Temperature multiplier for boost target",
+   "conf": "H",
    "tasks": "160C4 160E4",
    "signed": false,
    "x": {
@@ -1366,36 +1541,12 @@
     "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "Divisor 10000; stock 1.0. Calls: 0161D2."
   },
   {
    "addr": "0x3C7E0",
    "kind": "2D",
-   "name": "Boost duty limit/linearisation",
-   "conf": "M",
-   "tasks": "1F6B8 1F6D8",
-   "signed": false,
-   "x": {
-    "unit": "rpm",
-    "scale": 1,
-    "offset": 0
-   },
-   "y": {
-    "unit": "mg",
-    "scale": 100,
-    "offset": 0
-   },
-   "v": {
-    "unit": "% duty",
-    "scale": 100,
-    "offset": 0
-   },
-   "note": ""
-  },
-  {
-   "addr": "0x3C876",
-   "kind": "2D",
-   "name": "Boost valve pilot duty = f(rpm, fuel), 0.01 %",
+   "name": "Boost duty conversion: rpm × input duty to output duty",
    "conf": "H",
    "tasks": "1F6B8 1F6D8",
    "signed": false,
@@ -1405,7 +1556,7 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "% duty",
     "scale": 100,
     "offset": 0
    },
@@ -1414,13 +1565,37 @@
     "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "Y is CBB4 duty (/100), not fuel quantity. The result feeds C04C unless replaced by another command. Calls: 01FE86."
+  },
+  {
+   "addr": "0x3C876",
+   "kind": "2D",
+   "name": "Base boost-solenoid duty versus rpm and fuel",
+   "conf": "H",
+   "tasks": "1F6B8 1F6D8",
+   "signed": false,
+   "x": {
+    "unit": "rpm",
+    "scale": 1,
+    "offset": 0
+   },
+   "y": {
+    "unit": "mg fuel/stroke",
+    "scale": 100,
+    "offset": 0
+   },
+   "v": {
+    "unit": "% duty",
+    "scale": 100,
+    "offset": 0
+   },
+   "note": "Stock 0–65%; not a fuel limiter. Calls: 01FA44."
   },
   {
    "addr": "0x3CB54",
    "kind": "2D",
-   "name": "Timing, channel 2 = f(rpm, fuel) (0)",
-   "conf": "M",
+   "name": "Base value for VP44 request channel 2",
+   "conf": "H",
    "tasks": "1854C 1856A",
    "signed": false,
    "x": {
@@ -1429,7 +1604,7 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
@@ -1438,13 +1613,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Feeds C212/C250. Physical output scale is not established. Calls: 0185E0."
   },
   {
    "addr": "0x3CBA2",
    "kind": "2D",
-   "name": "Timing, channel 2, part = f(rpm, fuel) (0)",
-   "conf": "M",
+   "name": "Addition to VP44 request channel 2",
+   "conf": "H",
    "tasks": "1854C 1856A",
    "signed": false,
    "x": {
@@ -1453,7 +1628,7 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
@@ -1462,13 +1637,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Weighted by 0x3CBF0. Stock zero. Calls: 0185F8."
   },
   {
    "addr": "0x3CBF0",
    "kind": "1D",
-   "name": "Weight of 0x3CBA2 = f(coolant) (0)",
-   "conf": "M",
+   "name": "Coolant weight for channel-2 correction",
+   "conf": "H",
    "tasks": "1854C 1856A",
    "signed": false,
    "x": {
@@ -1478,40 +1653,16 @@
    },
    "y": null,
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "factor",
+    "scale": 1000,
     "offset": 0
    },
-   "note": ""
+   "note": "The code divides by 1000, not 10000. Stock zero. Calls: 01860C."
   },
   {
    "addr": "0x3CC08",
    "kind": "2D",
-   "name": "Timing offset = f(rpm, channel 2) (0)",
-   "conf": "M",
-   "tasks": "1854C 1856A",
-   "signed": false,
-   "x": {
-    "unit": "rpm",
-    "scale": 1,
-    "offset": 0
-   },
-   "y": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "v": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": ""
-  },
-  {
-   "addr": "0x3CD00",
-   "kind": "2D",
-   "name": "VP44 start-of-injection request = f(rpm, fuel)",
+   "name": "Timing request offset versus rpm and channel 2",
    "conf": "H",
    "tasks": "1854C 1856A",
    "signed": false,
@@ -1521,7 +1672,31 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "v": {
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "note": "Y is the channel-2 term, not fuel. Stock zero. Calls: 018636."
+  },
+  {
+   "addr": "0x3CD00",
+   "kind": "2D",
+   "name": "Base VP44 start-of-delivery request versus rpm and fuel",
+   "conf": "H",
+   "tasks": "1854C 1856A",
+   "signed": false,
+   "x": {
+    "unit": "rpm",
+    "scale": 1,
+    "offset": 0
+   },
+   "y": {
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
@@ -1530,12 +1705,12 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Feeds C214/C252. A conversion of these raw table values to physical degrees has not been established. Calls: 01867C."
   },
   {
    "addr": "0x3CDF8",
    "kind": "2D",
-   "name": "Timing correction = f(rpm, temperature C242)",
+   "name": "Signed temperature correction to VP44 timing request",
    "conf": "M",
    "tasks": "1854C 1856A",
    "signed": true,
@@ -1554,13 +1729,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "The temperature-like source C242 comes from the pump controller; physical output angle remains unverified. Calls: 01864E."
   },
   {
    "addr": "0x3CEFC",
    "kind": "1D",
-   "name": "Weight of 0x3CFA4 = f(coolant)",
-   "conf": "M",
+   "name": "Coolant weight for the timing correction 0x3CFA4",
+   "conf": "H",
    "tasks": "2C544 2C55A",
    "signed": false,
    "x": {
@@ -1574,13 +1749,13 @@
     "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "Stock branch uses C104, which is coolant or a substituted value. Divisor 10000. Calls: 02C636,02C65A."
   },
   {
    "addr": "0x3CF50",
    "kind": "1D",
-   "name": "Weight of 0x3D09C = f(atm. pressure)",
-   "conf": "M",
+   "name": "Barometric weight for timing correction 0x3D09C",
+   "conf": "H",
    "tasks": "2C544 2C55A",
    "signed": false,
    "x": {
@@ -1594,13 +1769,13 @@
     "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "Stock branch reads C21E. The alternate configuration selects C004. Divisor 10000. Calls: 02C71A,02C72C."
   },
   {
    "addr": "0x3CFA4",
    "kind": "2D",
-   "name": "Cold start timing advance = f(rpm, fuel)",
-   "conf": "M",
+   "name": "Signed, temperature-weighted timing correction",
+   "conf": "H",
    "tasks": "2C544 2C55A",
    "signed": true,
    "x": {
@@ -1609,7 +1784,7 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
@@ -1618,13 +1793,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Contains positive and negative values; a start-only role is not established. The input has an alternate mode. Calls: 02C628,02C64A."
   },
   {
    "addr": "0x3D09C",
    "kind": "2D",
-   "name": "Altitude timing advance = f(rpm, fuel)",
-   "conf": "M",
+   "name": "Altitude-dependent timing correction",
+   "conf": "H",
    "tasks": "2C544 2C55A",
    "signed": false,
    "x": {
@@ -1633,7 +1808,7 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
@@ -1642,13 +1817,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Weighted by 0x3CF50; physical units for the output are not established. Calls: 02C6EA,02C6FE."
   },
   {
    "addr": "0x3D102",
    "kind": "2D",
-   "name": "Ceiling for summed timing corrections (16.00)",
-   "conf": "M",
+   "name": "Upper ceiling for the summed timing corrections",
+   "conf": "H",
    "tasks": "2C544 2C55A",
    "signed": false,
    "x": {
@@ -1666,12 +1841,84 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Stock 1600 raw. Do not infer 16 physical degrees from the table alone. Calls: 02C8AC."
+  },
+  {
+   "addr": "0x3D1AA",
+   "kind": "2D",
+   "tasks": "2C544",
+   "signed": true,
+   "x": {
+    "unit": "rpm",
+    "scale": 1,
+    "offset": 0
+   },
+   "y": {
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "v": {
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "name": "Additional timing correction, selector C0D7 = 2",
+   "conf": "H",
+   "note": "Pointer 0x38DD6 through RAM CD1E; stock 1500 raw. The Y source depends on configuration. Calls: 02C6A2,02C6B6."
+  },
+  {
+   "addr": "0x3D1C2",
+   "kind": "2D",
+   "tasks": "2C544",
+   "signed": true,
+   "x": {
+    "unit": "rpm",
+    "scale": 1,
+    "offset": 0
+   },
+   "y": {
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "v": {
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "name": "Additional timing correction, selector C0D7 = 3",
+   "conf": "H",
+   "note": "Pointer 0x38DD8 through RAM CD1E; stock 1500 raw. The Y source depends on configuration. Calls: 02C6A2,02C6B6."
+  },
+  {
+   "addr": "0x3D1DA",
+   "kind": "2D",
+   "tasks": "2C544",
+   "signed": true,
+   "x": {
+    "unit": "rpm",
+    "scale": 1,
+    "offset": 0
+   },
+   "y": {
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "v": {
+    "unit": "",
+    "scale": 1,
+    "offset": 0
+   },
+   "name": "Additional timing correction, other nonzero selectors",
+   "conf": "H",
+   "note": "Pointer 0x38DD4 through RAM CD1E. Signed stock output −200…1300 raw; angle scale unverified. Calls: 02C6A2,02C6B6."
   },
   {
    "addr": "0x3D3E0",
    "kind": "2D",
-   "name": "Timing correction = f(rpm, fuel) (0)",
+   "name": "Additional timing correction A, weighted by 0x3D478",
    "conf": "M",
    "tasks": "2C544 2C55A",
    "signed": false,
@@ -1681,7 +1928,7 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
@@ -1690,12 +1937,12 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Stock table and weight are both zero. Calls: 02C77A."
   },
   {
    "addr": "0x3D42C",
    "kind": "2D",
-   "name": "Timing correction = f(rpm, fuel) (0)",
+   "name": "Additional timing correction B, weighted by 0x3D48C",
    "conf": "M",
    "tasks": "2C544 2C55A",
    "signed": false,
@@ -1705,7 +1952,7 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
@@ -1714,13 +1961,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Stock table and weight are both zero. Calls: 02C828."
   },
   {
    "addr": "0x3D478",
    "kind": "1D",
-   "name": "Weighting curve (0)",
-   "conf": "M",
+   "name": "Weight for timing table 0x3D3E0",
+   "conf": "H",
    "tasks": "2C544 2C55A",
    "signed": false,
    "x": {
@@ -1730,17 +1977,17 @@
    },
    "y": null,
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "factor",
+    "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "Signed internal X signal CD22; output divisor 10000. Stock zero. Calls: 02C7E0."
   },
   {
    "addr": "0x3D48C",
    "kind": "1D",
-   "name": "Weighting curve (0)",
-   "conf": "M",
+   "name": "Weight for timing table 0x3D42C",
+   "conf": "H",
    "tasks": "2C544 2C55A",
    "signed": false,
    "x": {
@@ -1750,17 +1997,17 @@
    },
    "y": null,
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "factor",
+    "scale": 10000,
     "offset": 0
    },
-   "note": ""
+   "note": "Signed internal X signal CD22 in the second branch; output divisor 10000. Stock zero. Calls: 02C864."
   },
   {
    "addr": "0x3D720",
    "kind": "1D",
-   "name": "Post-start glow time = f(coolant)?",
-   "conf": "M",
+   "name": "Coolant-dependent glow-state time threshold",
+   "conf": "L",
    "tasks": "36AAC 36ABE",
    "signed": false,
    "x": {
@@ -1774,13 +2021,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Compared against elapsed time. The exact stage and time tick are unverified. Calls: 036E00."
   },
   {
    "addr": "0x3D774",
    "kind": "1D",
-   "name": "Glow time = f(coolant)?",
-   "conf": "M",
+   "name": "Coolant-dependent time threshold in another glow branch",
+   "conf": "L",
    "tasks": "36AAC 36ABE",
    "signed": false,
    "x": {
@@ -1794,13 +2041,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result compared against elapsed time; not a universal glow duration. Calls: 036E54."
   },
   {
    "addr": "0x3D7A0",
    "kind": "2D",
-   "name": "Glow = f(voltage?, coolant)?",
-   "conf": "L",
+   "name": "Glow-state time threshold D9DA",
+   "conf": "M",
    "tasks": "36AAC 36ABE",
    "signed": false,
    "x": {
@@ -1818,13 +2065,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "X is C01A or C00A by branch. A single physical X unit is not established. Calls: 036B88,036B9E,036BF0,036C06."
   },
   {
    "addr": "0x3D7C4",
    "kind": "2D",
-   "name": "Glow (0)",
-   "conf": "L",
+   "name": "Glow-state condition versus rpm and FC36",
+   "conf": "M",
    "tasks": "36AAC 36ABE",
    "signed": false,
    "x": {
@@ -1833,7 +2080,7 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
@@ -1842,13 +2089,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Used as a logical condition, not a timer or duty. Stock zero. Calls: 0371E8."
   },
   {
    "addr": "0x3D7DC",
    "kind": "2D",
-   "name": "Glow f(T, coolant) (0)",
-   "conf": "L",
+   "name": "Glow-state condition versus C004 and coolant",
+   "conf": "H",
    "tasks": "36AAC 36ABE",
    "signed": false,
    "x": {
@@ -1866,13 +2113,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Result controls a D9D2 flag, not duration. Stock zero. Calls: 036F72."
   },
   {
    "addr": "0x3D884",
    "kind": "2D",
-   "name": "Glow f(rpm, fuel) (0)",
-   "conf": "L",
+   "name": "Glow-state condition versus rpm and C20A",
+   "conf": "M",
    "tasks": "36AAC 36ABE",
    "signed": false,
    "x": {
@@ -1881,8 +2128,8 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
-    "scale": 100,
+    "unit": "",
+    "scale": 1,
     "offset": 0
    },
    "v": {
@@ -1890,13 +2137,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Y is C20A, not a direct FC36 load. Result controls a D9D2 flag. Stock zero. Calls: 036F8C."
   },
   {
    "addr": "0x3D936",
    "kind": "2D",
-   "name": "Swirl flap solenoid duty = f(rpm, fuel), 0.01 %",
-   "conf": "H",
+   "name": "Swirl-solenoid duty command versus rpm and fuel",
+   "conf": "M",
    "tasks": "15ADC",
    "signed": false,
    "x": {
@@ -1905,22 +2152,22 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
    "v": {
-    "unit": "% duty",
-    "scale": 100,
+    "unit": "",
+    "scale": 1,
     "offset": 0
    },
-   "note": "6 x 6 map, data at 0x3D956. Task 0x15ADC writes the duty command to RAM C050. Stock values are 0 and 65.00 %. 65 % commands flap closure; 0 % is expected to release the vacuum actuator and open the flaps. Zero all map cells to disable normal activation. Alternate commands are zero in the analyzed images. Electrical diagnostics (P1110) are not disabled. Static analysis only; output polarity and behavior not verified on the vehicle."
+   "note": "Stock commands are 0 and 65%. The diagnostic channel and C050 code path identify the command; polarity and flap travel were not measured. Other branches can replace it. Calls: 015B3C."
   },
   {
    "addr": "0x3DA70",
    "kind": "1D",
-   "name": "Coolant curve (0)",
-   "conf": "L",
+   "name": "Coolant-dependent condition in C2B6 state machine",
+   "conf": "M",
    "tasks": "24012 24028",
    "signed": false,
    "x": {
@@ -1934,12 +2181,12 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Checks CC74 for zero and branches with a coolant threshold. Output units unresolved. Calls: 024554."
   },
   {
    "addr": "0x3DA88",
    "kind": "1D",
-   "name": "Coolant curve 0…100 % (fan?)",
+   "name": "Normalized coolant curve in task 0x352xx",
    "conf": "L",
    "tasks": "35112 35124 3513E",
    "signed": false,
@@ -1954,12 +2201,12 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "0–10000 raw to C0F2/DDD6. No confirmed connection to the physical fan. Calls: 03538E."
   },
   {
    "addr": "0x3DAE0",
    "kind": "2D",
-   "name": "Boost deviation monitoring window = f(rpm, fuel)",
+   "name": "Enable window for boost-deviation diagnosis",
    "conf": "H",
    "tasks": "1F6B8 1F6D8",
    "signed": false,
@@ -1969,7 +2216,7 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
@@ -1978,12 +2225,12 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "0/1024 gate with additional conditions. Not a pressure limit. Calls: 01F782."
   },
   {
    "addr": "0x3DB48",
    "kind": "2D",
-   "name": "EGR/air mass monitoring window = f(rpm, fuel) → P0400",
+   "name": "Enable window for EGR air-mass deviation diagnosis (P0400)",
    "conf": "H",
    "tasks": "1EBB6 1EBD0",
    "signed": false,
@@ -1993,7 +2240,7 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
@@ -2002,12 +2249,12 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "In this task FC6A carries rpm and FC68 holds fuel quantity. Output is a diagnostic gate. Calls: 01ED2A."
   },
   {
    "addr": "0x3DBEC",
    "kind": "2D",
-   "name": "Plausibility window = f(rpm, fuel)",
+   "name": "RPM/load gate for diagnostic task 0x336xx",
    "conf": "L",
    "tasks": "33294 332A6 332C0",
    "signed": false,
@@ -2017,7 +2264,7 @@
     "offset": 0
    },
    "y": {
-    "unit": "mg",
+    "unit": "mg fuel/stroke",
     "scale": 100,
     "offset": 0
    },
@@ -2026,12 +2273,12 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "A result of at least 1024 sets bit 0x100 of the gate mask. It does not identify a DTC by itself. Calls: 0336A8."
   },
   {
    "addr": "0x3DC70",
    "kind": "1D",
-   "name": "Linear scaling f(DC26)",
+   "name": "Internal characteristic CBDE to CBE0",
    "conf": "L",
    "tasks": "20000 20004",
    "signed": false,
@@ -2046,13 +2293,13 @@
     "scale": 1,
     "offset": 0
    },
-   "note": ""
+   "note": "Used before a fixed subtraction and a write to the F400 window. Physical scale and high-bit behavior are unresolved. Calls: 02037C,020524."
   },
   {
    "addr": "0x3DDBA",
    "kind": "1D",
-   "name": "Substitute temperature f(C004)",
-   "conf": "L",
+   "name": "Temperature threshold curve for task 0x373xx",
+   "conf": "H",
    "tasks": "373B4 373C6 373E0",
    "signed": false,
    "x": {
@@ -2062,169 +2309,11 @@
    },
    "y": null,
    "v": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": ""
-  },
-  {
-   "addr": "0x3C3AA",
-   "kind": "scalar",
-   "name": "Boost setpoint ceiling (min(setpoint, this))",
-   "conf": "H",
-   "signed": true,
-   "v": {
-    "unit": "mbar",
-    "scale": 1,
-    "offset": 0
-   },
-   "min": 1800,
-   "max": 2400,
-   "note": "Stock 2100"
-  },
-  {
-   "addr": "0x3C3B4",
-   "kind": "scalar",
-   "name": "Underboost threshold for path 0x1D fault (setpoint − actual)",
-   "conf": "H",
-   "signed": true,
-   "v": {
-    "unit": "mbar",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": "Stock 250"
-  },
-  {
-   "addr": "0x3C3B6",
-   "kind": "scalar",
-   "name": "Overboost threshold for path 0x1D fault (setpoint − actual)",
-   "conf": "H",
-   "signed": true,
-   "v": {
-    "unit": "mbar",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": "Stock −150"
-  },
-  {
-   "addr": "0x3C3B2",
-   "kind": "scalar",
-   "name": "Fixed boost duty in limp mode",
-   "conf": "H",
-   "signed": true,
-   "v": {
-    "unit": "% duty",
-    "scale": 100,
-    "offset": 0
-   },
-   "note": "Stock 30,00 %"
-  },
-  {
-   "addr": "0x3C3F2",
-   "kind": "scalar",
-   "name": "Boost duty: maximum",
-   "conf": "M",
-   "signed": true,
-   "v": {
-    "unit": "% duty",
-    "scale": 100,
-    "offset": 0
-   }
-  },
-  {
-   "addr": "0x3B510",
-   "kind": "scalar",
-   "name": "Fault mask → limp mode (bit 14 = EGR, bit 15 = boost)",
-   "conf": "H",
-   "signed": false,
-   "hex": true,
-   "v": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": "Stock DB3F"
-  },
-  {
-   "addr": "0x3A68A",
-   "kind": "scalar",
-   "name": "EGR: mode 9 rpm threshold (valve closed above this rpm)",
-   "conf": "H",
-   "signed": true,
-   "v": {
-    "unit": "rpm",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": "Stock 3600; 0 = EGR always closed"
-  },
-  {
-   "addr": "0x3A698",
-   "kind": "scalar",
-   "name": "EGR: duty in “closed” modes",
-   "conf": "H",
-   "signed": true,
-   "v": {
-    "unit": "% duty",
-    "scale": 100,
-    "offset": 0
-   },
-   "note": "Stock 1,00 %"
-  },
-  {
-   "addr": "0x3A680",
-   "kind": "scalar",
-   "name": "EGR: upper air deviation threshold (P0400 fault)",
-   "conf": "H",
-   "signed": true,
-   "v": {
-    "unit": "mg air",
+    "unit": "°C",
     "scale": 10,
-    "offset": 0
+    "offset": -273.1
    },
-   "note": "Stock 75 mg"
-  },
-  {
-   "addr": "0x3A682",
-   "kind": "scalar",
-   "name": "EGR: lower air deviation threshold (P0400 fault)",
-   "conf": "H",
-   "signed": true,
-   "v": {
-    "unit": "mg air",
-    "scale": 10,
-    "offset": 0
-   },
-   "note": "Stock −75 mg"
-  },
-  {
-   "addr": "0x3AFEE",
-   "kind": "scalar",
-   "name": "P0400: fault enable flag",
-   "conf": "H",
-   "signed": false,
-   "v": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": "1 = on, 0 = off"
-  },
-  {
-   "addr": "0x3B0FE",
-   "kind": "scalar",
-   "name": "Path 0x1D (boost): fault enable flag",
-   "conf": "M",
-   "signed": false,
-   "v": {
-    "unit": "",
-    "scale": 1,
-    "offset": 0
-   },
-   "note": "1 = on"
+   "note": "Used to construct a threshold for a coolant comparison; not a substitute sensor reading. Calls: 0374D2."
   }
  ],
  "ck": {
@@ -2235,5 +2324,6 @@
   "K4": 61389,
   "iA": 34353,
   "iB": 61389
- }
+ },
+ "fronteraAuditRevision": "frontera-0281001791-audit-2026-12"
 }

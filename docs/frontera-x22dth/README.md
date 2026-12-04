@@ -18,7 +18,7 @@ All addresses in these documents are **file offsets in the flash image, from 0**
 
 - [memory-and-code.md](memory-and-code.md) — memory map, task structure, map format, fault reporting.
 - [chains.md](chains.md) — calculation chains: fuel, boost, EGR, injection timing, fault paths.
-- [maps.md](maps.md) — key maps with verification status and the full list of 92 maps.
+- [maps.md](maps.md) — key maps with verification status and the full list of 95 maps.
 - [checksum.md](checksum.md) — checksum algorithm.
 - [eeprom.md](eeprom.md) — EEPROM layout and the flash write-enable block, used by the [EEPROM editor](../../editor/EDC15M_eeprom_editor.html).
 - [tuning-notes.md](tuning-notes.md) — practical findings from Stage 1 and EGR off, common mistakes.
@@ -27,7 +27,7 @@ Interactive version: [research/frontera-x22dth.html](../../research/frontera-x22
 
 ## How the analysis was done
 
-The stock dump was decoded with a custom C166 disassembler: about 53k instructions, 96 tasks with the standard prologue and 78 additional entry points, 92 calibration maps and 114 references to them. Every map is tied to the task that reads it and to the variables on its axes. Map names were cross-checked against ECM Titanium; where the code and Titanium disagree, this is noted.
+The stock dump was decoded with a custom C166 disassembler: about 53k instructions, 96 tasks with the standard prologue and 78 additional entry points, 95 calibration maps: 112 direct and 2 indirect interpolation call sites (the latter can select 3 tables). Every map is tied to the task that reads it and to the variables on its axes. Map names were cross-checked against ECM Titanium; where the code and Titanium disagree, this is noted.
 
 ## What the dump does not contain
 

@@ -50,3 +50,7 @@ A copy of the definitions is kept in `defs/`.
 The interface is available in English and Russian. Switch with the “Language / Язык” selector in the toolbar; the choice is remembered in the browser. By default the editor follows the browser language.
 
 The source text of the interface is Russian; English is applied through a phrase table at the end of the file. When adding new interface text, add its translation to that table.
+
+### Frontera definition audit
+
+The built-in Frontera catalogue has 95 maps and 13 scalar definitions. On loading a previously saved browser catalogue, untouched legacy rows matching a shipped version are refreshed; edited/imported rows are not overwritten by the migration. A full legacy catalogue receives the new entries; a curated subset does not. An original browser copy is retained under `edc15m_defs_v1_before_frontera_audit` when storage permits. The Terrano catalogue and existing firmware/checksum logic are unchanged.
