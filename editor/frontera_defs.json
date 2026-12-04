@@ -1895,8 +1895,8 @@
   {
    "addr": "0x3D936",
    "kind": "2D",
-   "name": "rpm × fuel window 0/65.00 → C050",
-   "conf": "L",
+   "name": "Swirl flap solenoid duty = f(rpm, fuel), 0.01 %",
+   "conf": "H",
    "tasks": "15ADC",
    "signed": false,
    "x": {
@@ -1910,11 +1910,11 @@
     "offset": 0
    },
    "v": {
-    "unit": "",
-    "scale": 1,
+    "unit": "% duty",
+    "scale": 100,
     "offset": 0
    },
-   "note": ""
+   "note": "6 x 6 map, data at 0x3D956. Task 0x15ADC writes the duty command to RAM C050. Stock values are 0 and 65.00 %. 65 % commands flap closure; 0 % is expected to release the vacuum actuator and open the flaps. Zero all map cells to disable normal activation. Alternate commands are zero in the analyzed images. Electrical diagnostics (P1110) are not disabled. Static analysis only; output polarity and behavior not verified on the vehicle."
   },
   {
    "addr": "0x3DA70",
