@@ -110,7 +110,7 @@ Confidence: **H** — role visible from code and values, **M** — from inputs a
 | 0x3D7C4 | 0x3D7D4 | 2D | 2×2 | E08A | FC36 | Glow (0) | L | 36AAC 36ABE |
 | 0x3D7DC | 0x3D804 | 2D | 8×8 | C004 | C002 | Glow f(T, coolant) (0) | L | 36AAC 36ABE |
 | 0x3D884 | 0x3D8AC | 2D | 8×8 | E08A | FC36 | Glow f(rpm, fuel) (0) | L | 36AAC 36ABE |
-| 0x3D936 | 0x3D956 | 2D | 6×6 | E08A | FC36 | rpm × fuel window 0/65.00 → C050 | L | 15ADC |
+| 0x3D936 | 0x3D956 | 2D | 6×6 | E08A | FC36 | Swirl flap solenoid duty = f(rpm, fuel), 0.01 % | H | 15ADC |
 | 0x3DA70 | 0x3DA7E | 1D | 5×1 | C002 | — | Coolant curve (0) | L | 24012 24028 |
 | 0x3DA88 | 0x3DA96 | 1D | 5×1 | C002 | — | Coolant curve 0…100 % (fan?) | L | 35112 35124 3513E |
 | 0x3DAE0 | 0x3DB00 | 2D | 6×6 | FC3A | FC36 | Boost deviation monitoring window = f(rpm, fuel) | H | 1F6B8 1F6D8 |

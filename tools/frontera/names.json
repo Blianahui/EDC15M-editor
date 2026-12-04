@@ -126,7 +126,7 @@
   "3D884": "Glow f(rpm, fuel) (0)",
   "3DA88": "Coolant curve 0…100 % (fan?)",
   "3DA70": "Coolant curve (0)",
-  "3D936": "rpm × fuel window 0/65.00 → C050",
+  "3D936": "Swirl flap solenoid duty = f(rpm, fuel), 0.01 %",
   "3DBEC": "Plausibility window = f(rpm, fuel)",
   "3DC70": "Linear scaling f(DC26)",
   "3DDBA": "Substitute temperature f(C004)",
