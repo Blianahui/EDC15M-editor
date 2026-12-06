@@ -14,7 +14,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--fg)}
 body{font:14px/1.5 var(--sans)}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer}
 button:hover{border-color:var(--accent)}
 button.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -33,12 +33,13 @@ header a:hover{text-decoration:underline}
 .warn{background:var(--bad-soft);color:var(--bad);border-radius:5px;padding:10px 14px;font-size:13.5px;display:grid;gap:4px}
 .warn b{color:inherit}
 .info{background:var(--accent-soft);border-radius:5px;padding:10px 14px;font-size:13.5px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;gap:10px}
+.card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;gap:10px}
 .card h2{margin:0;font-size:16px;font-weight:600}
 .card h3{margin:0;font-size:14px;font-weight:600}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:760px){.cols{grid-template-columns:1fr}}
-.loader{display:grid;gap:8px;border:1px solid var(--line);border-radius:5px;padding:12px;background:var(--bg)}
+.loader textarea{width:100%;min-width:0;resize:vertical;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 8px}
+.loader{min-width:0;display:grid;gap:8px;border:1px solid var(--line);border-radius:5px;padding:12px;background:var(--bg)}
 .loader .lbl{font-weight:600;font-size:13.5px}
 .loader .sub{color:var(--muted);font-size:12.5px}
 .checks{display:grid;gap:4px;font-size:13px;font-family:var(--mono)}
@@ -69,7 +70,10 @@ table.hex td.g3.result{outline:2px solid var(--accent);outline-offset:-2px;font-
 .fieldtbl th,.fieldtbl td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;font-family:var(--mono)}
 .fieldtbl th{font-family:var(--sans);color:var(--muted);font-weight:600}
 .fieldtbl td.lbl{font-family:var(--sans)}
-.hexview{overflow:auto;max-height:46vh}
+.table-scroll,.hexview{min-width:0;overflow:auto}
+.hexview{max-height:46vh}
+.loader input[type=file]{max-width:100%}
+#result{grid-template-columns:minmax(0,1fr)}
 footer{color:var(--muted);font-size:12.5px;display:grid;gap:4px;padding-top:6px;border-top:1px solid var(--line)}
 footer a{color:var(--accent)}
 html[lang="en"] [data-ru],html[lang="ru"] [data-en]{display:none!important}
@@ -103,7 +107,7 @@ html[lang="en"] [data-ru],html[lang="ru"] [data-en]{display:none!important}
   </div>
 
   <div class="card">
-    <h2 data-en>1. Load the two dumps</h2><h2 data-ru>1. Загрузить два дампа</h2>
+    <h2 data-en>1. Load the base and choose a donor source</h2><h2 data-ru>1. Загрузить основу и выбрать источник данных</h2>
     <div class="cols">
       <div class="loader">
         <div class="lbl"><span data-en>Starter — the dump the car starts with (native)</span><span data-ru>Основа (starter) — дамп, с которым машина заводится (родной)</span></div>
@@ -116,7 +120,15 @@ html[lang="en"] [data-ru],html[lang="ru"] [data-en]{display:none!important}
         <div class="lbl"><span data-en>Flasher — the dump the programmer accepts for writing (donor)</span><span data-ru>Донор (flasher) — дамп, который программатор принимает на запись</span></div>
         <div class="sub" data-en>Only its write-enable block (G3) is taken; its immobiliser data and everything else is discarded.</div>
         <div class="sub" data-ru>Из него берётся только блок разрешения записи (G3); его данные иммобилайзера и всё остальное не используются.</div>
+        <div class="row" role="group" aria-label="Donor source / Источник данных">
+          <label class="rad"><input type="radio" name="donorSource" id="srcFile" checked><span data-en>Donor file</span><span data-ru>Файл донора</span></label>
+          <label class="rad"><input type="radio" name="donorSource" id="srcHex"><span data-en>Paste HEX</span><span data-ru>Вставить HEX</span></label>
+        </div>
         <input type="file" id="fFlasher">
+        <div id="hexEntry" class="hide">
+          <label class="sub" for="iDonorHex"><span data-en>Paste the 20-byte G3 block or the full 512-byte dump. Spaces and line breaks are allowed.</span><span data-ru>Вставьте 20 байт G3 или весь дамп (512 байт). Можно с пробелами и переносами строк.</span></label>
+          <textarea id="iDonorHex" class="mono" rows="4" maxlength="4096" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="A1 B2 C3 …"></textarea>
+        </div>
         <div class="checks" id="cFlasher"></div>
       </div>
     </div>
@@ -153,7 +165,7 @@ html[lang="en"] [data-ru],html[lang="ru"] [data-en]{display:none!important}
 
       <div>
         <h3 data-en>G3 fields: starter / flasher / result</h3><h3 data-ru>Поля G3: основа / донор / результат</h3>
-        <table class="fieldtbl" id="fieldTbl"></table>
+        <div class="table-scroll"><table class="fieldtbl" id="fieldTbl"></table></div>
       </div>
 
       <div>
@@ -202,7 +214,7 @@ function T(en,ru){ return L()==='ru' ? ru : en; }
 
 /* ---------- byte helpers ---------- */
 function hx(b){ return b.toString(16).toUpperCase().padStart(2,'0'); }
-function parseHexInt(s, def){ var v = parseInt(String(s||'').replace(/^0x/i,''),16); return isNaN(v)?def:v; }
+function parseHexInt(s){ var v=String(s).trim().replace(/^0x/i,''); return /^[0-9a-f]+$/i.test(v)?parseInt(v,16):NaN; }
 
 function tripleOk(buf, off, len){
   for(var i=0;i<len;i++){
@@ -226,6 +238,31 @@ function validateImmo(buf){
 
 /* ---------- state ---------- */
 var state = { starter:null, flasher:null, result:null, diffRuns:null, lo:0x4C };
+function $(id){ return document.getElementById(id); }
+
+function donorInput(){
+  if(!$('srcHex').checked) return {buf:state.flasher, short:false, hex:false};
+  var value = $('iDonorHex').value.trim();
+  var raw = value.replace(/\s/g, '');
+  var result = {buf:null, short:false, hex:true};
+  if(!value){
+    result.error = T('Enter a HEX string.','Вставьте HEX-строку.');
+  } else if(!/^[0-9a-f]+$/i.test(raw) || raw.length%2){
+    result.error = T('Use complete HEX bytes (0–9, A–F), spaces and line breaks only.','Допустимы только полные HEX-байты (0–9, A–F), пробелы и переносы строк.');
+  } else if(raw.length!==40 && raw.length!==SIZE*2){
+    result.error = T('Got '+raw.length/2+' bytes; expected 20 or 512.','Получено '+raw.length/2+' байт; нужно 20 или 512.');
+  } else {
+    result.short = raw.length===40;
+    result.buf = new Uint8Array(SIZE);
+    for(var i=0, off=result.short?0x4C:0; i<raw.length; i+=2) result.buf[off+i/2] = parseInt(raw.slice(i,i+2),16);
+    if(result.short && $('cCustom').checked){
+      result.error = T('20 bytes can only be used for standard G3. Turn off custom region or paste the full dump.','20 байт подходят только для стандартного G3. Отключите свою область или вставьте полный дамп.');
+    } else if(result.short && validateG3(result.buf).length){
+      result.error = T('G3 failed its structure checks. Check the copied bytes.','Блок G3 не прошёл проверку структуры. Проверьте скопированные байты.');
+    }
+  }
+  return result;
+}
 
 function readFile(input, cb){
   var f = input.files && input.files[0];
@@ -236,11 +273,11 @@ function readFile(input, cb){
   r.readAsArrayBuffer(f);
 }
 
-function renderChecks(container, buf, isStarter){
+function renderChecks(container, buf, isStarter, shortBlock){
   container.innerHTML = '';
   if(!buf){ return; }
   var rows = [];
-  rows.push(sizeCheck(buf));
+  rows.push(shortBlock ? {ok:true,text:T('20-byte G3 block','20 байт блока G3')} : sizeCheck(buf));
   var g3problems = validateG3(buf);
   rows.push({ok: g3problems.length===0, text: g3problems.length===0 ? T('G3 internally consistent','G3 внутренне непротиворечив') : T('G3 problem: ','проблема G3: ')+g3problems.join('; ')});
   if(isStarter){
@@ -259,20 +296,42 @@ function sizeCheck(buf){
   return {ok: ok, text: ok ? T('size 512 bytes','размер 512 байт') : T('size '+buf.length+' bytes, expected 512 — wrong dump?','размер '+buf.length+' байт, ожидалось 512 — не тот дамп?')};
 }
 
-document.getElementById('fStarter').addEventListener('change', function(e){
-  readFile(e.target, function(buf){ state.starter = buf; renderChecks(document.getElementById('cStarter'), buf, true); updateBuildEnabled(); clearResult(); });
+['fStarter','fFlasher'].forEach(function(id){
+  var revision=0;
+  $(id).addEventListener('change',function(e){
+    var ticket=++revision, key=id==='fStarter'?'starter':'flasher';
+    state[key]=null;
+    refreshInputs();
+    readFile(e.target,function(buf){
+      if(ticket!==revision) return;
+      state[key]=buf;
+      refreshInputs();
+    });
+  });
 });
-document.getElementById('fFlasher').addEventListener('change', function(e){
-  readFile(e.target, function(buf){ state.flasher = buf; renderChecks(document.getElementById('cFlasher'), buf, false); updateBuildEnabled(); clearResult(); });
-});
-['cCustom'].forEach(function(id){ document.getElementById(id).addEventListener('change', clearResult); });
-document.getElementById('iCustOff').addEventListener('input', clearResult);
-document.getElementById('iCustLen').addEventListener('input', clearResult);
+['srcFile','srcHex','cCustom'].forEach(function(id){ $(id).addEventListener('change',refreshInputs); });
+['iDonorHex','iCustOff','iCustLen'].forEach(function(id){ $(id).addEventListener('input',refreshInputs); });
 
-function updateBuildEnabled(){
-  var ok = state.starter && state.flasher && state.starter.length===SIZE && state.flasher.length===SIZE;
-  document.getElementById('bBuild').disabled = !ok;
+function renderInputs(){
+  var source=donorInput(), lo=currentLo(), hi=currentHi(lo);
+  $('fFlasher').classList.toggle('hide',source.hex);
+  $('hexEntry').classList.toggle('hide',!source.hex);
+  renderChecks($('cStarter'),state.starter,true);
+  renderChecks($('cFlasher'),source.buf,false,source.short);
+  $('iDonorHex').setAttribute('aria-invalid',source.error && $('iDonorHex').value.trim()?'true':'false');
+  if(source.error){
+    var d=document.createElement('div');
+    d.className='chk '+($('iDonorHex').value.trim()?'bad':'na');
+    d.textContent=source.error;
+    $('cFlasher').prepend(d);
+  }
+  var validRange=Number.isInteger(lo) && Number.isInteger(hi) && lo>=0 && lo<hi && hi<=SIZE;
+  if(!validRange) $('buildStatus').textContent=T('Invalid custom region. Use HEX values within the 512-byte file.','Неверная область. Укажите HEX-значения в пределах 512-байтного файла.');
+  else if(!state.result) $('buildStatus').textContent='';
+  $('bBuild').disabled=!(state.starter && state.starter.length===SIZE && source.buf && source.buf.length===SIZE && !source.error && validRange);
 }
+function refreshInputs(){ clearResult(); renderInputs(); }
+
 function clearResult(){
   state.result = null; state.diffRuns = null;
   document.getElementById('result').classList.add('hide');
@@ -282,32 +341,28 @@ function clearResult(){
 
 function currentLo(){
   if(document.getElementById('cCustom').checked){
-    return parseHexInt(document.getElementById('iCustOff').value, 0x4C);
+    return parseHexInt($('iCustOff').value);
   }
   return 0x4C;
 }
 function currentHi(lo){
   if(document.getElementById('cCustom').checked){
-    var len = parseHexInt(document.getElementById('iCustLen').value, 0x14);
+    var len = parseHexInt($('iCustLen').value);
     return lo+len;
   }
   return 0x60;
 }
 
 document.getElementById('bBuild').addEventListener('click', function(){
-  var starter = state.starter, flasher = state.flasher;
-  if(!starter || !flasher) return;
-  if(starter.length!==SIZE || flasher.length!==SIZE){
-    document.getElementById('buildStatus').textContent = T('both files must be exactly 512 bytes','оба файла должны быть ровно 512 байт');
-    return;
-  }
-  var lo = currentLo(), hi = currentHi(lo);
+  var source=donorInput(), starter=state.starter, flasher=source.buf;
+  var lo=currentLo(), hi=currentHi(lo);
+  if($('bBuild').disabled || !starter || !flasher || source.error) return;
   var out = new Uint8Array(starter); // base = starter
   for(var i=lo;i<hi;i++) out[i] = flasher[i];
 
   // diff regions outside the transplanted window, kept from starter
   var diffs = [];
-  for(var i=0;i<SIZE;i++){ if(starter[i]!==flasher[i] && !(i>=lo && i<hi)) diffs.push(i); }
+  if(!source.short) for(var i=0;i<SIZE;i++){ if(starter[i]!==flasher[i] && !(i>=lo && i<hi)) diffs.push(i); }
   var runs = [];
   for(var i=0;i<diffs.length;i++){
     if(i===0 || diffs[i]!==diffs[i-1]+1) runs.push([diffs[i],diffs[i]]);
@@ -315,10 +370,19 @@ document.getElementById('bBuild').addEventListener('click', function(){
   }
 
   state.result = out; state.diffRuns = runs; state.lo = lo; state.hi = hi;
+  renderResult(source);
+  $('result').classList.remove('hide');
+  $('bSave').disabled=false;
+});
+
+function renderResult(source){
+  var out=state.result, runs=state.diffRuns, lo=state.lo, hi=state.hi;
 
   var report = [];
-  report.push(T('Base: starter (native, starts the engine). Transplanted ','Основа: starter (родной, заводит). Перенесена область ')+'0x'+hx(lo)+'–0x'+hx(hi-1)+T(' from flasher.',' из flasher.'));
-  if(runs.length){
+  report.push(T('Base: starter (native, starts the engine). Transplanted ','Основа: starter (родной, заводит). Перенесена область ')+'0x'+hx(lo)+'–0x'+hx(hi-1)+ (source.hex ? T(' from pasted HEX.',' из вставленного HEX.') : T(' from flasher.',' из flasher.')));
+  if(source.short){
+    report.push(T('Only the G3 block was supplied. All other bytes are unchanged from the base.','Введён только блок G3. Все остальные байты оставлены без изменений из основы.'));
+  } else if(runs.length){
     report.push(T('Starter and flasher also differ in: ','Starter и flasher также различаются в: ')+runs.map(function(r){return '0x'+hx(r[0])+(r[1]>r[0]?'-0x'+hx(r[1]):'');}).join(', ')+T(' — left from starter (immobiliser/VIN/adaptations).',' — оставлено от starter (иммобилайзер/VIN/адаптации).'));
   } else {
     report.push(T('No other differences between starter and flasher outside the transplanted region.','Других отличий starter и flasher за пределами переносимой области нет.'));
@@ -331,17 +395,11 @@ document.getElementById('bBuild').addEventListener('click', function(){
     report.push(T('Note: custom region in use — this is outside the verified Frontera 0281001791 case.','Внимание: используется своя область — это за пределами проверенного случая Frontera 0281001791.'));
   }
   renderReport(report, immoOk);
-  renderFieldTable(starter, flasher, out);
-  renderHex(starter, flasher, out, lo, hi, runs);
+  renderFieldTable(state.starter, source.buf, out, source.hex);
+  renderHex(state.starter, source.buf, out, lo, hi, runs, source);
+}
 
-  document.getElementById('result').classList.remove('hide');
-  document.getElementById('bSave').disabled = false;
-  document.getElementById('buildStatus').textContent = '';
-});
-
-var lastReport = null, lastImmoOk = true;
 function renderReport(report, immoOk){
-  lastReport = report; lastImmoOk = immoOk;
   var box = document.getElementById('reportBox');
   box.className = 'report ' + (immoOk ? 'info' : 'warn');
   box.innerHTML = '<ul style="margin:0;padding-left:18px">' + report.map(function(l){return '<li>'+escapeHtml(l)+'</li>';}).join('') + '</ul>';
@@ -357,9 +415,9 @@ var FIELDS = [
   {off:0x5E, len:2, en:'Tail (unknown function)', ru:'Хвост (назначение неизвестно)'}
 ];
 function bytesHex(buf, off, len){ var s=[]; for(var i=0;i<len;i++) s.push(hx(buf[off+i])); return s.join(' '); }
-function renderFieldTable(starter, flasher, out){
+function renderFieldTable(starter, flasher, out, isHex){
   var t = document.getElementById('fieldTbl');
-  var head = '<tr><th>'+T('Field','Поле')+'</th><th>'+T('starter','starter')+'</th><th>'+T('flasher','flasher')+'</th><th>'+T('result','результат')+'</th></tr>';
+  var head = '<tr><th>'+T('Field','Поле')+'</th><th>'+T('starter','starter')+'</th><th>'+(isHex?'HEX':T('flasher','донор'))+'</th><th>'+T('result','результат')+'</th></tr>';
   var rows = FIELDS.map(function(f){
     return '<tr><td class="lbl">'+T(f.en,f.ru)+' <span style="color:var(--muted)">(0x'+hx(f.off)+')</span></td>'+
       '<td>'+bytesHex(starter,f.off,f.len)+'</td><td>'+bytesHex(flasher,f.off,f.len)+'</td><td>'+bytesHex(out,f.off,f.len)+'</td></tr>';
@@ -368,10 +426,10 @@ function renderFieldTable(starter, flasher, out){
 }
 
 /* full hex dump, 16 bytes/row, three stacked blocks: starter / flasher / result */
-function renderHex(starter, flasher, out, lo, hi, runs){
+function renderHex(starter, flasher, out, lo, hi, runs, source){
   var inDiffOut = new Uint8Array(SIZE);
   runs.forEach(function(r){ for(var i=r[0];i<=r[1];i++) inDiffOut[i]=1; });
-  function rowsFor(buf, labelEn, labelRu, isResult){
+  function rowsFor(buf, isResult, partial){
     var html = '';
     for(var base=0; base<SIZE; base+=16){
       html += '<tr><td class="off">0x'+base.toString(16).toUpperCase().padStart(3,'0')+'</td>';
@@ -381,19 +439,19 @@ function renderHex(starter, flasher, out, lo, hi, runs){
         var inWindow = off>=lo && off<hi;
         if(inWindow) cls = 'g3' + (isResult ? ' result' : '');
         else if(inDiffOut[off]) cls = 'diffout';
-        html += '<td class="'+cls+'">'+hx(buf[off])+'</td>';
+        html += '<td class="'+cls+'">'+(partial&&!inWindow ? '—' : hx(buf[off]))+'</td>';
       }
       html += '</tr>';
     }
     return html;
   }
   var head = '<tr><th></th>'+Array.from({length:16},function(_,i){return '<th>+'+i.toString(16).toUpperCase()+'</th>';}).join('')+'</tr>';
-  var block = function(buf, en, ru, isResult){
-    return '<tr><td colspan="17" style="text-align:left;font-weight:600;background:var(--bg)">'+T(en,ru)+'</td></tr>' + rowsFor(buf, en, ru, isResult);
+  var block = function(buf, en, ru, isResult, partial){
+    return '<tr><td colspan="17" style="text-align:left;font-weight:600;background:var(--bg)">'+T(en,ru)+'</td></tr>' + rowsFor(buf, isResult, partial);
   };
   document.getElementById('hexTbl').innerHTML = head
     + block(starter, 'starter', 'starter', false)
-    + block(flasher, 'flasher', 'flasher', false)
+    + block(flasher, source.hex?'Pasted HEX':'flasher', source.hex?'Вставленный HEX':'донор', false, source.short)
     + block(out, 'result', 'результат', true);
 }
 
@@ -408,13 +466,8 @@ document.getElementById('bSave').addEventListener('click', function(){
 });
 
 function renderAll(){
-  if(state.starter) renderChecks(document.getElementById('cStarter'), state.starter, true);
-  if(state.flasher) renderChecks(document.getElementById('cFlasher'), state.flasher, false);
-  if(state.result && lastReport){
-    renderReport(lastReport, lastImmoOk);
-    renderFieldTable(state.starter, state.flasher, state.result);
-    renderHex(state.starter, state.flasher, state.result, state.lo, state.hi, state.diffRuns);
-  }
+  renderInputs();
+  if(state.result) renderResult(donorInput());
 }
 
 /* ---------- init (after everything above is defined) ---------- */
