@@ -39,6 +39,12 @@ footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
 footer a{color:var(--accent)}
 html[lang="en"] [lang="ru"],html[lang="ru"] [lang="en"]{display:none!important}
 </style>
+
+<style>
+.page-build{display:inline-flex;align-items:center;justify-self:end;gap:0.5em;color:var(--muted,#697680);font:11px/1.4 ui-monospace,Consolas,monospace;white-space:nowrap}
+.page-build-row{display:flex;justify-content:flex-end;margin:2px 0}
+header>.page-build{margin-inline-start:auto}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -57,6 +63,11 @@ html[lang="en"] [lang="ru"],html[lang="ru"] [lang="en"]{display:none!important}
       <b lang="en">Map editor</b><b lang="ru">Редактор карт</b>
       <span lang="en">Frontera and Terrano: open a dump, compare with stock, edit maps, recalculate the checksum.</span>
       <span lang="ru">Frontera и Terrano: открыть дамп, сравнить со стоком, поправить карты, пересчитать контрольную сумму.</span>
+    </a>
+    <a class="card" data-page="research/editor-changes" href="research/editor-changes.html">
+      <b lang="en">Experimental patches</b><b lang="ru">Экспериментальные патчи</b>
+      <span lang="en">Launch Control, Crawl and EGT for Frontera X22DTH: settings, combinations and bench-only warnings.</span>
+      <span lang="ru">Launch Control, Crawl и EGT для Frontera X22DTH: настройки, совместимость и предупреждения.</span>
     </a>
     <a class="card" href="editor/EDC15M_eeprom_editor.html">
       <b lang="en">EEPROM editor</b><b lang="ru">Редактор EEPROM</b>
@@ -100,6 +111,7 @@ html[lang="en"] [lang="ru"],html[lang="ru"] [lang="en"]{display:none!important}
     <span lang="ru">Лицензия GPL-3.0. <a href="https://github.com/Blianahui/EDC15M-editor">github.com/Blianahui/EDC15M-editor</a></span>
     <span lang="en">Bosch, Opel, Nissan and other names belong to their respective owners. This project is not affiliated with them.</span>
     <span lang="ru">Bosch, Opel, Nissan и другие названия принадлежат их владельцам. Проект с ними не связан.</span>
+    <div class="page-build-row"><span class="page-build" title="Версия страницы и дата сборки / Page version and build date">v2026.12.06.1 · <time datetime="2026-12-06">06.12.2026</time></span></div>
   </footer>
 </div>
 <script>

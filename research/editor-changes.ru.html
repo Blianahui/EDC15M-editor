@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Экспериментальные патчи · EDC15M</title>
+<link rel="alternate" hreflang="ru" href="editor-changes.ru.html">
+<link rel="alternate" hreflang="en" href="editor-changes.html">
+<style>
+:root{--bg:#f3f5f6;--panel:#fff;--fg:#17212b;--muted:#5b6873;--line:#d6dde2;--accent:#0e6b86;--accent-soft:#d9ecf2;--warn:#a0560a;--warn-soft:#fbead3;
+--f-display:"Barlow Condensed","Arial Narrow",sans-serif;--f-body:"IBM Plex Sans",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#11171c;--panel:#18212b;--fg:#e3e9ee;--muted:#93a1ac;--line:#2b3741;--accent:#5fb7d1;--accent-soft:#163542;--warn:#e6a35a;--warn-soft:#3b2a15;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 64px;display:grid;gap:36px}
+h1,h2{font-family:var(--f-display);font-weight:700;margin:0;line-height:1}
+h1{font-size:clamp(40px,8vw,64px)}
+h2{font-size:26px}
+p{margin:0;max-width:66ch}
+.top{display:flex;justify-content:flex-end;gap:6px;font-family:var(--f-mono);font-size:13px}
+.top button{font:inherit;background:none;border:0;padding:2px 4px;color:var(--accent);text-decoration:underline;cursor:pointer}
+.top button[aria-pressed="true"]{color:var(--fg);font-weight:600;text-decoration:none;cursor:default}
+.plate{display:grid;gap:12px;border-bottom:2px solid var(--fg);padding-bottom:22px}
+.lead{font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+a.card{display:grid;gap:6px;align-content:start;padding:16px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:inherit;text-decoration:none}
+a.card:hover,a.card:focus-visible{border-color:var(--accent);background:var(--accent-soft);outline:none}
+a.card b{font-family:var(--f-display);font-size:22px;font-weight:600;color:var(--accent)}
+a.card span{color:var(--muted);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--panel);border:1px solid var(--line)}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-size:14px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+td a{color:var(--accent)}
+.tbl{overflow-x:auto}
+code{font-family:var(--f-mono);font-size:.9em}
+.warn{padding:12px 14px;border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:2px}
+footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
+footer a{color:var(--accent)}
+
+
+.wrap{max-width:980px;gap:23px;grid-template-columns:minmax(0,1fr)}
+article,section,details,.tbl{min-width:0}
+.tbl{max-width:100%}
+nav{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap}
+a{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav a[aria-current="page"]{font-weight:bold;text-decoration:none;color:var(--fg)}
+p,li{max-width:78ch}
+h1{font-size:clamp(28px,7vw,60px);overflow-wrap:anywhere}
+h2{margin:0 0 10px}h3{font-size:17px;margin:17px 0 4px}
+article section{margin:0 0 23px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:3px}
+article p+p{margin-top:10px}
+li+li{margin-top:4px}
+a,code,p,li{overflow-wrap:anywhere}
+.toc{display:flex;flex-wrap:wrap;gap:8px 17px}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+details .tbl{margin-top:10px}
+.tbl table{min-width:570px}
+@media(max-width:540px){.wrap{padding:16px 12px 40px}article section{padding:13px}ul,ol{padding-left:23px}}
+</style>
+
+<style>
+.page-build{display:inline-flex;align-items:center;justify-self:end;gap:0.5em;color:var(--muted,#697680);font:11px/1.4 ui-monospace,Consolas,monospace;white-space:nowrap}
+.page-build-row{display:flex;justify-content:flex-end;margin:2px 0}
+header>.page-build{margin-inline-start:auto}
+</style>
+</head>
+<body><main class="wrap">
+<nav><a href="../index.html">Главная</a><a href="frontera-x22dth.ru.html">Разбор Frontera</a><a href="../editor/EDC15M_map_editor.html">Открыть редактор</a><a href="editor-changes.ru.html" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="editor-changes.html" lang="en" hreflang="en">English</a></nav>
+<header class="plate"><h1>Экспериментальные патчи</h1><p class="lead">Opel Frontera B X22DTH · Bosch <code>0281001791</code> · <code>UU2M6S90_S</code></p><div class="page-build-row"><span class="page-build" title="Версия страницы и дата сборки / Page version and build date">v2026.12.06.1 · <time datetime="2026-12-06">06.12.2026</time></span></div>
+</header>
+<p class="warn"><strong>Экспериментальные режимы и их сочетания не тестировались на реальном ЭБУ или автомобиле. Запись может окирпичить ЭБУ. Только для стендовых экспериментов.</strong></p>
+<nav class="toc"><a href="#modes">Применение</a><a href="#launch">Launch Control</a><a href="#crawl">Crawl</a><a href="#egt">EGT</a><a href="#checksums">Проверка</a></nav>
+<article><section id="modes"><h2>Как применить патчи</h2><p>Поддерживается только исходная, неизменённая <strong>Stage 1 v15</strong> для <code>0281001791 / UU2M6S90_S</code> размером 256 КиБ. Сток не является базой для этих патчей. Редактор сверяет SHA-256, ничего не пишет в ЭБУ и обрабатывает файл в браузере.</p>
+<ol><li>Открой Stage 1 v15 и вкладку «Экспериментальные режимы».</li><li>Выбери режимы, задай параметры и подтверди предупреждение.</li><li>Нажми «Применить выбранное» и сохрани отдельный файл. Для другого набора настроек сначала откати сборку («Отменить») или снова открой исходную v15.</li></ol>
+<p>В одном образе можно совместить Launch Control, Crawl, один режим EGT (READ или PROTECT) и лампу EGT. Лампа доступна и отдельно. READ и PROTECT одновременно не нужны: PROTECT уже выводит температуру. Поддерживаются 23 непустых сочетания.</p>
+<h3 id="launch">Launch Control</h3>
+<p>Отсечка: <strong>1800–3000 об/мин</strong> (по умолчанию 2500). Возврат подачи настраивается отдельно, от 1200 до значения строго ниже отсечки (по умолчанию 2450). Пока поле возврата не правили вручную, оно следует за отсечкой с разницей 50 об/мин. Окно запроса наддува: от −300 до +100 об/мин относительно отсечки. Угол впрыска не меняется; запрос не равен фактическому давлению.</p>
+<h3 id="crawl">Crawl: повышенный холостой ход</h3>
+<p>Кнопки круиза задают <strong>900–1400 об/мин</strong> шагом 100, первое «+» включает 1000. При газе действует штатная реакция, а заданный повышенный ХХ возвращается после отпускания. Тормоз не сбрасывает и не отключает Crawl; штатные реакции ЭБУ не меняются. Выше 2200 об/мин удержание приостанавливается без сброса.</p>
+<p>Сброс: CANCEL, сцепление, обе кнопки при отпущенном газе, скорость <strong>выше</strong> уставки или обороты ниже 500. Лимит <strong>0–20 км/ч</strong> с шагом 0,1, по умолчанию 10; 0 означает работу только на месте. После превышения скорости режим сам не вернётся. При просадке регулятору добавляется четверть ошибки сверх 20 об/мин, максимум 50.</p>
+<h3 id="egt">EGT Pt200: диагностика, защита и лампа</h3>
+<ul><li><strong>READ</strong> добавляет EGT в Live Data, не меняя подачу. <strong>PROTECT</strong> дополнительно ограничивает подачу по девяти точкам (отсчёты АЦП → доля штатного потолка, 20–100%). Ось растёт строго в пределах 280–980, лимиты не растут; первые два значения равны 100%, два последних равны между собой; хотя бы один лимит ниже 100%. Гистерезис защиты: 0–63 отсчёта, по умолчанию 10.</li>
+<li><strong>Лампа</strong> использует штатную спираль накала H1.3, <code>X72/43</code>; реле свечей не включается. Порог <strong>400–950 °C</strong>, шаг 1 °C, по умолчанию 800 °C. У лампы нет своего гистерезиса; гистерезис PROTECT к ней не применяется. При невалидном высоком сигнале работает только штатная команда.</li>
+<li>Все варианты EGT рассчитаны на Pt200 с преобразователем Rev B на <code>X72/81</code>. Привязка АЦП к °C номинальная; выше 850 °C используется экстраполяция. Дополнительный провод к приборке не нужен.</li></ul></section><section id="checksums"><h2>Проверка собранного файла</h2><p>«Проверить сумму» показывает КС калибровок и, для указанной Frontera 256 КиБ, отдельно КС кода. Кнопка «Пересчитать сумму» обновляет только КС калибровок. Экспериментальная сборка автоматически пересчитывает и проверяет обе на итоговом файле.</p>
+<ul><li>Код: <code>0x10000–0x38B7B</code>; запись КС <code>0x38B7C–0x38B7F</code>.</li><li>Калибровки: <code>0x38B80–0x3FFFB</code>; запись КС <code>0x3FFFC–0x3FFFF</code>.</li></ul>
+<p>Логика и выдача файлов проверялись в браузере и на программной модели. Совпадение контрольных сумм и модельные тесты не подтверждают работу ЭБУ или автомобиля. Настройки аппаратуры, реальный отклик Crawl, электрическая точность EGT и поведение под нагрузкой остаются непроверенными.</p></section></article>
+</main></body></html>

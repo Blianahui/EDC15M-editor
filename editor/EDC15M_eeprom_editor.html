@@ -84,6 +84,12 @@ html[lang="en"] [data-ru],html[lang="ru"] [data-en]{display:none!important}
 .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .fnin{width:220px}
 </style>
+
+<style>
+.page-build{display:inline-flex;align-items:center;justify-self:end;gap:0.5em;color:var(--muted,#697680);font:11px/1.4 ui-monospace,Consolas,monospace;white-space:nowrap}
+.page-build-row{display:flex;justify-content:flex-end;margin:2px 0}
+header>.page-build{margin-inline-start:auto}
+</style>
 </head>
 <body>
 <header>
@@ -93,6 +99,7 @@ html[lang="en"] [data-ru],html[lang="ru"] [data-en]{display:none!important}
   </div>
   <a href="../index.html">← <span data-en>home</span><span data-ru>на главную</span></a>
   <a href="https://github.com/Blianahui/EDC15M-editor" target="_blank" rel="noopener">GitHub</a>
+  <span class="page-build" title="Версия страницы и дата сборки / Page version and build date">v2026.12.06.1 · <time datetime="2026-12-06">06.12.2026</time></span>
 </header>
 <div class="wrap">
 
@@ -146,8 +153,8 @@ html[lang="en"] [data-ru],html[lang="ru"] [data-en]{display:none!important}
         <label class="rad" style="margin:0"><input type="checkbox" id="cCustom"><span data-en>use a custom region instead of G3</span><span data-ru>использовать свою область вместо G3</span></label>
         <span data-en>offset</span><span data-ru>смещение</span> <input type="text" id="iCustOff" class="mono" value="4C" placeholder="4C" style="width:60px">
         <span data-en>length</span><span data-ru>длина</span> <input type="text" id="iCustLen" class="mono" value="14" placeholder="14" style="width:60px">
-        <span class="status" data-en>(hex, bytes). The checklist below still runs the standard G3 checks — treat their result as informational outside Frontera 0281001791.</span>
-        <span class="status" data-ru>(hex, байты). Проверки ниже всё равно считаются по стандартному G3 — на других блоках их результат носит справочный характер.</span>
+        <span class="status" data-en>(hex, bytes). The checklist below runs the standard G3 checks — treat their result as informational outside Frontera 0281001791.</span>
+        <span class="status" data-ru>(hex, байты). Ниже проверяется стандартный G3 — на других блоках их результат носит справочный характер.</span>
       </div>
     </details>
   </div>

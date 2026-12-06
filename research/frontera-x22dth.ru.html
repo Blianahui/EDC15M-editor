@@ -1,4 +1,10 @@
-<!doctype html><html lang="ru"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="ru"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+.page-build{display:inline-flex;align-items:center;justify-self:end;gap:0.5em;color:var(--muted,#697680);font:11px/1.4 ui-monospace,Consolas,monospace;white-space:nowrap}
+.page-build-row{display:flex;justify-content:flex-end;margin:2px 0}
+header>.page-build{margin-inline-start:auto}
+</style>
+</head><body>
 <title>Frontera X22DTH EDC15M</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,7 +97,8 @@ ul.plain{margin:0;padding-left:18px;display:grid;gap:4px;max-width:72ch}
   <nav class="topnav"><a href="../index.html">← EDC15M</a><span class="langs"><a href="frontera-x22dth.html">English</a> · <a href="frontera-x22dth.ru.html" aria-current="page">Русский</a></span></nav>
   <h1>Opel Frontera B X22DTH · EDC15M</h1>
   <div class="ids"><span>Bosch <b>0281001791</b></span><span>GM <b>90589738</b></span><span>ПО <b>UU2M6S90_S</b></span><span>CPU <b>Siemens B58748 (C167, масочное ПЗУ)</b></span><span>флеш <b>2×AM29F010, 256 КБ</b></span></div>
-  <p class="lead">Разбор стокового дампа по коду. Своим дизассемблером C166 разобрано около 53 тыс. инструкций. Найдено 96 стандартных точек входа задач и 78 дополнительных, 114 обращений к картам и 92 калибровочные карты. Каждая карта привязана к функции, которая её читает, и к переменным, которые идут на её оси. Ниже: как устроена прошивка, цепочки расчёта (подача, наддув, EGR, угол впрыска) и полный список карт с просмотром значений.</p>
+  <p class="lead">Разбор стокового дампа по коду. Своим дизассемблером C166 разобрано около 53 тыс. инструкций. Найдено 96 стандартных точек входа задач и 78 дополнительных, 114 обращений к картам и 95 калибровочных карт. Каждая карта привязана к функции, которая её читает, и к переменным, которые идут на её оси. Ниже: как устроена прошивка, цепочки расчёта (подача, наддув, EGR, угол впрыска) и полный список карт с просмотром значений.</p>
+<div class="page-build-row"><span class="page-build" title="Версия страницы и дата сборки / Page version and build date">v2026.12.06.1 · <time datetime="2026-12-06">06.12.2026</time></span></div>
 </header>
 
 <section>
@@ -179,7 +186,7 @@ ul.plain{margin:0;padding-left:18px;display:grid;gap:4px;max-width:72ch}
 <section>
   <h2>Все карты <span class="tag" id="mapcount"></span></h2>
   <p class="note">Карты, которые код реально читает через MAP2D/CURVE1D. «Уверенность» показывает, насколько надёжна подпись: H — роль видна по коду и значениям, M — по входам и выходам, L — догадка. Нажмите на строку, чтобы увидеть описание карты. Названия Titanium указаны в скобках.</p>
-  <p class="note">По аудиту: 92 таблицы с прямыми ссылками, ещё 3 через CD1E (0x3D1AA, 0x3D1C2, 0x3D1DA). 12 ранее безымянных карт относятся к веткам автомата 0x026B90.</p>
+  <p class="note">По аудиту: 92 таблицы с прямыми ссылками, ещё 3 через CD1E (0x3D1AA, 0x3D1C2, 0x3D1DA). 12 карт относятся к веткам автомата 0x026B90.</p>
   <div class="f">
     <label for="q" class="note">Поиск</label><input id="q" type="search" placeholder="адрес, роль, задача… например 3BB, EGR, 160C4">
     <select id="cf" aria-label="Уверенность"><option value="">любая уверенность</option><option>H</option><option>M</option><option>L</option></select>
