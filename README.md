@@ -42,7 +42,6 @@ tools/                     analysis scripts (C166 disassembler etc.)
 
 - **Firmware dumps** (stock or modified). They are the manufacturer’s code and calibration. Everyone reads the dump from their own ECU.
 - **Map values.** Definitions contain only addresses, sizes, axes and roles.
-- **Immobilizer data, EEPROM dumps** and ways to disable the immobilizer.
 
 Pull requests containing such files will be closed.
 
